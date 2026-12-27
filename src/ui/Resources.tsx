@@ -22,21 +22,24 @@ export function ResourceList({ items }: { items: ResourceRow[] }) {
   )
 }
 
-/** "Study" under a task: collapsed reference panel with video/doc counts and runtimes. */
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s)
+
+/** "Study" under a task: calm, single starting point instead of an intimidating total runtime. */
 export function StudyPanel({ items, design = false }: { items: ResourceRow[] | undefined; design?: boolean }) {
   if (!items?.length) return null
-  const videos = items.filter((r) => r.kind === 'video')
-  const minutes = videos.reduce((n, r) => n + (r.minutes ?? 0), 0)
-  const rest = items.length - videos.length
-  const parts = [videos.length ? `${videos.length} video${videos.length === 1 ? '' : 's'}${minutes ? ` · ${minutes} min` : ''}` : '', rest ? `${rest} doc${rest === 1 ? '' : 's'}` : ''].filter(Boolean)
+  const first = items[0]
+  const more = items.length - 1
+  const label = design
+    ? <>Study references <span class="muted small">· open only after cold attempt</span></>
+    : (
+      <>
+        Start here <span class="muted small">· {clip(first.title, 42)}{first.minutes ? ` (${first.minutes} min)` : ''}{more > 0 ? ` · +${more} more` : ''}</span>
+      </>
+    )
   return (
-    <Disclosure
-      class="study"
-      testId="study"
-      title={<>Study <span class="muted small">· {parts.join(' · ')}</span></>}
-    >
+    <Disclosure class="study" testId="study" title={label}>
       <ResourceList items={items} />
-      <p class="small muted" style="margin:0.4rem 0 0">{design ? 'Watch only after your own 45-minute cold attempt.' : 'Watch the first video, answer the why-question yourself, then skim the doc.'}</p>
+      <p class="small muted" style="margin:0.4rem 0 0">{design ? 'Watch only after your own 45-minute cold attempt.' : 'Start with the first item, answer the why-question yourself, then skim the rest only if needed.'}</p>
     </Disclosure>
   )
 }

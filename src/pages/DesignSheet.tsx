@@ -1,6 +1,7 @@
 import { engine, closeOverlay } from '../lib/app'
 import { today } from '../lib/clock'
 import { navigate } from '../lib/nav'
+import { isAiDesignId, paperAnchorId, papersForDesign } from '../lib/relations'
 import { Dialog } from '../ui/Dialog'
 import { DecisionCards } from '../ui/DecisionCards'
 import { Html } from '../ui/Html'
@@ -22,6 +23,8 @@ export function DesignDetail({ id }: { id: string }) {
   if (!d) return <div class="empty">That design isn’t in the library.</div>
   const reading = library?.reading.filter((r) => r.designIds.includes(id)) ?? []
   const study = library?.resources.filter((r) => r.designId === id) ?? []
+  const isAi = isAiDesignId(d.id, d.name)
+  const papers = library ? papersForDesign(d, [...library.papers.schedule, ...library.papers.shelf]) : []
 
   const setStatus = (next: string, attemptedOn?: string, drawingUrl?: string) => {
     engine.dispatch('design.set', {
@@ -38,7 +41,7 @@ export function DesignDetail({ id }: { id: string }) {
         <h2 style="font-size:1.4rem">{d.name}</h2>
         <div class="row">
           <span class={`chip${d.access === 'premium' ? ' chip--accent' : ''}`}>{d.access === 'derive' ? 'derive yourself' : d.access}</span>
-          <span class="chip">{/^\d+$/.test(d.week) ? `Week ${d.week}` : d.week}</span>
+          {/^\d+$/.test(d.week) ? <a class="chip" href={`/weeks/${d.week}`}>Week {d.week}</a> : <span class="chip">{d.week}</span>}
           <span class="chip">{STATUS_LABEL[status]}</span>
         </div>
       </header>
@@ -46,8 +49,12 @@ export function DesignDetail({ id }: { id: string }) {
       <div class="card"><p class="eyebrow">Derive it first</p><p class="m0"><strong>{d.derive}</strong></p></div>
       <div class="row">
         <button type="button" class="btn btn--primary" onClick={() => { closeOverlay(); navigate(`/study/loop?design=${id}`) }}><Icon name="play" /> Start learning loop</button>
+        <a class="btn" href={`/study/envelope${isAi ? '?tab=ai' : ''}`} onClick={closeOverlay}>{isAi ? 'AI & Inference Lab' : 'Envelope calculator'}</a>
         {d.link ? <a class="btn" href={d.link} target="_blank" rel="noopener noreferrer"><Icon name="link" /> Breakdown</a> : null}
       </div>
+      {status === 'attempted' || status === 'redrawn-1' ? (
+        <p class="small m0"><a href="/study/redraws" onClick={closeOverlay}>Check redraw schedule →</a></p>
+      ) : null}
       {d.link ? <p class="small muted m0">Never open a breakdown before your 45-minute cold attempt.</p> : null}
 
       <div class="stack" style="gap:0.7rem">
@@ -69,6 +76,16 @@ export function DesignDetail({ id }: { id: string }) {
       ) : null}
       <div><p class="eyebrow">Decision cards</p><DecisionCards designId={id} /></div>
       <div><p class="eyebrow">Notes</p><NoteEditor kind="design" refId={id} rows={5} placeholder="What surprised you, what you’d change…" /></div>
+      {papers.length ? (
+        <div>
+          <p class="eyebrow">Related papers</p>
+          <ul class="small">
+            {papers.map((p) => (
+              <li key={p.taskId || p.title}><a href={`/library?tab=papers#${paperAnchorId(p)}`} onClick={closeOverlay}>{p.title}</a> <span class="muted">· Week {p.week}</span></li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {reading.length ? (
         <div><p class="eyebrow">Real systems to read next</p><ul>{reading.map((r, i) => <li key={i}><Html html={r.html} inline class="" /></li>)}</ul></div>
       ) : null}

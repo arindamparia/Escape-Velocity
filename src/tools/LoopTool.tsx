@@ -5,12 +5,14 @@ import { today } from '../lib/clock'
 import { addDays } from '../lib/dates'
 import { clearLoop, loopRun, patchLoop, pickBreakIt, startLoop, stepPlan, stepRef, stepTimerDone, stepUnlocked, type LoopRun } from '../lib/loop'
 import { navigate } from '../lib/nav'
+import { isAiDesignId, paperAnchorId, papersForDesign } from '../lib/relations'
 import { REDRAW_OFFSETS } from '../lib/srs'
 import { DecisionCards } from '../ui/DecisionCards'
 import { useDesigns, usePage } from '../ui/hooks'
 import { Html } from '../ui/Html'
 import { Icon } from '../ui/Icon'
 import { NoteEditor } from '../ui/NoteEditor'
+import { ReturnBar } from '../ui/ReturnBar'
 import { startTimer, timer } from './timer'
 import { Disclosure } from '../ui/Disclosure'
 
@@ -30,7 +32,23 @@ const AI_BREAK_IT = [
 ]
 
 function isAiDesign(d: { id?: string; name?: string } | undefined): boolean {
-  return /agentic|ai-|llm-|rag|chatgpt|research-agent|pr-reviewer|fraud/.test(`${d?.id ?? ''} ${d?.name ?? ''}`.toLowerCase())
+  return isAiDesignId(d?.id, d?.name)
+}
+
+function LoopToolbox({ designId }: { designId: string }) {
+  const { byId } = useDesigns()
+  const lib = usePage('library')
+  const d = byId.get(designId)
+  const ai = isAiDesign(d)
+  const papers = d && lib ? papersForDesign(d, [...lib.papers.schedule, ...lib.papers.shelf]).slice(0, 2) : []
+  return (
+    <p class="small muted m0" aria-label="Design toolbox">
+      Toolbox: <a href={`/study/envelope${ai ? '?tab=ai' : ''}`}>{ai ? 'AI & Inference Lab' : 'Envelope calculator'}</a> · <a href="/study/formulas">Formula sheet</a>
+      {papers.map((p) => (
+        <span key={p.taskId || p.title}> · <a href={`/library?tab=papers#${paperAnchorId(p)}`}>Paper: {p.title.length > 36 ? `${p.title.slice(0, 35).trimEnd()}…` : p.title}</a></span>
+      ))}
+    </p>
+  )
 }
 
 /** Shown after "Finish the loop". It lives here, not in the runner: finishing clears the run, which unmounts the runner. */
@@ -135,6 +153,7 @@ function Step1({ run, designId }: { run: LoopRun; designId: string }) {
         <a class="btn" href={EXCALIDRAW} target="_blank" rel="noopener noreferrer"><Icon name="link" /> Open Excalidraw</a>
         {!running ? <button type="button" class="btn btn--primary" onClick={() => startTimer('loop', run.short ? 20 : 45, { refId: stepRef(run, 1), label: 'Attempt cold' })}><Icon name="play" /> Start {run.short ? 20 : 45}-min timer</button> : <span class="chip chip--accent">Timer running</span>}
       </div>
+      <LoopToolbox designId={designId} />
     </div>
   )
 }
@@ -159,6 +178,7 @@ function Step2({ run, designId }: { run: LoopRun; designId: string }) {
       {minutes ? (
         <div class="row">{!running ? <button type="button" class="btn" onClick={() => startTimer('loop', minutes, { refId: stepRef(run, 2), label: 'Compare and ask why' })}><Icon name="play" /> Start {minutes}-min timer</button> : <span class="chip chip--accent">Timer running</span>}</div>
       ) : null}
+      <LoopToolbox designId={designId} />
     </div>
   )
 }
@@ -182,6 +202,7 @@ function Step4({ run }: { run: LoopRun }) {
       </div>
       <label>What changed in your design? (optional note)</label>
       <NoteEditor kind="design" refId={run.designId} rows={4} placeholder="Under this constraint I would change…" />
+      <LoopToolbox designId={run.designId} />
     </div>
   )
 }
@@ -233,6 +254,7 @@ function Runner({ run }: { run: LoopRun }) {
   const stepDef = steps[step - 1]
   return (
     <div class="stack">
+      <ReturnBar taskId={run.taskId} show={!!run.taskId} />
       <header class="row row--between">
         <div>
           <p class="eyebrow">{run.short ? 'Short loop' : 'Learning loop'} · {d?.access === 'premium' ? 'Premium' : d?.access === 'derive' ? 'Derive yourself' : 'Free'}</p>
@@ -297,5 +319,10 @@ export function LoopTool({ query }: { query: Record<string, string> }) {
   const presetDesign = query.design
   // arriving from Today with a design: offer to start it (or continue if it is the same one)
   if (run && (!presetDesign || presetDesign === run.designId)) return <Runner run={run} />
-  return <LoopStart presetDesign={presetDesign} presetTask={query.task} presetShort={query.short === '1'} />
+  return (
+    <div class="stack">
+      <ReturnBar taskId={query.task} show={query.from === 'today'} />
+      <LoopStart presetDesign={presetDesign} presetTask={query.task} presetShort={query.short === '1'} />
+    </div>
+  )
 }

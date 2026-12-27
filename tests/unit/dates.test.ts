@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  addDays, blockOf, dayNum, daysUntil, formatRange, isRealDate, isLateNight, kolkataToday, lightDayOn, msUntilDayEnd,
+  addDays, blockOf, calDow, dayNum, daysUntil, formatRange, isRealDate, isLateNight, kolkataToday, lightDayOn, msUntilDayEnd,
   planDow, planPhase, weekEnd, weekHasLightDay, weekNumber, weekStart, ymdFromDayNum,
 } from '../../src/lib/dates'
 
@@ -50,6 +50,10 @@ describe('week and weekday', () => {
     expect(planDow('2026-10-11', START)).toBe(6)
     expect(weekNumber('2026-10-12', START)).toBe(2)
     expect(planDow('2026-10-12', START)).toBe(0)
+  })
+  it('calDow returns the real calendar weekday (0 = Mon ... 6 = Sun)', () => {
+    expect(calDow('2026-12-27')).toBe(6) // Sunday
+    expect(calDow('2026-12-28')).toBe(0) // Monday
   })
   it('31 Dec to 1 Jan', () => {
     expect(weekNumber('2026-12-31', START)).toBe(13)

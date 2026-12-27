@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'preact/hooks'
+import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useLocation } from 'preact-iso'
 import { estimate, estimateAi, human, KV_PRESETS, validateAiEnvelope, validateEnvelope, type AiEnvelopeInput, type EnvelopeInput, type KvPreset } from '../lib/envelope'
 
 const DEFAULTS: Record<keyof EnvelopeInput, string> = { dailyUsers: '10000000', actionsPerUserPerDay: '5', readsPerWrite: '100', payloadKB: '1', retentionYears: '5', peakFactor: '3' }
@@ -128,7 +129,12 @@ function AiInferenceLab() {
 }
 
 export function EnvelopeTool() {
-  const [tab, setTab] = useState<'classic' | 'ai'>('classic')
+  const { query } = useLocation()
+  const [tab, setTab] = useState<'classic' | 'ai'>(() => (query.tab === 'ai' ? 'ai' : 'classic'))
+  useEffect(() => {
+    if (query.tab === 'ai') setTab('ai')
+    else if (query.tab === 'classic' || query.tab === 'web') setTab('classic')
+  }, [query.tab])
   return (
     <div class="stack">
       <div class="tabs" role="tablist" aria-label="Estimator mode">

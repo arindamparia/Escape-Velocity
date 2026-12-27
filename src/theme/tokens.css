@@ -39,23 +39,23 @@
 
 :root,
 [data-theme='dark'] {
-  /* Dark: a night sky with amber stars. Green is only ever "done". */
+  /* Dark: Obsidian & Champagne — soothing warm charcoal, zero halation, machined depth. Green is only ever "done". */
   color-scheme: dark;
-  --bg: #101626;
-  --surface: #182344;
-  --surface-2: #212f5a;
-  --text: #f0f4ff;
-  --text-muted: #abb7d6;
-  --accent: #ffb834;
-  --accent-ink: #101626;
-  --line: #2b3863;
-  --done: #3ddc97;
-  --warn: #ff9d8a;
+  --bg: #0f1115;
+  --surface: #161920;
+  --surface-2: #1f232c;
+  --text: #edf0f5;
+  --text-muted: #a4acb8;
+  --accent: #eab05c;
+  --accent-ink: #111318;
+  --line: #272c36;
+  --done: #58c796;
+  --warn: #e89282;
   --radius: 12px;
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 14px 34px -18px rgb(0 0 0 / 0.7);
-  --hero-tint: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 18px 40px -20px rgb(0 0 0 / 0.78);
+  --hero-tint: color-mix(in srgb, var(--accent) 7%, var(--surface));
   --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --lh: 1.55;
+  --lh: 1.6;
   /* motion: short for feedback, longer for things that arrive; entering decelerates, leaving accelerates */
   --dur-micro: 140ms;
   --dur-small: 220ms;
@@ -66,25 +66,26 @@
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-settle: cubic-bezier(0.34, 1.45, 0.64, 1);
   /* the highlighter: used only for "you are here" */
-  --hl: rgb(255 184 52 / 0.35);
+  --hl: rgb(234 176 92 / 0.28);
 }
 
 [data-theme='light'] {
-  /* Light: warm paper white with an ember accent, so a finished task feels like progress, not paperwork. */
+  /* Light: Warm Vellum & Terracotta — zero pure white glare, calm reading canvas. */
   color-scheme: light;
-  --bg: #fbf8f3;
-  --surface: #ffffff;
-  --surface-2: #f3ede3;
-  --text: #1a1523;
-  --text-muted: #5a5566;
-  --accent: #b5340a;
-  --accent-ink: #ffffff;
-  --line: #e7dfd2;
-  --done: #0a6f4c;
-  --warn: #a12a16;
-  --shadow: 0 1px 2px rgb(26 21 35 / 0.06), 0 12px 28px -16px rgb(26 21 35 / 0.2);
-  --hero-tint: color-mix(in srgb, var(--accent) 9%, var(--surface));
-  --hl: rgb(246 190 60 / 0.5);
+  --bg: #f8f5ef;
+  --surface: #fffdf9;
+  --surface-2: #efeae0;
+  --text: #1f1c1a;
+  --text-muted: #575049;
+  --accent: #a43f1c;
+  --accent-ink: #fffdf9;
+  --line: #e4ddd1;
+  --done: #246b4f;
+  --warn: #9f3522;
+  --shadow: 0 1px 2px rgb(31 28 26 / 0.05), 0 14px 30px -18px rgb(31 28 26 / 0.16);
+  --hero-tint: color-mix(in srgb, var(--accent) 5.5%, var(--surface));
+  --lh: 1.6;
+  --hl: rgb(234 176 92 / 0.36);
 }
 
 [data-theme='paper'] {

@@ -67,7 +67,7 @@ export function blocks(starts: Starts = DEFAULT_STARTS): Block[] {
   return out
 }
 
-export function buildIcs(origin: string, starts: Starts = DEFAULT_STARTS, now: Date = new Date()): string {
+export function buildIcs(origin: string, starts: Starts = DEFAULT_STARTS, now: Date = new Date(), includeContests = false): string {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Escape Velocity//Plan//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Escape Velocity', 'X-WR-TIMEZONE:Asia/Kolkata']
   for (const b of blocks(starts)) {
@@ -85,6 +85,41 @@ export function buildIcs(origin: string, starts: Starts = DEFAULT_STARTS, now: D
       'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:Starting in 10 minutes', 'END:VALARM',
       'END:VEVENT',
     )
+  }
+  if (includeContests) {
+    // Weekly: every Sun 08:00–09:30 IST (anchor 1798943400 = Sun 3 Jan 2027 08:00 IST)
+    // Biweekly: alt-Sat 20:00–21:30 IST (anchor 1798900200 = Sat 2 Jan 2027 20:00 IST)
+    const fmtSec = (s: number) => new Date(s * 1000).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
+    for (let i = 0; i < 13; i++) {
+      const num = 535 + i
+      const start = 1798943400 + i * 7 * 86_400
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:lc-weekly-${num}@escape-velocity`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${fmtSec(start)}`,
+        `DTEND:${fmtSec(start + 5400)}`,
+        `SUMMARY:${esc(`LeetCode Weekly Contest ${num}`)}`,
+        `URL:https://leetcode.com/contest/weekly-contest-${num}/`,
+        'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:LeetCode Weekly in 15 minutes', 'END:VALARM',
+        'END:VEVENT',
+      )
+    }
+    for (let i = 0; i < 7; i++) {
+      const num = 199 + i
+      const start = 1798900200 + i * 14 * 86_400
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:lc-biweekly-${num}@escape-velocity`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${fmtSec(start)}`,
+        `DTEND:${fmtSec(start + 5400)}`,
+        `SUMMARY:${esc(`LeetCode Biweekly Contest ${num}`)}`,
+        `URL:https://leetcode.com/contest/biweekly-contest-${num}/`,
+        'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:LeetCode Biweekly in 15 minutes', 'END:VALARM',
+        'END:VEVENT',
+      )
+    }
   }
   lines.push('END:VCALENDAR')
   return `${lines.map(fold).join('\r\n')}\r\n`

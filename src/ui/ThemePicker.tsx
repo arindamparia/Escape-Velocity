@@ -1,7 +1,13 @@
 import { setTheme } from '../lib/app'
 import { THEME_LABEL, THEME_PREFS, readFocusPref, setReadFocus, setStill, stillPref, themePref } from '../theme/themes'
 
-const HINT: Record<string, string> = { system: 'Follows your Mac', dark: 'Night sky', light: 'Day sky', paper: 'Paper: texture, soft light and gentle motion', 'paper-night': 'Paper in the dark' }
+const HINT: Record<string, string> = {
+  system: 'Follows your Mac',
+  dark: 'Obsidian dark with warm champagne gold',
+  light: 'Warm ivory vellum with terracotta',
+  paper: 'Living paper: grain, soft light and pencil craft',
+  'paper-night': 'Warm dark kraft paper for night reading',
+}
 
 export function ThemePicker() {
   return (

@@ -1,13 +1,18 @@
-import { ErrorBoundary, lazy } from 'preact-iso'
+import { ErrorBoundary, lazy, useLocation } from 'preact-iso'
 import { useMemo } from 'preact/hooks'
-import { engine } from '../lib/app'
+import { engine, openOverlay } from '../lib/app'
 import { today } from '../lib/clock'
-import { weekHasLightDay } from '../lib/dates'
+import { addDays, calDow, DOW_NAMES, formatShort, weekHasLightDay } from '../lib/dates'
+import { getPasses, paperKey } from '../lib/paperHabit'
 import { plan } from '../lib/plan'
 import { weekMaxPoints, weekPoints, weekTarget } from '../lib/points'
+import { paperAnchorId, weekPaper } from '../lib/relations'
 import { dayInfo } from '../lib/today'
 import { Html } from '../ui/Html'
 import { Icon } from '../ui/Icon'
+import { ContestStrip } from '../ui/DsaTodayCard'
+import { DsaMastery } from '../ui/DsaMastery'
+import { ReturnBar } from '../ui/ReturnBar'
 import { CapstoneOverview } from './CapstonePage'
 import { TaskRow } from '../ui/Task'
 import { usePage, useTitle, useWeekChunk } from '../ui/hooks'
@@ -42,8 +47,9 @@ function Timeline({ selected, current }: { selected: number; current: number }) 
   )
 }
 
-function WeekDetail({ n, current }: { n: number; current: number }) {
+function WeekDetail({ n, current, fromToday }: { n: number; current: number; fromToday?: boolean }) {
   const chunk = useWeekChunk(n)
+  const lib = usePage('library')
   const done = engine.doneSet.value
   const w = plan.weeks[n - 1]
   const tasks = plan.tasks.filter((t) => t.week === n)
@@ -52,9 +58,15 @@ function WeekDetail({ n, current }: { n: number; current: number }) {
   const target = weekTarget(n, plan.config)
   const light = weekHasLightDay(n, plan.config.startDate, plan.config.lightDays)
   const lightLabels = plan.config.lightDays.filter((l) => l.from <= w.endDate && l.to >= w.startDate).map((l) => l.label)
+  const satTask = tasks.find((t) => t.type === 'design' && t.designs?.[0])
+  const satDesignId = satTask?.designs?.[0]
+  const wkPaper = weekPaper(n, lib)
+  const wkPaperPasses = wkPaper ? getPasses(paperKey(wkPaper)).count : 0
+  const eqTask = tasks.find((t) => t.type === 'maths' && !t.eq)
 
   return (
     <div class="stack">
+      <ReturnBar show={fromToday} />
       <header>
         <p class="eyebrow">Week {n} of 13 · {w.dates}</p>
         <h1>{w.title}</h1>
@@ -62,10 +74,23 @@ function WeekDetail({ n, current }: { n: number; current: number }) {
         <div class="row" style="gap:0.9rem">
           <span class="mono"><strong>{pts}</strong>{target ? ` of ${target} points` : ` of ${max} points`}</span>
           {light ? <span class="chip"><Icon name="moon" /> {lightLabels.join(' · ')}: no target</span> : null}
-          <span class="chip">Saturday design: {w.saturdayDesign}</span>
+          {satDesignId ? (
+            <a class="chip" href={`/library?design=${satDesignId}`}>Saturday design: {w.saturdayDesign}</a>
+          ) : (
+            <span class="chip">Saturday design: {w.saturdayDesign}</span>
+          )}
+          {satDesignId ? (
+            <a class="small" href={`/study/loop?design=${satDesignId}${satTask ? `&task=${satTask.id}` : ''}`}>Start loop →</a>
+          ) : null}
         </div>
         <div class="bar" style="margin-top:0.7rem" role="progressbar" aria-label={`Week ${n} points`} aria-valuemin={0} aria-valuemax={target ?? max} aria-valuenow={pts}><i style={{ width: `${Math.min(100, (pts / (target ?? max)) * 100)}%` }} /></div>
       </header>
+      <div class="week-companions small" aria-label={`Week ${n} companions`}>
+        <span class="eyebrow m0">Companions</span>
+        {wkPaper ? <a class="chip" href={`/library?tab=papers#${paperAnchorId(wkPaper)}`}>Paper: {wkPaper.title.length > 34 ? `${wkPaper.title.slice(0, 33).trimEnd()}…` : wkPaper.title} ({wkPaperPasses}/3)</a> : null}
+        {eqTask ? <button type="button" class="chip" onClick={() => openOverlay({ kind: 'equation', taskId: eqTask.id })}>Equation card</button> : null}
+        <a class="chip" href="/growth">Growth &amp; Deepstash</a>
+      </div>
       <section class="card">
         <p class="eyebrow">DSA focus</p>
         <p class="m0"><strong>{w.dsaFocus}</strong></p>
@@ -75,9 +100,12 @@ function WeekDetail({ n, current }: { n: number; current: number }) {
       {DAY_ORDER.map((d) => {
         const list = tasks.filter((t) => t.day === d)
         if (!list.length) return null
+        const dayIdx = (DOW_NAMES as readonly string[]).indexOf(d)
+        const ymd = dayIdx >= 0 ? addDays(w.startDate, dayIdx) : null
+        const heading = ymd ? `${DOW_NAMES[calDow(ymd)]} · ${formatShort(ymd)}` : 'Any day this week'
         return (
-          <section key={d} id={`day-${d}`} aria-label={d === 'Week' ? 'Any day this week' : d}>
-            <h2 style="font-size:1rem" class="muted">{d === 'Week' ? 'Any day this week' : d}</h2>
+          <section key={d} id={`day-${d}`} aria-label={heading}>
+            <h2 style="font-size:1rem" class="muted">{heading}</h2>
             <ul class="tasks">{list.map((t) => <TaskRow key={t.id} task={t} chunk={chunk} />)}</ul>
           </section>
         )
@@ -91,6 +119,8 @@ function DsaTab() {
   if (!page) return <div class="skeleton" />
   return (
     <div class="stack">
+      <ContestStrip />
+      <DsaMastery />
       <Html html={page.dsaHtml} class="prose small" />
       <section id="boss" class="card stack" aria-label="The boss problem">
         <h2 class="m0">The boss problem</h2>
@@ -123,18 +153,21 @@ const TRACK_BLURB: Record<Tab, string> = {
 }
 
 export default function Weeks({ sel }: { sel?: string }) {
+  const { query } = useLocation()
+  const fromToday = query.from === 'today'
   const date = today.value
   const current = dayInfo(date).week
   const tab = (TABS.find((t) => t.id === sel)?.id ?? null) as Tab | null
   const n = tab ? current : Math.min(13, Math.max(1, Number(sel) || current))
   useTitle(tab ? TABS.find((t) => t.id === tab)!.label : `Week ${n}`)
-  const body = useMemo(() => <WeekDetail n={n} current={current} />, [n, current])
+  const body = useMemo(() => <WeekDetail n={n} current={current} fromToday={fromToday} />, [n, current, fromToday])
   return (
     <div class="page page--rail-top">
       <div class="slot-rail"><Timeline selected={n} current={tab ? 0 : current} /></div>
       <div class="slot-main">
         {tab ? (
           <div class="stack">
+            <ReturnBar show={fromToday} />
             <header>
               <p class="eyebrow">Reference for every week</p>
               <h1>{TABS.find((t) => t.id === tab)!.label}</h1>

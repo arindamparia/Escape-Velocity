@@ -104,7 +104,7 @@ export function Review() {
           )}
         </div>
       </section>
-      <p class="small muted">Week {week}: {w.title}.</p>
+      <p class="small muted">Week {week}: {w.title}. Also see your <a href="/growth/progress#review">Growth Sunday review</a>.</p>
     </div>
   )
 }

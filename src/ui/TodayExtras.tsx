@@ -1,5 +1,6 @@
 import { engine } from '../lib/app'
-import { weekHasLightDay } from '../lib/dates'
+import { addDays, calDow, DOW_NAMES, weekHasLightDay } from '../lib/dates'
+import { showTodayDashboard } from '../lib/focusMode'
 import { plan } from '../lib/plan'
 import { weekPoints, weekTarget } from '../lib/points'
 import { coreTasks, tasksOn } from '../lib/today'
@@ -41,13 +42,12 @@ export function WeekDays({ week, todayName }: { week: number; todayName: string 
         {days.map((d, i) => {
           const list = coreTasks(tasksOn(week, d)).filter((t) => t.type !== 'rest')
           const n = list.filter((t) => done.has(t.id)).length
-          const date = plan.weeks[week - 1].startDate
-          const ymd = new Date(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10) + i)).toISOString().slice(0, 10)
+          const ymd = addDays(plan.weeks[week - 1].startDate, i)
           const light = plan.config.lightDays.some((l) => ymd >= l.from && ymd <= l.to)
           return (
             <li key={d}>
               <a href={`/weeks/${week}#day-${d}`} aria-current={d === todayName ? 'date' : undefined} data-light={light}>
-                <span>{d}</span>
+                <span>{DOW_NAMES[calDow(ymd)]}</span>
                 <span class="muted small">{light ? <><Icon name="moon" /> light day</> : list.length ? `${n} of ${list.length}` : '–'}</span>
                 <span>{d === todayName ? 'Today' : list.length && n === list.length ? <Icon name="check" label="all done" /> : ''}</span>
               </a>
@@ -97,19 +97,24 @@ export function MiniTimeline({ week }: { week: number }) {
 /** The right-hand column of Today: how far you have come, and the week's star map. (The week's equation is a task in the list, and the bonus one is in the Optional fold: it is no longer shown a third time here.) */
 export default function TodayAside({ week }: { week: number; chunk?: WeekChunk | null; during?: boolean }) {
   const [showSky, setShowSky] = useState(false)
+  const fullDash = showTodayDashboard.value
   useEffect(() => {
     const idle = (cb: () => void) => ('requestIdleCallback' in window ? window.requestIdleCallback(cb) : setTimeout(cb, 120))
     idle(() => setShowSky(true))
   }, [])
   return (
     <>
-      <EvidenceStrip />
       <section class="card" aria-label="Constellation">
         <p class="eyebrow"><PencilStar class="noprint" />This week’s constellation</p>
         <div style="aspect-ratio:16/10">{showSky ? <ErrorBoundary onError={(e) => console.error(e)}><Constellation week={week} /></ErrorBoundary> : <div class="sky" />}</div>
         <p class="small muted" style="margin-top:0.6rem">Every task you tick lights a star. <a href={`/weeks/${week}`}>See week {week}</a></p>
       </section>
-      <div class="only-wide" style="min-height:26rem"><MiniTimeline week={week} /></div>
+      <Disclosure class="card" title="Progress & 13-week overview" open={fullDash}>
+        <div class="stack" style="margin-top:0.7rem">
+          <EvidenceStrip />
+          <MiniTimeline week={week} />
+        </div>
+      </Disclosure>
       <div style="min-height:2.4rem"><Routine /></div>
     </>
   )

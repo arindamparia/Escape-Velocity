@@ -2,16 +2,15 @@
 // you have, a fresh start each week with a recap and your own "if … then …" plans, a rest nudge, and your momentum.
 // Everything comes from src/lib/rhythm.ts (pure, tested). Few words, no streak that breaks on one missed day, nothing
 // that moves: it has to read the same in the Paper theme.
-import { useState } from 'preact/hooks'
+import { useMemo, useState } from 'preact/hooks'
 import { addDays, DOW_NAMES } from '../lib/dates'
-import { engine, findNote } from '../lib/app'
+import { engine, findNote, toggleTask } from '../lib/app'
 import { plan, taskLabel, weekLoaded } from '../lib/plan'
 import { activityDates, coreTasks, tasksOn } from '../lib/today'
 import { chapterNow, fitInto, focusMark, focusMinutes, formatMinutes, intentionRef, leftToday, momentum, needsRest, recap, taskMinutes, type Momentum } from '../lib/rhythm'
 import { algotracker } from '../lib/solved'
-import { useMemo } from 'preact/hooks'
 import { NoteEditor } from './NoteEditor'
-import { TYPE_LABEL } from './Task'
+import { actionsFor, TYPE_LABEL } from './Task'
 import { CoachLine } from './GrowthToday'
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
@@ -54,8 +53,8 @@ export function RestNote({ m }: { m: Momentum }) {
 const BUDGETS = [30, 60, 90, 120] as const
 
 /** "I only have an hour": the open work that fits, most valuable first. */
-export function HourBox({ week, dow, done }: { week: number; dow: number; done: ReadonlySet<string> }) {
-  const [budget, setBudget] = useState<number>(0)
+export function HourBox({ week, dow, done, defaultBudget = 0 }: { week: number; dow: number; done: ReadonlySet<string>; defaultBudget?: number }) {
+  const [budget, setBudget] = useState<number>(defaultBudget)
   const r = budget ? fitInto(budget, week, dow, done) : null
   return (
     <section class="hour" data-testid="hour-box" aria-label="Only have a little time?">
@@ -69,11 +68,20 @@ export function HourBox({ week, dow, done }: { week: number; dow: number; done: 
             <>
               <ul class="plain" style="margin:0;padding:0;list-style:none;display:grid;gap:0.5rem">
                 {r.tasks.map((t) => {
-                  const text = t.week ? weekLoaded.get(t.week)?.tasks[t.id]?.text : undefined
+                  const chunk = t.week ? weekLoaded.get(t.week) ?? null : null
+                  const text = chunk?.tasks[t.id]?.text
+                  const acts = actionsFor(t, chunk, { fromToday: true })
+                  const primary = acts.find((a) => a.primary) ?? acts[0]
                   return (
-                    <li key={t.id}>
-                      <a href={`/weeks/${t.week}#${t.id}`}><strong>{taskLabel(t.id)}</strong></a> <span class="chip">{TYPE_LABEL[t.type] ?? t.type}</span> <span class="small muted">{formatMinutes(taskMinutes(t))}{t.points ? ` · +${t.points}` : ''}</span>
-                      {text ? <div class="small muted">{clip(text, 110)}</div> : null}
+                    <li key={t.id} class="row row--between" style="align-items:flex-start;gap:0.5rem">
+                      <div style="flex:1;min-width:12rem">
+                        <a href={`/weeks/${t.week}#${t.id}`}><strong>{taskLabel(t.id)}</strong></a> <span class="chip">{TYPE_LABEL[t.type] ?? t.type}</span> <span class="small muted">{formatMinutes(taskMinutes(t))}{t.points ? ` · +${t.points}` : ''}</span>
+                        {text ? <div class="small muted">{clip(text, 110)}</div> : null}
+                      </div>
+                      <div class="row" style="gap:0.35rem;flex-shrink:0">
+                        {primary ? <button type="button" class="btn btn--small btn--primary" onClick={primary.run}>{primary.label.replace(/^Start (\d+)-min timer$/, 'Start $1m')}</button> : null}
+                        <button type="button" class="btn btn--small btn--ghost" onClick={() => toggleTask(t.id)}>Tick</button>
+                      </div>
                     </li>
                   )
                 })}

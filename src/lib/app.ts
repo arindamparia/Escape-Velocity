@@ -27,11 +27,13 @@ export type Overlay =
   | { kind: 'palette' }
   | { kind: 'shortcuts' }
   | { kind: 'why'; taskId: string }
-  | { kind: 'log'; difficulty?: 'medium' | 'hard'; minutes?: number; minimum?: boolean }
+  | { kind: 'log'; difficulty?: 'easy' | 'medium' | 'hard'; minutes?: number; minimum?: boolean; title?: string; url?: string }
   | { kind: 'design'; id: string }
   | { kind: 'equation'; taskId: string }
   | { kind: 'onboarding' }
   | { kind: 'mywhy' }
+  | { kind: 'flashcards' }
+  | { kind: 'redraws' }
 export const overlay = signal<Overlay | null>(null)
 export const openOverlay = (o: Overlay) => { overlay.value = o }
 export const closeOverlay = () => { overlay.value = null }
@@ -51,6 +53,21 @@ export const needsOnboarding = computed(
   () => engine.hydrated.value && !onboarded.value && (sync.lastSyncedAt.value !== null || sync.status.value === 'offline' || sync.status.value === 'error'),
 )
 export const chimeOn = computed(() => engine.settings.value.get('chime') === '1')
+export const LEETCODE_USER_REF = 'cfg:leetcode_username'
+export const triggerRef = (slug: string) => `trigger:${slug.toLowerCase()}`
+export const leetcodeUsername = computed(
+  () => engine.state.value.notes.find((n) => n.kind === 'free' && n.refId === LEETCODE_USER_REF)?.body.trim() ?? '',
+)
+/** Saved 1-line "When you see X → try Y" pattern triggers stored in the synced note table (no D1 migration). */
+export const savedTriggers = computed(() =>
+  engine.state.value.notes
+    .filter((n) => n.kind === 'free' && n.refId?.startsWith('trigger:') && n.body.trim().length > 0)
+    .map((n) => ({ slug: n.refId!.slice('trigger:'.length), body: n.body.trim(), updatedAt: n.updatedAt }))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+)
+export function saveTrigger(slug: string, body: string): void {
+  saveNote('free', triggerRef(slug), body.trim().slice(0, 300))
+}
 
 /** The look is this device's own (localStorage, applied before first paint): it is never sent to the server. */
 export function setTheme(pref: ThemePref): void {

@@ -106,7 +106,7 @@ export function activityDates(s: AppState, solved: readonly SolvedProblem[] = []
   // Growth (its cards and its grow: notes) is a separate track: it never makes a study day active, so it cannot move the
   // streak, the welcome-back or the rest note
   for (const r of planCardRows(s.flashcards)) add(toDay(r.updatedAt))
-  for (const r of s.notes) if (!isGrowthNote(r.refId)) add(toDay(r.updatedAt))
+  for (const r of s.notes) if (!isGrowthNote(r.refId) && !isConfigNote(r.refId)) add(toDay(r.updatedAt))
   for (const r of s.decisionCards) add(toDay(r.updatedAt))
   for (const r of s.designStatus) add(toDay(r.updatedAt))
   return out
@@ -114,6 +114,9 @@ export function activityDates(s: AppState, solved: readonly SolvedProblem[] = []
 
 /** A note that belongs to the Growth track (grow:anchor:morning, grow:try:law-03 …). */
 export const isGrowthNote = (refId: string | null | undefined): boolean => !!refId && refId.startsWith('grow:')
+/** An internal device-synced value kept in the notes table (cfg:leetcode_username, trigger:<slug>). */
+export const isConfigNote = (refId: string | null | undefined): boolean =>
+  !!refId && (refId.startsWith('cfg:') || refId.startsWith('trigger:'))
 
 /** Consecutive days with no activity ending yesterday, counting only plan days that are not light days. */
 export function missedDays(activity: ReadonlySet<string>, today: string, startDate: string, lightDays: LightDayRange[]): number {

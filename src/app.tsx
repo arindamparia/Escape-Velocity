@@ -1,11 +1,14 @@
 import { ErrorBoundary, LocationProvider, Route, Router, lazy, useLocation } from 'preact-iso'
-import { signal } from '@preact/signals'
 import { useEffect } from 'preact/hooks'
 import { BRAND, soundActive, soundState, toggleFocusSound } from './tools/focusSound'
 import { closeOverlay, engine, needsOnboarding, openOverlay, overlay, say, setTheme, sync, toast, toastAction, toggleTask } from './lib/app'
 import { focusId, focusList } from './lib/focus'
+import { applyFocusDesk, focusDesk, setFocusDesk, toggleFocusDesk } from './lib/focusMode'
 import { followHash, watchHash } from './lib/anchor'
+import { loopRun } from './lib/loop'
 import { navigate } from './lib/nav'
+import { taskById, taskLabel } from './lib/plan'
+import { readLeetCodeOnOpen } from './lib/leetcode'
 import { readSolvedOnOpen } from './lib/solved'
 import Today from './pages/Today'
 import { THEME_PREFS } from './theme/themes'
@@ -14,6 +17,7 @@ import { Boundary } from './ui/Boundary'
 import { lazyPage } from './ui/lazyPage'
 import { Icon } from './ui/Icon'
 import { Rocket } from './ui/Doodles'
+import { dismissTimer, KIND_LABEL, timer } from './tools/timer'
 import { TimerChip } from './tools/TimerChip'
 
 const Overlays = lazy(() => import('./ui/Overlays'))
@@ -48,25 +52,9 @@ function SyncDot() {
   )
 }
 
-const FOCUS_KEY = 'ev:focus-desk'
-function loadFocusDesk(): boolean {
-  try { return localStorage.getItem(FOCUS_KEY) === '1' } catch { return false }
-}
-const focusDesk = signal<boolean>(loadFocusDesk())
-function applyFocusDesk(on: boolean) {
-  if (on) document.documentElement.setAttribute('data-focus-desk', '1')
-  else document.documentElement.removeAttribute('data-focus-desk')
-}
-function toggleFocusDesk() {
-  const next = !focusDesk.peek()
-  focusDesk.value = next
-  applyFocusDesk(next)
-  try { if (next) localStorage.setItem(FOCUS_KEY, '1'); else localStorage.removeItem(FOCUS_KEY) } catch { /* ignore */ }
-  say(next ? 'Focus desk on (press f to exit).' : 'Focus desk off.', 1800)
-}
-
 function TopBar() {
   const { path } = useLocation()
+  const loop = loopRun.value
   return (
     <header class="topbar">
       <a class="brand" href="/" aria-label="Escape Velocity, Today"><Icon name="orbit" /><span>Escape Velocity</span></a>
@@ -75,6 +63,11 @@ function TopBar() {
       </nav>
       <span class="spacer" />
       <SyncDot />
+      {loop && !path.startsWith('/study/loop') ? (
+        <a class="iconbtn loop-pill" href="/study/loop" title="Return to your active Learning Loop">
+          <Icon name="orbit" /><span class="btn-label">Loop · Step {loop.step}</span>
+        </a>
+      ) : null}
       <TimerChip />
       <button type="button" class="iconbtn" aria-pressed={focusDesk.value} aria-label="Focus desk mode (f)" title="Focus desk mode (f)" onClick={toggleFocusDesk}>
         <Icon name="book" /><span class="btn-label">{focusDesk.value ? 'Exit focus' : 'Focus'}</span>
@@ -84,6 +77,63 @@ function TopBar() {
       </button>
       <a class="iconbtn" href="/settings" aria-label="Settings" aria-current={path === '/settings' ? 'page' : undefined}><Icon name="sliders" /><span class="btn-label">Settings</span></a>
     </header>
+  )
+}
+
+function SessionWrapUp() {
+  const t = timer.value
+  if (!t?.finishedAt) return null
+  const task = t.refId ? taskById.get(t.refId) : undefined
+  const done = task ? engine.doneSet.value.has(task.id) : false
+  const isDsa = t.kind === 'dsa' || t.kind === 'boss' || t.kind === 'restart' || t.kind === 'hard'
+  const isPaper = t.kind === 'paper'
+  const isConcept = t.kind === 'concept' || t.kind === 'infra'
+  return (
+    <div class="wrapup noprint" role="region" aria-label="Session finished">
+      <div class="wrapup__text">
+        <strong>{KIND_LABEL[t.kind] ?? 'Focus'} complete</strong>
+        <span class="small muted"> · {t.plannedMin} min{task ? ` · ${taskLabel(task.id)}` : t.label ? ` · ${t.label}` : ''}</span>
+      </div>
+      <div class="row wrapup__actions">
+        {isDsa ? (
+          <button
+            type="button"
+            class="btn btn--small btn--primary"
+            onClick={() => {
+              const mins = t.plannedMin
+              const diff = t.kind === 'boss' || t.kind === 'hard' ? 'hard' : 'medium'
+              dismissTimer()
+              openOverlay({ kind: 'log', difficulty: diff, minutes: mins })
+            }}
+          >Log problem</button>
+        ) : null}
+        {isPaper ? (
+          <button
+            type="button"
+            class="btn btn--small btn--primary"
+            onClick={() => {
+              dismissTimer()
+              document.querySelector('[data-testid="today-paper-habit"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            }}
+          >Mark step done</button>
+        ) : null}
+        {isConcept && task?.hasWhy ? (
+          <button
+            type="button"
+            class="btn btn--small btn--primary"
+            onClick={() => {
+              const id = task.id
+              dismissTimer()
+              openOverlay({ kind: 'why', taskId: id })
+            }}
+          >Write why-note</button>
+        ) : null}
+        {task && !done ? (
+          <button type="button" class="btn btn--small" onClick={() => { toggleTask(task.id); dismissTimer() }}><Icon name="check" /> Mark done</button>
+        ) : null}
+        <button type="button" class="btn btn--small btn--ghost" onClick={dismissTimer}>Dismiss</button>
+      </div>
+    </div>
   )
 }
 
@@ -109,8 +159,17 @@ function Banners() {
         </div>
       ) : s === 'signed-out' ? (
         <div class="banner banner--warn" role="alert">
-          <span><Icon name="warn" /> Signed out. Your changes are saved on this device and will sync after you sign in.</span>
-          <button type="button" class="btn btn--small btn--primary" onClick={() => location.reload()}>Sign in again</button>
+          <span>
+            <Icon name="warn" /> Signed out{sync.authReason.value ? ` (${sync.authReason.value})` : ''}. Your changes are saved on this device and will sync after you sign in.
+          </span>
+          <div class="row" style="gap:0.4rem">
+            <button
+              type="button"
+              class="btn btn--small btn--primary"
+              onClick={() => location.assign(`/api/auth/login?next=${encodeURIComponent(location.pathname + location.search)}`)}
+            >Sign in again</button>
+            <a class="btn btn--small btn--ghost" href="/cdn-cgi/access/logout">Switch account</a>
+          </div>
         </div>
       ) : null}
     </>
@@ -135,6 +194,7 @@ function useShortcuts() {
         return
       }
       if (typing || e.metaKey || e.ctrlKey || e.altKey || overlay.peek()) return
+      if (e.key === 'Escape' && focusDesk.peek()) { setFocusDesk(false, true); return }
       const { tasks, chunk } = focusList.peek()
       const idx = tasks.findIndex((t) => t.id === focusId.peek())
       switch (e.key) {
@@ -180,6 +240,7 @@ function Shell() {
   useShortcuts()
   useEffect(() => { applyFocusDesk(focusDesk.peek()) }, [])
   useEffect(readSolvedOnOpen, [])
+  useEffect(readLeetCodeOnOpen, [])
   useEffect(() => watchHash(), [])
   const { path, url } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [path.split('/')[1]])
@@ -189,6 +250,7 @@ function Shell() {
     <>
       <Banners />
       <TopBar />
+      <SessionWrapUp />
       <main id="main">
         <Boundary key={path.split('/')[1] || 'today'}>
           <ErrorBoundary onError={(e) => console.error(e)}>

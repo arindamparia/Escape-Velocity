@@ -11,6 +11,7 @@ import { BossHow } from './BossHow'
 import { Disclosure } from './Disclosure'
 import { CapstoneLinks } from './CapstoneLinks'
 import { StudyPanel } from './Resources'
+import { isAiDesignId } from '../lib/relations'
 import { PRESETS, startTimer } from '../tools/timer'
 
 export const TYPE_LABEL: Record<TaskType, string> = {
@@ -39,24 +40,26 @@ export function pickedDesign(taskId: string): string | undefined {
 }
 
 /** What opens next to a task, by its type (plan section 2, "Contextual surfacing"). */
-export function actionsFor(task: PlanTask, chunk: WeekChunk | null): TaskAction[] {
+export function actionsFor(task: PlanTask, chunk: WeekChunk | null, opts: { fromToday?: boolean } = {}): TaskAction[] {
   const id = task.id
+  const from = opts.fromToday ? '&from=today' : ''
+  const fromQ = opts.fromToday ? '?from=today' : ''
   switch (task.type) {
     case 'dsa':
       return [
-        { label: `Start ${PRESETS.dsa}-min timer`, primary: true, run: () => startTimer('dsa', PRESETS.dsa, { refId: id }) },
+        { label: `Start ${PRESETS.dsa}-min timer`, primary: true, run: () => startTimer('dsa', PRESETS.dsa, { refId: id, autoFocus: true }) },
         { label: 'Log a problem', run: () => openOverlay({ kind: 'log' }) },
       ]
     case 'boss':
-      return [{ label: `Start ${PRESETS.boss}-min timer`, primary: true, run: () => startTimer('boss', PRESETS.boss, { refId: id, openEnded: true }) }]
+      return [{ label: `Start ${PRESETS.boss}-min timer`, primary: true, run: () => startTimer('boss', PRESETS.boss, { refId: id, openEnded: true, autoFocus: true }) }]
     case 'concept':
     case 'infra':
       return task.hasWhy
         ? [{ label: 'Open note', primary: true, run: () => openOverlay({ kind: 'why', taskId: id }) }]
-        : [{ label: `Start ${PRESETS[task.type]}-min timer`, primary: true, run: () => startTimer(task.type, PRESETS[task.type], { refId: id }) }]
+        : [{ label: `Start ${PRESETS[task.type]}-min timer`, primary: true, run: () => startTimer(task.type, PRESETS[task.type], { refId: id, autoFocus: true }) }]
     case 'design': {
       const d = task.designs?.[0]
-      return [{ label: 'Start learning loop', primary: true, run: () => navigate(`/study/loop?design=${d}&task=${id}`) }]
+      return [{ label: 'Start learning loop', primary: true, run: () => navigate(`/study/loop?design=${d}&task=${id}${from}`) }]
     }
     case 'design2':
       return (task.designs ?? []).map((d) => ({
@@ -64,28 +67,28 @@ export function actionsFor(task: PlanTask, chunk: WeekChunk | null): TaskAction[
         primary: pickedDesign(id) === d,
         run: () => {
           saveNote('free', pickKey(id), d)
-          navigate(`/study/loop?design=${d}&task=${id}&short=1`)
+          navigate(`/study/loop?design=${d}&task=${id}&short=1${from}`)
         },
       }))
     case 'lld':
-      return [{ label: `Start ${PRESETS.lld}-min timer`, primary: true, run: () => startTimer('lld', PRESETS.lld, { refId: id }) }]
+      return [{ label: `Start ${PRESETS.lld}-min timer`, primary: true, run: () => startTimer('lld', PRESETS.lld, { refId: id, autoFocus: true }) }]
     case 'maths':
       return [{ label: 'Open equation card', primary: true, run: () => openOverlay({ kind: 'equation', taskId: id }) }]
     case 'paper':
       return [
-        { label: 'Open the paper page', primary: true, run: () => navigate(`/library?tab=papers#${id}`) },
-        { label: `Start ${PRESETS.paper}-min timer`, run: () => startTimer('paper', PRESETS.paper, { refId: id }) },
+        { label: 'Open the paper page', primary: true, run: () => navigate(`/library?tab=papers${from}#${id}`) },
+        { label: `Start ${PRESETS.paper}-min timer`, run: () => startTimer('paper', PRESETS.paper, { refId: id, autoFocus: true }) },
       ]
     case 'redraw':
-      return [{ label: 'Open redraw queue', primary: true, run: () => navigate('/study/redraws') }]
+      return [{ label: 'Open redraw queue', primary: true, run: () => navigate(`/study/redraws${fromQ}`) }]
     case 'capstone':
-      return [{ label: 'Open this milestone', primary: true, run: () => navigate(`/weeks/capstone#${id}`) }]
+      return [{ label: 'Open this milestone', primary: true, run: () => navigate(`/weeks/capstone${fromQ}#${id}`) }]
     case 'mock':
-      return [{ label: 'Start mock mode', primary: true, run: () => navigate('/study/mock') }]
+      return [{ label: 'Start mock mode', primary: true, run: () => navigate(`/study/mock${fromQ}`) }]
     case 'story':
-      return [{ label: 'Open STAR notes', primary: true, run: () => navigate('/study/notes?tab=stories') }]
+      return [{ label: 'Open STAR notes', primary: true, run: () => navigate(`/study/notes?tab=stories${from}`) }]
     case 'review':
-      return [{ label: 'Start Sunday review', primary: true, run: () => navigate('/progress/review') }]
+      return [{ label: 'Start Sunday review', primary: true, run: () => navigate(`/progress/review${fromQ}`) }]
     case 'mindset':
       return [{ label: 'Write your why', primary: true, run: () => openOverlay({ kind: 'mywhy' }) }]
     default:
@@ -128,15 +131,23 @@ function DsaProgress({ task, locked }: { task: PlanTask; locked: boolean }) {
 }
 
 /** Where this task connects to the rest of the site: the pages that know more about it. */
-function Related({ task }: { task: PlanTask }) {
+function Related({ task, chunk }: { task: PlanTask; chunk: WeekChunk | null }) {
   const links: [string, string][] = []
   if (task.gap) links.push([`Gap check ${task.gap}`, `/library?tab=gaps#${task.gap}`])
+  if (task.type === 'dsa') links.push(['DSA track', '/weeks/dsa'], ['Solved problems', '/progress/problems'])
   if (task.type === 'lld') links.push(['Machine-coding list', '/library?tab=machine'])
   if (task.type === 'boss') links.push(['How a boss problem works', '/weeks/dsa#boss'], ['Solved problems', '/progress/problems'])
   if (task.type === 'maths') links.push(['Formula sheet', '/study/formulas'])
   if (task.type === 'paper') links.push(['All papers', '/library?tab=papers'])
   if (task.type === 'mock') links.push(['Interview prep', '/weeks/interview'])
   if (task.type === 'story') links.push(['STAR stories', '/study/notes?tab=stories'])
+  if (task.type === 'capstone') links.push(['Architecture flow', '/weeks/capstone#flow'])
+  if (task.type === 'ai') links.push(['AI & Inference Lab', '/study/envelope?tab=ai'], ['AI papers', '/library?tab=papers'])
+  if ((task.type === 'design' || task.type === 'design2') && task.designs?.[0]) {
+    const dId = task.designs[0]
+    const ai = isAiDesignId(dId, chunk?.designs[dId]?.name)
+    links.push(['Design sheet', `/library?design=${dId}`], [ai ? 'AI & Inference Lab' : 'Envelope calculator', `/study/envelope${ai ? '?tab=ai' : ''}`])
+  }
   if (task.hasWhy) links.push(['My why-notes', '/study/notes'])
   if (!links.length) return null
   return <p class="small related" aria-label="Related">{links.map(([label, href], i) => <>{i ? ' · ' : ''}<a key={href} href={href}>{label}</a></>)}</p>
@@ -152,7 +163,7 @@ function Related({ task }: { task: PlanTask }) {
 export function TaskRow({ task, chunk, focused = false, actions = true, inWeek = false, compact = false, plain = false }: { task: PlanTask; chunk: WeekChunk | null; focused?: boolean; actions?: boolean; /** link the label to the task in its week (on Today; the week page is already there) */ inWeek?: boolean; compact?: boolean; plain?: boolean }) {
   const done = engine.doneSet.value.has(task.id)
   const entry = chunk?.tasks[task.id]
-  const list = actions && !done ? actionsFor(task, chunk) : []
+  const list = actions && !done ? actionsFor(task, chunk, { fromToday: inWeek }) : []
   const primary = list.find((a) => a.primary) ?? list[0]
   const others = list.filter((a) => a !== primary)
   const pick = task.type === 'design2' ? pickedDesign(task.id) : undefined
@@ -162,7 +173,7 @@ export function TaskRow({ task, chunk, focused = false, actions = true, inWeek =
       <TaskCheck task={task} />
       <div>
         <div class="task__meta">
-          {termOf(task) ? <a class="chip" href={`/guide#${termOf(task)}`} title="What is this?">{labelOf(task)}</a> : <span class="chip">{labelOf(task)}</span>}
+          {!inWeek && termOf(task) ? <a class="chip" href={`/guide#${termOf(task)}`} title="What is this?">{labelOf(task)}</a> : <span class="chip">{labelOf(task)}</span>}
           {task.optional ? <span class="chip" title="An extra: skip it freely. It never counts against the day or the week.">optional</span> : null}
           {task.company ? <a class="chip chip--accent" href={`/library?tab=companies&company=${encodeURIComponent(task.company)}`} title="What this company asks">asked at {task.company}</a> : null}
           {inWeek && task.week ? <a class="small" href={`/weeks/${task.week}#${task.id}`} title="See this task in its week">{taskLabel(task.id)}</a> : <span class="muted small">{taskLabel(task.id)}</span>}
@@ -178,7 +189,7 @@ export function TaskRow({ task, chunk, focused = false, actions = true, inWeek =
         {compact ? null : (
           <>
             {task.type === 'boss' ? <BossHow /> : null}
-            <Related task={task} />
+            <Related task={task} chunk={chunk} />
             {task.type === 'capstone' && entry ? <CapstoneLinks taskId={task.id} text={entry.text} /> : null}
             <StudyPanel items={chunk?.resources?.[task.id]} design={task.type === 'design' || task.type === 'design2'} />
             {pick ? <div class="small muted">Your pick: <strong>{chunk?.designs[pick]?.name ?? pick}</strong></div> : null}

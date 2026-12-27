@@ -3,7 +3,8 @@
 import { Hono } from 'hono'
 import { OpsRequestSchema, type Op } from '../shared/schemas'
 import { ask, aiStatus, AskError, reindex } from './ask'
-import { parseSolved, readSolved, setDevSolved } from './solved'
+import { readContests, readLeetCodeSync, setDevLeetCode } from './leetcode'
+import { markSolved, parseSolved, readSolved, setDevSolved } from './solved'
 import { accessConfigured, verifyAccess } from './access'
 import type { Env } from './env'
 import { applyOps, checkAgainstPlan, OpError } from './ops'
@@ -34,6 +35,7 @@ app.use('*', async (c, next) => {
 app.post('/dev/reset', async (c) => {
   if (c.env.ENVIRONMENT !== 'dev') return err('not_found', 'No such API route', 404)
   setDevSolved(null)
+  setDevLeetCode(null)
   const db = c.env.DB
   await db.batch([
     db.prepare('DELETE FROM task_progress'),
@@ -60,10 +62,38 @@ app.post('/dev/solved', async (c) => {
   return json({ ok: true })
 })
 
+// Test-only: mock LeetCode GraphQL responses (dev only).
+app.post('/dev/leetcode', async (c) => {
+  if (c.env.ENVIRONMENT !== 'dev') return err('not_found', 'No such API route', 404)
+  const body = (await c.req.json().catch(() => null)) as Parameters<typeof setDevLeetCode>[0]
+  setDevLeetCode(body ?? null)
+  return json({ ok: true })
+})
+
 app.get('/state', async (c) => json(await readState(c.env.DB)))
 
-// Problems solved in AlgoTracker, read live from its database (see worker/solved.ts).
+// Top-level re-auth bounce: Cloudflare Access intercepts unauthenticated navigations here, then returns to `next`.
+app.get('/auth/login', (c) => {
+  const raw = c.req.query('next') ?? '/'
+  const next = raw.startsWith('/') && !raw.startsWith('//') ? raw : '/'
+  return c.redirect(next, 302)
+})
+
+// Problems solved in AlgoTracker, read live from its database and optionally marked done on write-back (see worker/solved.ts).
 app.get('/solved', async (c) => json(await readSolved(c.env)))
+app.post('/solved/mark', async (c) => {
+  const body = (await c.req.json().catch(() => null)) as { lcNumber?: unknown; solvedAt?: unknown } | null
+  const lcNumber = typeof body?.lcNumber === 'number' ? body.lcNumber : NaN
+  const solvedAt = typeof body?.solvedAt === 'string' ? body.solvedAt : undefined
+  if (!Number.isInteger(lcNumber) || lcNumber <= 0 || lcNumber > 100000) {
+    return err('invalid_body', 'lcNumber must be a positive integer', 400)
+  }
+  return json(await markSolved(c.env, lcNumber, solvedAt))
+})
+
+// Public LeetCode contests, daily challenge, and user recent ACs (see worker/leetcode.ts).
+app.get('/leetcode/contests', async (c) => json(await readContests(c.env, c.req.query('force') === '1')))
+app.get('/leetcode/sync', async (c) => json(await readLeetCodeSync(c.env, c.req.query('username'), c.req.query('force') === '1')))
 
 // The AI search (worker/ask.ts): a grounded answer, the corpus status, and the one-click semantic reindex.
 app.post('/ask', async (c) => {
@@ -81,7 +111,7 @@ app.post('/ai/reindex', async (c) => {
     return json(await reindex(c.env))
   } catch (e) {
     if (e instanceof AskError) return err(e.code, e.message, e.status)
-    return err('upstream', 'Indexing failed. Check that the Vectorize index exists with 768 dimensions and cosine distance.', 502)
+    return err('upstream', `Indexing failed (${e instanceof Error ? e.message : 'unknown error'}). Check PINECONE_API_KEY and PINECONE_INDEX_HOST.`, 502)
   }
 })
 

@@ -6,7 +6,7 @@ import { useMemo, useState } from 'preact/hooks'
 import { BLOCKS, BOOKS, type BookId, type GrowthIndex } from '../../shared/growth-types'
 import { engine, findNote } from '../lib/app'
 import { today } from '../lib/clock'
-import { addDays, blockOf, formatShort, isLateNight, weekStart } from '../lib/dates'
+import { addDays, blockOf, calDow, formatShort, isLateNight, weekStart } from '../lib/dates'
 import {
   anchorFor, anchorRef, blockFor, bookProgress, coachWeek, growthWeekCount, growthWeeks, habitsOf, identityFor, identityRef, learnedMap,
   reviewRef, scenarioChoice, scenarioOpen, sessionFor, votesBetween,
@@ -36,13 +36,16 @@ const thisWeek = (day: string) => {
 
 function Rail({ view }: { view: View }) {
   const index = usePage('growth')
+  const books = index?.books ?? []
+  const inBook = (BOOKS as readonly string[]).includes(view)
   const link = (href: string, label: string, here: boolean) => <li key={href}><a href={href} aria-current={here ? 'page' : undefined}>{label}</a></li>
   return (
     <nav class="slot-rail noprint grow-rail" aria-label="Growth">
       <p class="eyebrow">Every day</p>
       <ul class="toollist">{link('/growth', 'Today’s session', view === '')}</ul>
-      <p class="eyebrow">Library</p>
-      <ul class="toollist">{(index?.books ?? []).map((b) => link(`/growth/${b.id}`, b.title, view === b.id))}</ul>
+      <Disclosure title={`Library (${books.length || 8} books)`} open={inBook}>
+        <ul class="toollist">{books.map((b) => link(`/growth/${b.id}`, b.title, view === b.id))}</ul>
+      </Disclosure>
       <p class="eyebrow">Practice</p>
       <ul class="toollist">{link('/growth/scenarios', 'Scenarios', view === 'scenarios')}{link('/growth/habits', 'Habits and anchors', view === 'habits')}</ul>
       <p class="eyebrow">Look back</p>
@@ -102,6 +105,16 @@ function Identity({ index }: { index: GrowthIndex }) {
 }
 
 function Step({ n, title, id, children, done }: { n: number; title: string; id: string; done?: boolean; children: preact.ComponentChildren }) {
+  // Collapse steps that were ALREADY done on arrival; keep active steps open while you complete them in-session.
+  const [expanded, setExpanded] = useState(!done)
+  if (done && !expanded) {
+    return (
+      <section class="grow-step grow-step--folded" id={id} aria-label={title} data-done="1">
+        <h2 class="grow-step__title"><span class="grow-step__n" aria-hidden="true">✓</span>{title}<span class="sr"> (done)</span></h2>
+        <button type="button" class="btn btn--small btn--ghost" onClick={() => setExpanded(true)}>Show</button>
+      </section>
+    )
+  }
   return (
     <section class="grow-step" id={id} aria-label={title} data-done={done ? '1' : undefined}>
       <h2 class="grow-step__title"><span class="grow-step__n" aria-hidden="true">{done ? '✓' : n}</span>{title}{done ? <span class="sr"> (done)</span> : null}</h2>
@@ -190,7 +203,7 @@ function Session() {
         <DeepstashPanel />
       </Step>
 
-      {info.dow === 6 ? (
+      {calDow(day) === 6 ? (
         <Step n={++n} title="Sunday: the week in review" id="review" done={!!findNote('free', reviewRef(thisWeek(day).w))?.body.trim()}>
           <WeekReview />
         </Step>
@@ -423,7 +436,7 @@ export default function Growth({ view: raw }: { view?: string }) {
       <section class="slot-main stack" aria-label={title}>
         {view === '' ? <Session /> : view === 'scenarios' ? <Scenarios /> : view === 'habits' ? <HabitsView /> : view === 'progress' ? <ProgressView /> : <Book book={view as BookId} />}
       </section>
-      <div class="slot-aside noprint">{index ? <BookAside index={index} /> : null}</div>
+      <div class="slot-aside noprint">{index && view !== '' ? <BookAside index={index} /> : null}</div>
     </div>
   )
 }

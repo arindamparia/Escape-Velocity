@@ -52,6 +52,7 @@ export function DeepstashPanel() {
           <li><strong>System over heroics:</strong> What policy, guardrail, or feedback loop prevents this class of problem without late-night firefighting?</li>
         </ol>
       </Disclosure>
+      <p class="small muted m0">Pair with: <a href="/library?tab=papers">This week’s papers</a> · <a href="/mindset">Manager principles</a></p>
     </section>
   )
 }

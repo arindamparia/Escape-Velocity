@@ -3,6 +3,7 @@
 import { startFocusSound, stopFocusSound } from './focusSound'
 import { signal } from '@preact/signals'
 import { engine, say } from '../lib/app'
+import { autoFocusOnTimer, setFocusDesk, setTimerActiveAttr } from '../lib/focusMode'
 
 export interface TimerState {
   startedAt: number
@@ -30,9 +31,11 @@ function load(): TimerState | null {
 }
 
 export const timer = signal<TimerState | null>(load())
+setTimerActiveAttr(!!timer.peek() && !timer.peek()?.finishedAt)
 
 function save(t: TimerState | null): void {
   timer.value = t
+  setTimerActiveAttr(!!t && !t.finishedAt)
   try {
     if (t) localStorage.setItem(KEY, JSON.stringify(t))
     else localStorage.removeItem(KEY)
@@ -40,21 +43,31 @@ function save(t: TimerState | null): void {
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('storage', (e) => { if (e.key === KEY) timer.value = load() })
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY) {
+      const next = load()
+      timer.value = next
+      setTimerActiveAttr(!!next && !next.finishedAt)
+    }
+  })
 }
 
-/** Presets per task type: DSA 25 min, hard/boss 40, concept 45, LLD 90. */
-export const PRESETS: Record<string, number> = { dsa: 25, boss: 40, hard: 40, concept: 45, infra: 45, lld: 90, restart: 10, mock: 45, paper: 45 }
+/** Presets per task type: DSA 25 min, hard/boss 40, concept 45, LLD 90, virtual contest 90. */
+export const PRESETS: Record<string, number> = { dsa: 25, boss: 40, hard: 40, concept: 45, infra: 45, lld: 90, restart: 10, mock: 45, paper: 45, contest: 90 }
 /** The quick-start choices (top bar menu and the Timer page): label, kind, minutes. Hard and boss problems run open-ended. */
 export const TIMER_CHOICES: [string, string, number][] = [['DSA', 'dsa', 25], ['Hard / boss', 'boss', 40], ['Concept', 'concept', 45], ['LLD', 'lld', 90]]
 /** What a timer kind is called where it is shown (the top bar, the tab title). */
-export const KIND_LABEL: Record<string, string> = { dsa: 'DSA', boss: 'Boss problem', concept: 'Concept', infra: 'Infra', lld: 'LLD', loop: 'Learning loop', restart: 'Restart', mock: 'Mock', free: 'Focus', hard: 'Hard', paper: 'Paper' }
+export const KIND_LABEL: Record<string, string> = { dsa: 'DSA', boss: 'Boss problem', concept: 'Concept', infra: 'Infra', lld: 'LLD', loop: 'Learning loop', restart: 'Restart', mock: 'Mock', free: 'Focus', hard: 'Hard', paper: 'Paper', contest: 'Virtual contest' }
 export const LOOP_STEP_MIN = [45, 30, 15, 15, 5] as const
 
-export function startTimer(kind: string, plannedMin: number, opts: { refId?: string; label?: string; openEnded?: boolean } = {}): void {
-  save({ startedAt: Date.now(), plannedMin, kind, ...opts })
+export function startTimer(kind: string, plannedMin: number, opts: { refId?: string; label?: string; openEnded?: boolean; autoFocus?: boolean } = {}): void {
+  const { autoFocus, ...rest } = opts
+  save({ startedAt: Date.now(), plannedMin, kind, ...rest })
   document.title = 'Timer running · Escape Velocity'
   startFocusSound() // from the click that started the timer, so the browser allows sound
+  if (autoFocus && autoFocusOnTimer.peek()) {
+    setFocusDesk(true, false)
+  }
   // a hidden tab slows its ticks down: one check at the due time makes sure the finish (and its notification) is not left waiting for you to come back
   if (!opts.openEnded) setTimeout(() => checkTimer(), plannedMin * 60_000 + 400)
 }

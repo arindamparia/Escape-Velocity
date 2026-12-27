@@ -5,6 +5,7 @@ import { createStore as createKv, get, set, type UseStore } from 'idb-keyval'
 import type { Op, OpOf, OpType } from '../../shared/schemas'
 import { EMPTY_STATE, type AppState } from '../../shared/state'
 import { plan } from './plan'
+import { leetcodeProfile } from './leetcode'
 import { autoDone, mergeProblems, perDay } from './problems'
 import { applyOp, applyOps } from './reduce'
 import { algotracker } from './solved'
@@ -63,8 +64,8 @@ export function createEngine(deps: EngineDeps = {}) {
 
   const ticked = computed(() => new Set(state.value.taskProgress.filter((r) => r.done).map((r) => r.taskId)))
   /** DSA tasks the solved problems (AlgoTracker + logged here) have completed; locked until a problem is un-solved */
-  /** everything solved (logged here + AlgoTracker), merged once per change and shared, not once per task row per render */
-  const allProblems = computed(() => mergeProblems(state.value.problemLog, algotracker.value.solved))
+  /** everything solved (logged here + AlgoTracker + LeetCode recent ACs), merged once per change and shared */
+  const allProblems = computed(() => mergeProblems(state.value.problemLog, algotracker.value.solved, leetcodeProfile.value.profile?.recentSubmissions ?? []))
   const problemsByDay = computed(() => perDay(allProblems.value))
   const autoDoneSet = computed(() => autoDone(plan.tasks, allProblems.value, plan.config.startDate, plan.config.lightDays))
   const doneSet = computed(() => (autoDoneSet.value.size ? new Set([...ticked.value, ...autoDoneSet.value]) : ticked.value))

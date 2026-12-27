@@ -1,9 +1,11 @@
 import { lazy } from 'preact-iso'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { canonicalProblemUrl, titleFromProblemUrl } from '../../shared/constants'
-import { closeOverlay, engine, findNote, logProblem, needsOnboarding, overlay, say, sayLogged, whyNote } from '../lib/app'
+import { canonicalProblemUrl, slugFromProblemUrl, titleFromProblemUrl } from '../../shared/constants'
+import { closeOverlay, engine, findNote, logProblem, needsOnboarding, overlay, say, sayLogged, saveTrigger, triggerRef, whyNote } from '../lib/app'
 import { today } from '../lib/clock'
+import { DSA_PROBLEM_BY_SLUG } from '../lib/dsaSheet'
 import { taskById, taskLabel } from '../lib/plan'
+import { markAlgoTrackerSolved } from '../lib/solved'
 import { Dialog } from './Dialog'
 import { Palette } from './Palette'
 import { EquationCard } from './Equation'
@@ -15,6 +17,8 @@ import { ThemePicker } from './ThemePicker'
 import { Disclosure } from './Disclosure'
 
 const DesignSheet = lazy(() => import('../pages/DesignSheet'))
+const FlashcardTool = lazy(() => import('../tools/FlashcardTool').then((m) => m.FlashcardTool))
+const RedrawTool = lazy(() => import('../tools/RedrawTool').then((m) => m.RedrawTool))
 
 export default function Overlays() {
   const o = overlay.value
@@ -24,11 +28,33 @@ export default function Overlays() {
     case 'palette': return <Palette />
     case 'shortcuts': return <Shortcuts />
     case 'why': return <WhyNote taskId={o.taskId} />
-    case 'log': return <LogProblem difficulty={o.difficulty} minutes={o.minutes} minimum={o.minimum} />
+    case 'log': return <LogProblem difficulty={o.difficulty} minutes={o.minutes} minimum={o.minimum} initialTitle={o.title} initialUrl={o.url} />
     case 'design': return <DesignSheet id={o.id} />
     case 'equation': return <EquationOverlay taskId={o.taskId} />
     case 'onboarding': return <Onboarding />
     case 'mywhy': return <MyWhy />
+    case 'flashcards': return (
+      <Dialog title="Flashcards due today" onClose={closeOverlay} wide>
+        <div class="stack">
+          <FlashcardTool />
+          <div class="row row--between">
+            <a class="small muted" href="/study/flashcards" onClick={closeOverlay}>Open full page →</a>
+            <button type="button" class="btn btn--small" onClick={closeOverlay}>Back to Today</button>
+          </div>
+        </div>
+      </Dialog>
+    )
+    case 'redraws': return (
+      <Dialog title="Redraws due today" onClose={closeOverlay} wide>
+        <div class="stack">
+          <RedrawTool />
+          <div class="row row--between">
+            <a class="small muted" href="/study/redraws" onClick={closeOverlay}>Open full page →</a>
+            <button type="button" class="btn btn--small" onClick={closeOverlay}>Back to Today</button>
+          </div>
+        </div>
+      </Dialog>
+    )
   }
 }
 
@@ -84,13 +110,15 @@ export function WhyField({ rows = 7 }: { rows?: number }) {
   )
 }
 
-function LogProblem({ difficulty, minutes, minimum }: { difficulty?: 'medium' | 'hard'; minutes?: number; minimum?: boolean }) {
+function LogProblem({ difficulty, minutes, minimum, initialTitle, initialUrl }: { difficulty?: 'easy' | 'medium' | 'hard'; minutes?: number; minimum?: boolean; initialTitle?: string; initialUrl?: string }) {
   const [d, setD] = useState<'easy' | 'medium' | 'hard'>(difficulty ?? 'medium')
   const [mins, setMins] = useState(minutes ? String(minutes) : '')
   const [noAi, setNoAi] = useState(true)
-  const [title, setTitle] = useState('')
-  const [link, setLink] = useState('')
+  const [title, setTitle] = useState(initialTitle ?? '')
+  const [link, setLink] = useState(initialUrl ?? '')
   const [date, setDate] = useState(today.value)
+  const initialSlug = slugFromProblemUrl(initialUrl ?? null)
+  const [trigger, setTrigger] = useState(() => (initialSlug ? findNote('free', triggerRef(initialSlug))?.body ?? '' : ''))
   const guess = titleFromProblemUrl(link)
   const linkBad = link.trim() !== '' && canonicalProblemUrl(link) === null
   return (
@@ -101,10 +129,20 @@ function LogProblem({ difficulty, minutes, minimum }: { difficulty?: 'medium' | 
           e.preventDefault()
           if (linkBad) { say('That does not look like a link (it should start with https://).'); return }
           const m = Number(mins)
-          const id = logProblem(d, Number.isInteger(m) && m > 0 ? m : undefined, noAi, title.trim() || guess || undefined, date, link.trim() || undefined)
+          const cleanLink = link.trim() || undefined
+          const id = logProblem(d, Number.isInteger(m) && m > 0 ? m : undefined, noAi, title.trim() || guess || undefined, date, cleanLink)
+          const slug = slugFromProblemUrl(cleanLink ?? null)
+          if (slug && trigger.trim()) saveTrigger(slug, trigger.trim())
           if (id) {
+            const lcNumber = slug ? DSA_PROBLEM_BY_SLUG.get(slug)?.lcNumber : undefined
             sayLogged(minimum ? 'One problem. Still counts. Tomorrow’s you says thanks.' : `Logged: ${d}${m ? `, ${m} min` : ''}.`, id)
             closeOverlay()
+            if (lcNumber) {
+              void markAlgoTrackerSolved(lcNumber, { title: title.trim() || guess || slug || undefined, url: cleanLink, difficulty: d }).then((res) => {
+                if (res.status === 'marked') say(`Logged & synced #${lcNumber} to AlgoTracker ✓`)
+                else if (res.status === 'readonly') say('Saved here · AlgoTracker connection is read-only.', 3600)
+              })
+            }
           }
         }}
       >
@@ -121,6 +159,7 @@ function LogProblem({ difficulty, minutes, minimum }: { difficulty?: 'medium' | 
         <label>Problem link<input type="url" value={link} maxLength={500} onInput={(e) => setLink((e.target as HTMLInputElement).value)} placeholder="https://leetcode.com/problems/course-schedule-ii/" aria-invalid={linkBad} /></label>
         {linkBad ? <p class="small m0" role="alert">That does not look like a link: it should start with https://</p> : null}
         <label>Name (optional)<input type="text" value={title} maxLength={200} onInput={(e) => setTitle((e.target as HTMLInputElement).value)} placeholder={guess ?? 'Course Schedule II'} /></label>
+        <label>1-line trigger rule (optional)<input type="text" value={trigger} maxLength={300} onInput={(e) => setTrigger((e.target as HTMLInputElement).value)} placeholder="When you see X → try Y (e.g. contiguous sum + negatives → prefix map)" /></label>
         <label class="check">
           <input type="checkbox" checked={noAi} onChange={(e) => setNoAi((e.target as HTMLInputElement).checked)} /> <span>Solved without AI</span>
         </label>
@@ -142,7 +181,7 @@ function EquationOverlay({ taskId }: { taskId: string }) {
 
 const SHORTCUTS: [string, string][] = [
   ['j / k', 'Move down / up the task list'], ['x', 'Tick or untick the focused task'], ['s', 'Start the focused task’s tool'],
-  ['t', 'Jump to Today'], ['m', 'Mute or unmute the Cabin sound'], ['⌘K', 'Command palette'], ['1 2 3 4 5', 'Theme: Paper, Paper night, Light, Dark, System'], ['?', 'This list'],
+  ['t', 'Jump to Today'], ['f / Esc', 'Toggle or exit Focus Desk'], ['m', 'Mute or unmute the Cabin sound'], ['⌘K', 'Command palette'], ['1 2 3 4 5', 'Theme: Paper, Paper night, Light, Dark, System'], ['?', 'This list'],
 ]
 
 function Shortcuts() {
@@ -163,11 +202,11 @@ function Onboarding() {
   return (
     <Dialog title="Escape Velocity" onClose={() => engine.dispatch('setting.set', { key: 'onboarded', value: '1' })} wide>
       <div class="stack">
-        <p class="eyebrow">13 weeks. 42 designs. One jump.</p>
+        <p class="eyebrow">13 weeks. 46 designs. One jump.</p>
         <p class="small muted m0" aria-live="polite">Step {step + 1} of 3</p>
         {step === 0 ? (
           <>
-            <p>Thirteen weeks, about 15 hours a week, ending with you sitting SDE-2 backend interviews at Indian fintech companies. Each day, Today shows one next action; the rest of the app is there when you want it.</p>
+            <p>Thirteen weeks, about 15 hours a week, built around a calm 3-part daily rhythm: <strong>1 Core block · 10-min Paper pass · 5-min Growth &amp; Deepstash</strong>. Today protects your attention with one next action; the rest stays quietly linked when you need it.</p>
             <Disclosure title="Why this plan, and what the interview loops test">{page ? <Html html={page.whyPlanHtml} /> : <div class="skeleton" />}</Disclosure>
           </>
         ) : null}

@@ -86,7 +86,7 @@ export function gather(req: Pick<GatherRequest, 'q' | 'candidates'>, semanticIds
 }
 
 // ── Scope: is this question about the plan and the app at all? ───────────────────────────────────────────────────────────
-// Decided here, before Google AI Studio, Pinecone or the database is touched, from the plan's own vocabulary: a question about the
+// Decided here, before OpenAI, Pinecone or the database is touched, from the plan's own vocabulary: a question about the
 // world cup or a poem has words the plan never uses. The gate is deliberately generous (it only has to catch the plainly
 // foreign); the model's own in_scope flag catches the rest. Pure, so tests/golden measures it on labelled questions.
 

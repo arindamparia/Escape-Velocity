@@ -7,7 +7,7 @@ import { addDays, dayNum, DOW_NAMES, lightDayOn, planDow, planPhase, weekNumber 
 import { plan, taskLabel } from './plan'
 import { focusMinutes } from './rhythm'
 import { lastReviewedOn, planCardRows } from './srs'
-import { coreTasks, isGrowthNote, tasksOn, toDay } from './today'
+import { coreTasks, isConfigNote, isGrowthNote, tasksOn, toDay } from './today'
 
 /**
  * done: everything the plan asked of that day is done. partial: some of it. active: no plan task done, but you worked (a problem,
@@ -58,7 +58,7 @@ export function buildHistory(state: AppState, problems: readonly ProblemLogRow[]
   }
   const solvedOn = by(problems, (p) => p.loggedOn)
   const sessionsOn = by(state.sessions, (s) => toDay(s.startedAt))
-  const notesOn = by(state.notes.filter((n) => !isGrowthNote(n.refId)), (n) => toDay(n.updatedAt))
+  const notesOn = by(state.notes.filter((n) => !isGrowthNote(n.refId) && !isConfigNote(n.refId)), (n) => toDay(n.updatedAt))
   const reviewsOn = by(planCardRows(state.flashcards), (c) => (c.reviews > 0 ? lastReviewedOn(c) : null))
 
   const out = new Map<string, DayRecord>()

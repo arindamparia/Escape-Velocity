@@ -32,4 +32,11 @@ export function titleFromProblemUrl(raw: string | null | undefined): string | nu
   } catch { return null }
 }
 
-export type ProblemSource = 'manual' | 'algotracker'
+export const leetcodeUrl = (slug: string): string => `https://leetcode.com/problems/${slug.toLowerCase()}/`
+
+export function slugFromProblemUrl(raw: string | null | undefined): string | null {
+  const c = canonicalProblemUrl(raw)
+  return c && c.startsWith('leetcode:') ? c.slice('leetcode:'.length) : null
+}
+
+export type ProblemSource = 'manual' | 'algotracker' | 'leetcode'

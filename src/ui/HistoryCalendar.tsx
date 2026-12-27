@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'preact/hooks'
 import { engine } from '../lib/app'
 import { today } from '../lib/clock'
-import { addDays, dayNum, DOW_NAMES, formatShort, ymdFromDayNum } from '../lib/dates'
+import { addDays, calDow, dayNum, DOW_NAMES, formatShort, ymdFromDayNum } from '../lib/dates'
 import { buildHistory, historySummary, type DayRecord, type DayStatus } from '../lib/history'
 import { plan } from '../lib/plan'
 import { chapterOf, formatMinutes } from '../lib/rhythm'
@@ -11,7 +11,6 @@ const WORD: Record<DayStatus, string> = {
   done: 'Everything done', partial: 'Part done', active: 'Worked, no plan task ticked', open: 'Today, still open', quiet: 'Quiet day', rest: 'Rest',
   future: 'Coming up', before: 'Before the plan', after: 'After the plan',
 }
-const dowOf = (date: string): number => (((dayNum(date) - dayNum(plan.config.startDate)) % 7) + 7) % 7
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
 /** One small mark per status. Shapes differ, not only colours: a tick, a half, a dot, a ring, a dash. */
@@ -34,7 +33,7 @@ function Detail({ d }: { d: DayRecord }) {
   const idle = !d.ticked.length && !solved && !d.sessions && !d.notes && !d.reviews
   return (
     <div class="hist__detail-in">
-      <p class="hist__when m0"><strong>{d.dayName ?? DOW_NAMES[dowOf(d.date)]} {formatShort(d.date)}</strong>{d.week ? <span class="muted">Week {d.week} · {chapterOf(d.week).name}</span> : null}{d.today ? <span class="chip chip--accent">Today</span> : null}</p>
+      <p class="hist__when m0"><strong>{DOW_NAMES[calDow(d.date)]} {formatShort(d.date)}</strong>{d.week ? <span class="muted">Week {d.week} · {chapterOf(d.week).name}</span> : null}{d.today ? <span class="chip chip--accent">Today</span> : null}</p>
       <p class="m0"><strong>{WORD[d.status]}</strong>{d.planned.length ? <span class="muted"> · {done} of {d.planned.length} planned</span> : null}{d.light ? <span class="muted"> · {d.light}, a light day</span> : null}</p>
       {d.planned.length ? (
         <ul class="hist__list">
@@ -103,7 +102,7 @@ export function HistoryCalendar() {
         {months.map(({ y, m }) => {
           const first = `${y}-${String(m + 1).padStart(2, '0')}-01`
           const count = new Date(Date.UTC(y, m + 1, 0)).getUTCDate()
-          const lead = dowOf(first)
+          const lead = calDow(first)
           return (
             <div class="hist__month" key={first}>
               <h3 class="hist__name">{MONTH_NAMES[m]} {y}</h3>
@@ -118,7 +117,7 @@ export function HistoryCalendar() {
                     <button
                       type="button" key={date} class="hist__day" data-status={d.status} data-light={d.light ? '1' : undefined} data-today={d.today ? '1' : undefined}
                       data-date={date} aria-pressed={shown.date === date}
-                      aria-label={`${DOW_NAMES[dowOf(date)]} ${formatShort(date)}: ${WORD[d.status].toLowerCase()}${d.planned.length ? `, ${doneN} of ${d.planned.length} planned` : ''}${d.today ? ', today' : ''}${d.light ? `, ${d.light}` : ''}`}
+                      aria-label={`${DOW_NAMES[calDow(date)]} ${formatShort(date)}: ${WORD[d.status].toLowerCase()}${d.planned.length ? `, ${doneN} of ${d.planned.length} planned` : ''}${d.today ? ', today' : ''}${d.light ? `, ${d.light}` : ''}`}
                       onClick={() => setSel(date)}
                       onMouseEnter={(e) => show(date, e.currentTarget)}
                       onFocus={(e) => show(date, e.currentTarget)}

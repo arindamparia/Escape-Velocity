@@ -27,7 +27,7 @@ export function Stamp({ top, bottom }: { top: string; bottom: string }) {
 /** Hand-drawn pencil loop that sketches around an element */
 export function PencilLoop({ class: cls = '' }: { class?: string }) {
   return (
-    <svg class={`pencil-loop ${cls}`} viewBox="0 0 120 44" aria-hidden="true" focusable="false">
+    <svg class={`pencil-loop ${cls}`} viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path
         d="M10 24 C 6 12, 34 5, 68 6 C 96 7, 114 16, 110 28 C 105 38, 62 41, 24 38 C 8 36, 4 25, 20 16 C 36 9, 82 8, 106 14"
         fill="none"

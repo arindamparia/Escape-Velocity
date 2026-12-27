@@ -1,20 +1,57 @@
-// One list of everything solved: problems logged here plus the ones AlgoTracker has (all solved without AI).
-// The same problem in both counts once, matched by its link. Pure functions, so the numbers are testable.
+// One list of everything solved: problems logged here, AlgoTracker, and LeetCode recent ACs.
+// The same problem in multiple places counts once, matched by its canonical link.
 import type { PlanTask } from '../../shared/plan-types'
-import { canonicalProblemUrl } from '../../shared/constants'
-import type { Difficulty, ProblemLogRow, SolvedProblem } from '../../shared/state'
+import { canonicalProblemUrl, leetcodeUrl } from '../../shared/constants'
+import type { Difficulty, LeetCodeSubmission, ProblemLogRow, SolvedProblem } from '../../shared/state'
 import { addDays, kolkataToday, lightDayOn, weekStart, type LightDayRange } from './dates'
+import { DSA_PROBLEM_BY_SLUG } from './dsaSheet'
 
 type Solved = Pick<SolvedProblem, 'lcNumber' | 'name' | 'url' | 'difficulty' | 'solvedAt'>
 
-export function mergeProblems(log: readonly ProblemLogRow[], solved: readonly Solved[]): ProblemLogRow[] {
-  const known = new Set(solved.map((x) => canonicalProblemUrl(x.url)).filter(Boolean))
-  const mine = log.filter((p) => !(canonicalProblemUrl(p.url) && known.has(canonicalProblemUrl(p.url))))
-  const theirs = solved.map((x): ProblemLogRow => ({
-    id: `algotracker:${x.lcNumber}`, loggedOn: kolkataToday(Date.parse(x.solvedAt)), difficulty: x.difficulty.toLowerCase() as Difficulty,
-    minutes: null, noAi: true, title: x.name, url: x.url, createdAt: x.solvedAt,
-  }))
-  return [...mine, ...theirs]
+export function mergeProblems(
+  log: readonly ProblemLogRow[],
+  solved: readonly Solved[],
+  lcSubmissions: readonly LeetCodeSubmission[] = [],
+): ProblemLogRow[] {
+  const seen = new Set<string>()
+  const theirs: ProblemLogRow[] = []
+  for (const x of solved) {
+    const k = canonicalProblemUrl(x.url)
+    if (k) seen.add(k)
+    theirs.push({
+      id: `algotracker:${x.lcNumber}`,
+      loggedOn: kolkataToday(Date.parse(x.solvedAt)),
+      difficulty: x.difficulty.toLowerCase() as Difficulty,
+      minutes: null,
+      noAi: true,
+      title: x.name,
+      url: x.url,
+      createdAt: x.solvedAt,
+    })
+  }
+  const fromLc: ProblemLogRow[] = []
+  for (const s of lcSubmissions) {
+    const url = leetcodeUrl(s.titleSlug)
+    const k = canonicalProblemUrl(url)
+    if (k && seen.has(k)) continue
+    if (k) seen.add(k)
+    const known = DSA_PROBLEM_BY_SLUG.get(s.titleSlug.toLowerCase())
+    fromLc.push({
+      id: `leetcode:${s.titleSlug}`,
+      loggedOn: kolkataToday(s.timestamp * 1000),
+      difficulty: known?.difficulty ?? 'medium',
+      minutes: null,
+      noAi: true,
+      title: s.title,
+      url,
+      createdAt: new Date(s.timestamp * 1000).toISOString(),
+    })
+  }
+  const mine = log.filter((p) => {
+    const k = canonicalProblemUrl(p.url)
+    return !(k && seen.has(k))
+  })
+  return [...mine, ...theirs, ...fromLc]
 }
 
 /** Problems solved on each Kolkata day. */

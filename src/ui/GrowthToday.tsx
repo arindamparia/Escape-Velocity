@@ -1,8 +1,9 @@
 // Growth on Today, kept calm: one folded row like Waiting and Optional, a quiet cue and a two-minute start inside the
 // next-up card, last night's line for today, and Close the day in the evening. The index chunk is fetched with Today
 // (plan.ts prefetchFor), so these read it synchronously and nothing shifts.
+import type { GrowthIdeaRef } from '../../shared/growth-types'
 import type { TaskType } from '../../shared/plan-types'
-import { engine } from '../lib/app'
+import { engine, setGrowth } from '../lib/app'
 import { today } from '../lib/clock'
 import { addDays, type DayBlock } from '../lib/dates'
 import { anchorFor, blockFor, coachWeek, lastNight, sessionFor, tomorrowRef, votesBetween } from '../lib/growth'
@@ -10,6 +11,8 @@ import { plan } from '../lib/plan'
 import { algotracker } from '../lib/solved'
 import { Disclosure } from './Disclosure'
 import { Habits } from './GrowthParts'
+import { Html } from './Html'
+import { Icon } from './Icon'
 import { NoteEditor } from './NoteEditor'
 import { usePage } from './hooks'
 
@@ -37,7 +40,36 @@ export function CueLines({ type, block }: { type: TaskType; block: DayBlock }) {
   )
 }
 
-/** The folded Growth row: what today's session holds, and the votes this week. Never the next action, never counted in tasks. */
+/** One idea at a time inline on Today: loads only the current idea's book chunk. */
+function InlineGrowthIdea({ idea, bookTitle, day }: { idea: GrowthIdeaRef; bookTitle?: string; day: string }) {
+  const chunk = usePage(`growth-${idea.book}` as 'growth-ah')
+  const full = chunk?.ideas.find((x) => x.id === idea.id)
+  return (
+    <div class="stack" style="gap:0.55rem">
+      <div class="row row--between" style="gap:0.5rem;align-items:baseline;flex-wrap:wrap">
+        <strong>{idea.title}</strong>
+        {bookTitle ? <span class="small muted">{bookTitle}</span> : null}
+      </div>
+      {full ? (
+        <>
+          <Html html={full.lessonHtml} class="prose small" />
+          <div class="small muted"><strong>Try today:</strong> <Html html={full.tryHtml} class="prose small" inline /></div>
+        </>
+      ) : <div class="skeleton" style="min-height:4rem" />}
+      <div class="row" style="gap:0.45rem;flex-wrap:wrap">
+        <button type="button" class="btn btn--small btn--primary" onClick={() => setGrowth(`learned:${idea.id}`, 'new', day)}>
+          <Icon name="check" /> Got it, next →
+        </button>
+        <button type="button" class="btn btn--small btn--ghost" onClick={() => setGrowth(`learned:${idea.id}`, 'had', day)}>
+          Already knew this
+        </button>
+        <a class="small muted" href="/growth">Browse all books →</a>
+      </div>
+    </div>
+  )
+}
+
+/** The folded Growth row: shows ONLY the current idea inline when opened (no forced jump to /growth). */
 export function GrowthFold({ small, open = false }: { small: boolean; open?: boolean }) {
   const index = usePage('growth')
   const state = engine.state.value
@@ -48,6 +80,7 @@ export function GrowthFold({ small, open = false }: { small: boolean; open?: boo
   const from = addDays(plan.config.startDate, (w - 1) * 7)
   const votes = votesBetween(state, algotracker.value.solved, from, addDays(from, 6))
   const fresh = s.ideas.filter((i) => !state.growth?.some((r) => r.key === `learned:${i.id}`))
+  const current = fresh[0]
   const parts = [fresh.length ? plural(fresh.length, 'idea') : '', s.cards.length ? plural(s.cards.length, 'card') : '', s.scenario && !state.growth?.some((r) => r.key === `scenario:${s.scenario!.id}`) ? '1 scenario' : ''].filter(Boolean)
   return (
     <section class="card waiting" aria-label="Growth today" data-testid="growth-fold">
@@ -55,13 +88,19 @@ export function GrowthFold({ small, open = false }: { small: boolean; open?: boo
         open={open}
         title={<>Growth today {parts.length ? `(${parts.join(', ')})` : '(done)'} <span class="small muted">· {s.minutes ? `about ${s.minutes} min · ` : ''}{plural(votes, 'vote')} this week</span></>}
       >
-        <div class="stack" style="gap:0.6rem;margin-top:0.6rem">
-          {fresh.length ? (
-            <ul class="plain small m0" style="padding:0;list-style:none;display:grid;gap:0.25rem">
-              {fresh.map((i) => <li key={i.id}><strong>{i.title}</strong> <span class="muted">· {index.books.find((b) => b.id === i.book)?.title}</span></li>)}
-            </ul>
-          ) : <p class="small muted m0">{s.pathDone ? 'Every idea is learned; your cards keep it sharp.' : 'Today’s ideas are done.'}</p>}
-          <div><a class="btn btn--small" href="/growth">Open today’s session</a></div>
+        <div class="stack" style="gap:0.7rem;margin-top:0.6rem">
+          {current ? (
+            <InlineGrowthIdea
+              idea={current}
+              bookTitle={index.books.find((b) => b.id === current.book)?.title}
+              day={day}
+            />
+          ) : (
+            <p class="small muted m0">
+              <Icon name="check" /> {s.pathDone ? 'Every idea is learned; your cards keep it sharp.' : 'Today’s ideas are done.'}{' '}
+              <a href="/growth">Browse all books →</a>
+            </p>
+          )}
           <Habits compact />
         </div>
       </Disclosure>

@@ -23,7 +23,7 @@ function writeBool(key: string, value: boolean): void {
 }
 
 export const focusDesk = signal<boolean>(readBool(FOCUS_KEY, false))
-export const autoFocusOnTimer = signal<boolean>(readBool(AUTO_FOCUS_KEY, true))
+export const autoFocusOnTimer = signal<boolean>(readBool(AUTO_FOCUS_KEY, false))
 export const showTodayDashboard = signal<boolean>(readBool(TODAY_DASHBOARD_KEY, false))
 
 export function applyFocusDesk(on: boolean): void {
@@ -39,7 +39,7 @@ export function setFocusDesk(on: boolean, announce = true): void {
     if (on) localStorage.setItem(FOCUS_KEY, '1')
     else localStorage.removeItem(FOCUS_KEY)
   } catch { /* ignore */ }
-  if (announce) say(on ? 'Focus desk on (press f or Esc to exit).' : 'Focus desk off.', 1800)
+  if (announce) say(on ? 'Focus mode on.' : 'Focus mode off.', 1800)
 }
 
 export function toggleFocusDesk(): void {

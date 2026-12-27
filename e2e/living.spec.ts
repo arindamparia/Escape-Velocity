@@ -2,12 +2,12 @@
 // ambient light and gentle motion, respecting reduced-motion and still mode.
 import { expect, kolkata, openApp, test } from './support'
 
-const THU = kolkata('2027-01-14T10:00:00')
+const THU = kolkata('2027-01-13T10:00:00')
 
 test.describe('Living Paper theme and motion', () => {
   test.beforeEach(async ({ api }) => {
     await api.seedTypical()
-    await api.activeOn('2027-01-12'); await api.activeOn('2027-01-13')
+    await api.activeOn('2027-01-11'); await api.activeOn('2027-01-12')
   })
   test('Paper has living texture and Fraunces typography by default', async ({ page }) => {
     await openApp(page, '/', { at: THU, theme: 'paper', living: true })
@@ -97,15 +97,31 @@ test.describe('Living Paper theme and motion', () => {
   test('Night themes have comfortable brightness and high contrast', async ({ page }) => {
     await openApp(page, '/', { at: THU, theme: 'paper-night', living: true })
     const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())
-    expect(bg).toBe('#1e1b15')
+    expect(bg).toBe('#292520')
     const surface = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--surface').trim())
-    expect(surface).toBe('#28241c')
+    expect(surface).toBe('#332f28')
     await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/today-paper-night.png' })
   })
 
   test('Paper captures updated screenshot', async ({ page }) => {
     await openApp(page, '/', { at: THU, theme: 'paper', living: true })
+    const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())
+    expect(bg).toBe('#f4f1ea')
+    const surface = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--surface').trim())
+    expect(surface).toBe('#fbf9f4')
     await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/today-paper.png' })
+  })
+
+  test('Obsidian Dark and Warm Vellum Light capture updated screenshots', async ({ page }) => {
+    await openApp(page, '/', { at: THU, theme: 'dark' })
+    const darkBg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())
+    expect(darkBg).toBe('#0f1115')
+    await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/today-dark.png' })
+
+    await openApp(page, '/', { at: THU, theme: 'light' })
+    const lightBg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())
+    expect(lightBg).toBe('#f8f5ef')
+    await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/today-light.png' })
   })
 
   test('Pencil design elements are rendered in Living Paper', async ({ page }) => {
@@ -144,7 +160,7 @@ test.describe('Living Paper theme and motion', () => {
     await expect(page.locator('html')).not.toHaveAttribute('data-focus-desk', '1')
   })
 
-  test('AI & Inference Lab and Keshav 5-Cs Paper worksheet work and capture screenshots', async ({ page }) => {
+  test('AI & Inference Lab and plain-English Paper worksheet work and capture screenshots', async ({ page }) => {
     // AI & Inference Lab in Study -> Envelope calculator
     await openApp(page, '/study/envelope', { at: THU, theme: 'paper', living: true })
     await page.getByRole('tab', { name: /AI & Inference Lab/i }).click()
@@ -152,7 +168,7 @@ test.describe('Living Paper theme and motion', () => {
     await expect(page.getByText(/KV-cache per request/i)).toBeVisible()
     await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/ai-envelope-paper.png' })
 
-    // Papers tab shows Paper Reading Habit card, How Complex Systems Fail, AI-era shelf papers and 3-pass stepper
+    // Papers tab shows Paper Reading Habit card, How Complex Systems Fail, AI-era shelf papers and 3-step stepper
     await openApp(page, '/library?tab=papers', { at: THU, theme: 'paper', living: true })
     await expect(page.getByTestId('paper-habit-card')).toBeVisible()
     await expect(page.getByRole('link', { name: 'How Complex Systems Fail' })).toBeVisible()
@@ -160,8 +176,8 @@ test.describe('Living Paper theme and motion', () => {
     await expect(page.getByRole('link', { name: 'Lost in the Middle: How Language Models Use Long Contexts' })).toBeVisible()
     await page.locator('[aria-label="Three-pass reading habit"] input[type="checkbox"]').first().check()
     await expect(page.getByTestId('paper-habit-card')).toContainText('1 pass')
-    await page.getByText('Your Keshav 5-Cs sheet & notes').first().click()
-    await expect(page.getByRole('button', { name: 'Fill 5-Cs template' }).first()).toBeVisible()
+    await page.getByText('Your reading notes').first().click()
+    await expect(page.getByRole('button', { name: 'Fill notes template' }).first()).toBeVisible()
     await page.getByTestId('paper-habit-card').scrollIntoViewIfNeeded()
     await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/papers-paper.png' })
 
@@ -175,11 +191,43 @@ test.describe('Living Paper theme and motion', () => {
     await ds.scrollIntoViewIfNeeded()
     await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/growth-paper.png' })
 
-    // Dark/Night Paper check on AI & Inference Lab
-    await openApp(page, '/study/envelope', { at: THU, theme: 'paper-night', living: true })
-    await page.getByRole('tab', { name: /AI & Inference Lab/i }).click()
+    // Dark/Night Paper check on AI & Inference Lab via direct ?tab=ai deep link
+    await openApp(page, '/study/envelope?tab=ai', { at: THU, theme: 'paper-night', living: true })
     await expect(page.getByText(/concurrent KV-cache/i)).toBeVisible()
     await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/ai-envelope-paper-night.png' })
+
+    // Unified Notes hub has Papers & Manager tab
+    await openApp(page, '/study/notes?tab=papers', { at: THU, theme: 'paper', living: true })
+    await expect(page.getByRole('tab', { name: 'Papers & Manager' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  test('Today reading card walks one step at a time and starting its timer never hides the page', async ({ page, api }) => {
+    await api.seedTypical()
+    await openApp(page, '/', { at: THU, theme: 'paper', living: true })
+    const card = page.getByTestId('today-paper-habit')
+    await expect(card).toBeVisible()
+    await expect(card).toContainText('Step 1 of 3')
+    await expect(card).not.toContainText('Step 2 of 3')
+
+    // Starting the 10m timer must NOT hide Today's reading card or enter Focus mode unexpectedly
+    await card.getByRole('button', { name: 'Start 10m timer' }).click()
+    await expect(page.locator('html')).not.toHaveAttribute('data-focus-desk', '1')
+    await expect(card).toBeVisible()
+    await page.locator('.timerchip__act').click()
+
+    // Step 1 -> Step 2 -> Step 3 -> Done, all inline on Today
+    await card.getByRole('button', { name: /Done with Step 1/i }).click()
+    await expect(card).toContainText('Step 2 of 3')
+    await card.getByRole('button', { name: /Done with Step 2/i }).click()
+    await expect(card).toContainText('Step 3 of 3')
+    await expect(card.locator('textarea')).toBeVisible()
+    await card.getByRole('button', { name: /Finish paper/i }).click()
+    await expect(card).toContainText('Finished this week’s reading')
+
+    // New interview & decision-making papers appear on Papers tab
+    await openApp(page, '/library?tab=papers', { at: THU, theme: 'paper', living: true })
+    await expect(page.getByRole('link', { name: 'A Critique of ANSI SQL Isolation Levels' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Choose Boring Technology' })).toBeVisible()
   })
 })
 

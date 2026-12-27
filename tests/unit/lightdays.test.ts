@@ -8,11 +8,11 @@ describe('light days keep a small version, never nothing', () => {
     // so no task needs a small version today; the rule still holds for any festival day added to the front matter
     const onLight = plan.tasks.filter((t) => t.type !== 'rest' && onLightDay(t))
     expect(onLight.filter((t) => !t.hasLight).map((t) => t.id)).toEqual([])
-    // Saturday 2 Jan 2027 is the design day of week 1; Sunday 24 Jan 2027 is the boss day of week 4
-    expect(taskDate(plan.tasks.find((t) => t.id === 'w01-11')!)).toBe('2027-01-02')
-    expect(taskDate(plan.tasks.find((t) => t.id === 'w04-10')!)).toBe('2027-01-24')
-    expect(onLightDay(plan.tasks.find((t) => t.id === 'w01-10')!)).toBe(true) // New Year's Day (Fri 1 Jan 2027)
-    expect(onLightDay(plan.tasks.find((t) => t.id === 'w01-11')!)).toBe(false) // and the first Saturday is a normal one
+    // With start_date 2026-12-27, plan slot Sat of week 1 lands on Fri 1 Jan 2027 (New Year's Day, light day)
+    expect(taskDate(plan.tasks.find((t) => t.id === 'w01-11')!)).toBe('2027-01-01')
+    expect(taskDate(plan.tasks.find((t) => t.id === 'w04-10')!)).toBe('2027-01-23')
+    expect(onLightDay(plan.tasks.find((t) => t.id === 'w01-10')!)).toBe(false) // Thu 31 Dec 2026: normal day
+    expect(onLightDay(plan.tasks.find((t) => t.id === 'w01-11')!)).toBe(true) // Fri 1 Jan 2027: New Year's Day
   })
 
   it('offers the lightest undone task, never an extra, and nothing once it is done', () => {

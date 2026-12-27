@@ -52,7 +52,11 @@ export function RedrawTool() {
                     <p class="eyebrow">Answer key: your own decision cards</p>
                     {cards.length ? cards.map((c) => (
                       <div class="card small" key={c.id}><strong>{c.decision}</strong><br /><span class="muted">Forced by: {c.forcedBy}</span>{c.rejectedAlternative ? <><br /><span class="muted">Rejected: {c.rejectedAlternative}</span></> : null}</div>
-                    )) : <p class="small muted">No decision cards for this design. Add some in the Library.</p>}
+                    )) : <p class="small muted">No decision cards for this design. <a href={`/library?design=${i.designId}`}>Add decision cards in the Library →</a></p>}
+                    {(() => {
+                      const url = state.designStatus.find((x) => x.designId === i.designId)?.drawingUrl
+                      return url ? <div><a class="btn btn--small" href={url} target="_blank" rel="noopener noreferrer"><Icon name="link" /> Compare with my Excalidraw</a></div> : null
+                    })()}
                     <label>What did your redraw miss? (optional, goes into the scorecard)<input type="text" value={miss} maxLength={300} onInput={(e) => setMiss((e.target as HTMLInputElement).value)} placeholder="the hot-partition fix" /></label>
                     <div class="row"><button type="button" class="btn btn--primary btn--small" onClick={() => complete(i.designId)}><Icon name="check" /> Checked: log the redraw</button><button type="button" class="btn btn--small btn--ghost" onClick={() => setOpen(null)}>Cancel</button></div>
                   </div>

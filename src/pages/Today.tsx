@@ -1,20 +1,24 @@
 import { lazy } from 'preact-iso'
-import { useEffect, useMemo } from 'preact/hooks'
+import { useEffect, useMemo, useState } from 'preact/hooks'
 import type { PlanDay, PlanTask } from '../../shared/plan-types'
 import { engine, openOverlay, toggleTask, whyNote } from '../lib/app'
 import { today } from '../lib/clock'
-import { addDays, DAY_STARTS_HOUR, daysUntil, formatShort, isLateNight } from '../lib/dates'
+import { addDays, calDow, DAY_STARTS_HOUR, daysUntil, DOW_NAMES, formatShort, isLateNight } from '../lib/dates'
+import { dsaRedosDue } from '../lib/dsaEngine'
 import { focusId, focusList } from '../lib/focus'
 import { plan, taskLabel } from '../lib/plan'
+import { weekPaper } from '../lib/relations'
 import { algotracker } from '../lib/solved'
 import { weekPoints, weekTarget } from '../lib/points'
 import { activityDates, coreTasks, dayInfo, dueSummary, missedDays, pickLight, pickNextUp, streakWeeks, tasksOn, waitingFor, weeklyTasks } from '../lib/today'
 import { navigate } from '../lib/nav'
 import { PRESETS, startTimer, timer } from '../tools/timer'
 import { lazyPage } from '../ui/lazyPage'
-import { useNow, useTitle, useWeekChunk } from '../ui/hooks'
+import { useNow, usePage, useTitle, useWeekChunk } from '../ui/hooks'
 import { Html } from '../ui/Html'
 import { PencilLoop, Stamp } from '../ui/Doodles'
+import { DailyPaperCard } from '../ui/DailyPaperCard'
+import { ContestStrip, DsaTodayCard } from '../ui/DsaTodayCard'
 import { Icon } from '../ui/Icon'
 import { CapstoneLinks } from '../ui/CapstoneLinks'
 import { HourBox, PlanLine, RestNote, StatusLine, WeekStart } from '../ui/Rhythm'
@@ -35,9 +39,7 @@ export const preloadToday = () => Promise.all([TodayAside.preload(), TodayRail.p
 const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 function longDate(ymd: string): string {
-  const [y, m, d] = ymd.split('-').map(Number)
-  const dt = new Date(Date.UTC(y, m - 1, d))
-  return `${DAY_NAMES[(dt.getUTCDay() + 6) % 7]} ${formatShort(ymd)}`
+  return `${DAY_NAMES[calDow(ymd)]} ${formatShort(ymd)}`
 }
 
 function WhyStrip() {
@@ -51,30 +53,59 @@ function WhyStrip() {
   )
 }
 
-function DueToday() {
-  const { cards, redraws } = dueSummary(engine.state.value, today.value)
-  if (!cards && !redraws) return null
+/** Calm unified strip under today's tasks: due reviews (opened inline!) + 14-day DSA speed redos + one-step-at-a-time reading card. */
+function DailyRhythm({ week, light, date }: { week: number; light: boolean; date: string }) {
+  const state = engine.state.value
+  const { cards, redraws } = dueSummary(state, today.value)
+  const redos = useMemo(() => dsaRedosDue(state.problemLog, today.value), [state.problemLog, today.value])
+  const lib = usePage('library')
+  const pick = weekPaper(week, lib)
+  const showReview = !light && (cards > 0 || redraws > 0 || redos.length > 0)
+  if (!showReview && !pick) return null
   return (
-    <section class="card due" aria-label="Also due today">
-      <p class="eyebrow">Also due today</p>
-      <ul>
-        {cards ? <li><a href="/study/flashcards"><strong>{cards}</strong> flashcard{cards === 1 ? '' : 's'} to review</a><span class="muted small"> · your why-notes, quick</span></li> : null}
-        {redraws ? <li><a href="/study/redraws"><strong>{redraws}</strong> design{redraws === 1 ? '' : 's'} to redraw</a><span class="muted small"> · from memory, then check</span></li> : null}
-      </ul>
-    </section>
+    <div class="stack">
+      {showReview ? (
+        <section class="card daily-rhythm" aria-label="Also due today">
+          <div class="daily-rhythm__row">
+            <span class="eyebrow m0">Quick reviews due</span>
+            <div class="daily-rhythm__item small">
+              {cards ? (
+                <button type="button" class="btn btn--link small" onClick={() => openOverlay({ kind: 'flashcards' })}>
+                  <strong>{cards}</strong> flashcard{cards === 1 ? '' : 's'}
+                </button>
+              ) : null}
+              {cards && redraws ? <span class="muted">·</span> : null}
+              {redraws ? (
+                <button type="button" class="btn btn--link small" onClick={() => openOverlay({ kind: 'redraws' })}>
+                  <strong>{redraws}</strong> redraw{redraws === 1 ? '' : 's'}
+                </button>
+              ) : null}
+              {(cards || redraws) && redos.length ? <span class="muted">·</span> : null}
+              {redos.length ? (
+                <a href={redos[0].url ?? '/weeks/dsa'} target={redos[0].url ? '_blank' : undefined} rel={redos[0].url ? 'noopener noreferrer' : undefined}>
+                  <strong>{redos.length}</strong> speed redo{redos.length === 1 ? '' : 's'}
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
+      {pick ? <DailyPaperCard week={week} lib={lib} todayYmd={date} /> : null}
+    </div>
   )
 }
 
 /** One line about tomorrow: what kinds of work, and a link to the day. */
-function Tomorrow({ info }: { info: ReturnType<typeof dayInfo> }) {
+function Tomorrow({ info, date }: { info: ReturnType<typeof dayInfo>; date: string }) {
   const list = tasksOn(info.week, info.dayName).filter((t) => t.type !== 'rest')
   const link = `/weeks/${info.week}#day-${info.dayName}`
+  const realDow = calDow(date)
   const kinds = [...new Set(list.map((t) => labelOf(t) + (t.optional ? ' (optional)' : '')))]
   return (
     <p class="small tomorrow" data-testid="tomorrow">
-      <span class="eyebrow" style="display:inline;margin:0">Tomorrow, {DAY_NAMES[info.dow]}</span>{' '}
+      <span class="eyebrow" style="display:inline;margin:0">Tomorrow, {DAY_NAMES[realDow]}</span>{' '}
       {info.light ? <><Icon name="moon" /> {info.light.label}: a light day.</> : kinds.length ? <>{kinds.join(', ')}.</> : <>nothing scheduled.</>}{' '}
-      <a href={link}>See {info.dayName}</a>
+      <a href={link}>See {DOW_NAMES[realDow]}</a>
     </p>
   )
 }
@@ -113,7 +144,9 @@ export default function Today() {
   const streak = useMemo(() => streakWeeks(activity, date, plan.config.startDate), [activity, date])
   const rhythm = useMemo(() => momentum(activity, date, plan.config.startDate), [activity, date])
   const hasActivityToday = activity.has(date)
+  const isRealSunday = calDow(date) === 6
   const week = plan.weeks[info.week - 1]
+  const [showHour, setShowHour] = useState(false)
 
   // "Meaningful content painted" (plan 6): the mark waits for the week's real task text, then for the frame that shows it
   useEffect(() => {
@@ -207,18 +240,21 @@ export default function Today() {
       </section>
     )
   } else if (next) {
-    const actions = actionsFor(next, chunk)
+    const actions = actionsFor(next, chunk, { fromToday: true })
     const primary = actions.find((a) => a.primary) ?? actions[0]
     const entry = chunk?.tasks[next.id]
     const design = next.designs?.[0] ? chunk?.designs[next.designs[0]] : undefined
     const blockLabel = info.block === 'morning' ? 'Morning · next up' : info.block === 'night' ? 'Night · next up' : 'Next up'
     hero = (
-      <section class="card hero" aria-label="Next up">
+      <section class="card hero" aria-label="Next up" data-task={next.id}>
         <p class="eyebrow" style="position:relative;display:inline-flex;align-items:center">
           <span>{blockLabel} · {TYPE_LABEL[next.type]}{next.company ? ` · asked at ${next.company}` : ''}</span>
           <PencilLoop class="noprint" />
         </p>
         {entry ? <Html html={entry.html} class="hero__text" /> : <Skeleton h="4rem" />}
+        {(next.type === 'dsa' || next.type === 'boss') ? (
+          <DsaTodayCard week={info.week} dow={info.dow} isBoss={next.type === 'boss' || isRealSunday} todayYmd={date} />
+        ) : null}
         {next.type === 'dsa' && chunk ? (
           <p class="small muted">This week’s focus: <strong>{chunk.dsaFocus}</strong>{suggestion ? <> · try one reported problem: <strong>{suggestion}</strong></> : null}</p>
         ) : null}
@@ -262,8 +298,9 @@ export default function Today() {
   const weeklyCore = weekly.filter((t) => !t.optional)
   // a look ahead, so a Friday paper, a Saturday cold attempt or a Sunday mock never arrives as a surprise
   const tomorrow = info.phase === 'during' ? dayInfo(addDays(date, 1)) : null
-  // the next-up card already offers this task's buttons, so its row below is only the tick and the text
+  // the next-up card already offers this task's buttons, so omit its duplicate row below
   const heroOffersTask = !!next && info.phase === 'during' && !light && !welcomeBack
+  const restOfToday = heroOffersTask ? mainList.filter((t) => t.id !== next!.id) : mainList
   return (
     <div class="page page--rail-hide">
       <div class="slot-main stack">
@@ -279,26 +316,30 @@ export default function Today() {
 
         {info.phase === 'before' && !whyNote.value.trim() ? null : <WhyStrip />}
         {hero}
-        {info.phase === 'during' && !light ? <DueToday /> : null}
-        {info.phase === 'during' && !welcomeBack ? <WeekStart week={info.week} dow={info.dow} done={done} /> : null}
+        {info.phase === 'during' && !light && !welcomeBack && !(heroOffersTask && (next.type === 'dsa' || next.type === 'boss')) ? (
+          <DsaTodayCard standalone week={info.week} dow={info.dow} isBoss={isRealSunday} todayYmd={date} />
+        ) : null}
         {info.phase === 'during' ? (
-          <section aria-label="Today's tasks">
+          <section class="today-later" aria-label="Today's tasks">
             <div class="row row--between" style="margin-bottom:0.4rem">
-              <h2 class="m0">Today’s tasks {coreTasks(dayList).length ? <span class="muted small" style="font-weight:400">{coreTasks(dayList).filter((t) => done.has(t.id)).length} of {coreTasks(dayList).length} done</span> : null}</h2>
+              <h2 class="m0">{heroOffersTask && restOfToday.length ? 'Later today' : 'Today’s tasks'} {coreTasks(dayList).length ? <span class="muted small" style="font-weight:400">{coreTasks(dayList).filter((t) => done.has(t.id)).length} of {coreTasks(dayList).length} done</span> : null}</h2>
               {!light && !welcomeBack ? (
-                <button type="button" class="btn btn--small btn--ghost" onClick={() => openOverlay({ kind: 'log', difficulty: 'medium', minimum: true })}>Bad day? Minimum day</button>
+                <div class="row" style="gap:0.35rem">
+                  <button type="button" class="btn btn--small btn--ghost" aria-expanded={showHour} onClick={() => setShowHour((v) => !v)}>Short on time?</button>
+                  <button type="button" class="btn btn--small btn--ghost" onClick={() => openOverlay({ kind: 'log', difficulty: 'medium', minimum: true })}>Bad day? Minimum day</button>
+                </div>
               ) : null}
             </div>
-            {!light && !welcomeBack ? <HourBox week={info.week} dow={info.dow} done={done} /> : null}
+            {!light && !welcomeBack && showHour ? <HourBox week={info.week} dow={info.dow} done={done} /> : null}
             {welcomeBack ? (
               <button type="button" class="btn btn--link" onClick={() => navigate(`/weeks/${info.week}`)}>See this week’s plan</button>
-            ) : mainList.length ? (
+            ) : restOfToday.length ? (
               <ul class="tasks">
-                {mainList.map((t) => <TaskRow key={t.id} task={t} chunk={chunk} focused={focusId.value === t.id} actions={!(heroOffersTask && t.id === next?.id)} inWeek />)}
+                {restOfToday.map((t) => <TaskRow key={t.id} task={t} chunk={chunk} focused={focusId.value === t.id} inWeek />)}
               </ul>
-            ) : (
+            ) : !heroOffersTask ? (
               <div class="empty">{dayList.length ? 'Nothing else is planned for today.' : `Nothing is scheduled for ${info.dayName}.`} {weeklyCore.length ? 'This week’s open tasks are below.' : ''}</div>
-            )}
+            ) : null}
             {!welcomeBack && weeklyCore.length ? (
               <div class="secblock">
                 <h3 class="secblock__title">This week, any day <span class="muted small">{coreTasks(weekly).filter((t) => done.has(t.id)).length} of {coreTasks(weekly).length} done</span></h3>
@@ -309,11 +350,18 @@ export default function Today() {
             ) : null}
           </section>
         ) : null}
-        {info.phase === 'during' && !welcomeBack ? <OptionalBox week={info.week} dow={info.dow} chunk={chunk} /> : null}
-        {info.phase === 'during' && !light && !welcomeBack ? <Waiting week={info.week} dow={info.dow} done={done} /> : null}
-        {info.phase === 'during' && !welcomeBack ? <GrowthFold small={!!light} /> : null}
-        {info.phase === 'during' && !welcomeBack && (info.block === 'night' || (mainList.length > 0 && mainList.every((t) => done.has(t.id)))) ? <CloseDay /> : null}
-        {tomorrow && tomorrow.phase === 'during' ? <Tomorrow info={tomorrow} /> : null}
+        {info.phase === 'during' ? (
+          <div class="today-secondary stack">
+            <DailyRhythm week={info.week} light={!!light} date={date} />
+            {calDow(date) >= 4 ? <ContestStrip compact /> : null}
+            {!welcomeBack ? <WeekStart week={info.week} dow={info.dow} done={done} /> : null}
+            {!welcomeBack ? <OptionalBox week={info.week} dow={info.dow} chunk={chunk} /> : null}
+            {!light && !welcomeBack ? <Waiting week={info.week} dow={info.dow} done={done} /> : null}
+            {!welcomeBack ? <GrowthFold small={!!light} /> : null}
+            {!welcomeBack && (info.block === 'night' || (mainList.length > 0 && mainList.every((t) => done.has(t.id)))) ? <CloseDay /> : null}
+            {tomorrow && tomorrow.phase === 'during' ? <Tomorrow info={tomorrow} date={addDays(date, 1)} /> : null}
+          </div>
+        ) : null}
       </div>
 
       <div class="slot-aside">

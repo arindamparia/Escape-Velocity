@@ -19,7 +19,10 @@ async function call(cfg: PineconeConfig, path: string, init: RequestInit & { jso
     ...(json !== undefined ? { body: JSON.stringify(json) } : {}),
     signal: AbortSignal.timeout(20_000),
   })
-  if (!res.ok) throw new Error(`Pinecone ${res.status}`)
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => '')).slice(0, 140)
+    throw new Error(`Pinecone ${res.status}${detail ? `: ${detail}` : ''}`)
+  }
   return res
 }
 

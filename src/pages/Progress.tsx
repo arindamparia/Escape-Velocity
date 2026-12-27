@@ -3,7 +3,9 @@ import { engine, toggleTask } from '../lib/app'
 import { today } from '../lib/clock'
 import { weekHasLightDay } from '../lib/dates'
 import { plan, readinessTasks, taskLabel } from '../lib/plan'
-import { loadSolved, withSolved } from '../lib/solved'
+import { buildSolvedIndex, coldestPatterns, patternMastery } from '../lib/dsaEngine'
+import { leetcodeProfile } from '../lib/leetcode'
+import { algotracker, loadSolved, withSolved } from '../lib/solved'
 import { pointsByWeek, readinessProgress, totalPoints, weekTarget } from '../lib/points'
 import { lastMediumsInBox, scorecard, weekStats } from '../lib/stats'
 import { dayInfo } from '../lib/today'
@@ -36,14 +38,21 @@ function Readiness() {
   const { done: n, total } = readinessProgress(plan.tasks, done)
   const live = lastMediumsInBox(state.problemLog)
   const attempted = state.designStatus.filter((d) => d.status !== 'not-started').length
+  const owned = state.designStatus.filter((d) => d.status === 'redrawn-2').length
   const lldDone = plan.tasks.filter((t) => t.type === 'lld' && done.has(t.id)).length
   const mocksDone = plan.tasks.filter((t) => t.type === 'mock' && done.has(t.id)).length
+  const mockScores = state.weekLog.filter((w) => w.mockScore?.trim()).length
+  const capstoneTasks = plan.tasks.filter((t) => t.type === 'capstone')
+  const capstoneDone = capstoneTasks.filter((t) => done.has(t.id)).length
   const stories = state.notes.filter((x) => x.kind === 'story' && x.body.trim()).length
   const hints: Record<string, string> = {
     'r-01': live.of ? `Right now: ${live.inBox} of your last ${live.of}.` : 'Log mediums with their minutes to see this live.',
     'r-02': `${attempted} design${attempted === 1 ? '' : 's'} attempted so far.`,
+    'r-03': `${owned} design${owned === 1 ? '' : 's'} owned (redrawn twice).`,
+    'r-04': `${mockScores} mock score${mockScores === 1 ? '' : 's'} recorded in the scorecard.`,
     'r-05': `${lldDone} LLD problem${lldDone === 1 ? '' : 's'} ticked so far.`,
     'r-06': `${mocksDone} mock task${mocksDone === 1 ? '' : 's'} ticked so far.`,
+    'r-07': `${capstoneDone} of ${capstoneTasks.length} capstone milestones ticked.`,
     'r-08': `${stories} of 6 stories written.`,
   }
   return (
@@ -84,6 +93,40 @@ function ScorecardTable({ current }: { current: number }) {
         <h3 class="m0">Week {edit} row</h3>
         <WeekForm week={edit} />
       </div>
+    </section>
+  )
+}
+
+function DsaPatternRadar() {
+  const index = useMemo(
+    () => buildSolvedIndex(engine.state.value.problemLog, algotracker.value.solved, leetcodeProfile.value.profile?.recentSubmissions ?? []),
+    [engine.state.value.problemLog, algotracker.value.solved, leetcodeProfile.value.profile?.recentSubmissions],
+  )
+  const mastery = useMemo(() => patternMastery(index, false), [index])
+  const cold = useMemo(() => coldestPatterns(index, 3), [index])
+  const solved = mastery.reduce((n, m) => n + m.solved, 0)
+  const total = mastery.reduce((n, m) => n + m.total, 0)
+  const rating = leetcodeProfile.value.profile?.rating
+  return (
+    <section class="card stack" data-testid="dsa-radar" aria-label="DSA pattern radar">
+      <div class="row row--between" style="gap:0.5rem">
+        <div>
+          <p class="eyebrow m0">DSA pattern radar</p>
+          <p class="m0"><strong>{solved}</strong> of {total} Striver core solved</p>
+        </div>
+        {rating ? <span class="chip chip--accent mono">Rating {rating}</span> : null}
+      </div>
+      {cold.length ? (
+        <ul class="radar-list">
+          {cold.map((m) => (
+            <li key={m.pattern.id} class="row row--between" style="gap:0.5rem">
+              <span class="small"><strong>{m.pattern.shortName}</strong>{m.nextUnsolved ? <span class="muted"> · {m.nextUnsolved.title}</span> : null}</span>
+              <span class="mono small muted">{m.solved}/{m.total}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="small muted m0">Every core pattern cleared.</p>}
+      <a class="small" href="/weeks/dsa">Open 14-pattern mastery map →</a>
     </section>
   )
 }
@@ -130,6 +173,7 @@ export default function Progress({ view }: { view?: string }) {
       </div>
       <div class="slot-aside">
         <Readiness />
+        <DsaPatternRadar />
         {info.phase === 'during' || info.phase === 'after' ? <MomentumCard date={today.value} /> : null}
         <Disclosure class="card" id="points" title="How points work">{progress ? <Html html={progress.pointsHtml} class="prose small" /> : <div class="skeleton" />}</Disclosure>
         {info.phase === 'after' ? <div class="card"><p class="m0"><Icon name="star" /> 13 constellations. Go collect offers.</p></div> : null}

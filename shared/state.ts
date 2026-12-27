@@ -83,3 +83,42 @@ export interface OpsResult { applied: number; skipped: number }
 
 /** A problem solved in AlgoTracker, as the Worker's /api/solved returns it (newest first). */
 export interface SolvedProblem { lcNumber: number; name: string; url: string; topic: string; difficulty: 'Easy' | 'Medium' | 'Hard'; solvedAt: string }
+
+/** LeetCode public GraphQL payloads returned by /api/leetcode/*. */
+export interface LeetCodeSubmission { title: string; titleSlug: string; timestamp: number }
+export interface LeetCodeContest {
+  title: string
+  titleSlug: string
+  /** Unix epoch seconds */
+  startTime: number
+  /** Seconds (5400 = 90 min) */
+  duration: number
+  kind: 'weekly' | 'biweekly'
+}
+export interface LeetCodeDaily {
+  date: string
+  title: string
+  titleSlug: string
+  difficulty: 'Easy' | 'Medium' | 'Hard'
+  frontendId: string
+}
+export interface LeetCodeRecentContest {
+  title: string
+  ranking: number
+  rating: number
+  solved: number
+  total: number
+  startTime: number
+}
+export interface LeetCodeProfile {
+  username: string
+  easy: number
+  medium: number
+  hard: number
+  rating: number | null
+  globalRanking: number | null
+  attended: number
+  topPercentage: number | null
+  recentContests: LeetCodeRecentContest[]
+  recentSubmissions: LeetCodeSubmission[]
+}

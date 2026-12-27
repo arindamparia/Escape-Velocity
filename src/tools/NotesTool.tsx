@@ -6,8 +6,8 @@ import { TextBlock } from '../ui/Html'
 import { NoteEditor } from '../ui/NoteEditor'
 import { useDesigns, usePage } from '../ui/hooks'
 
-type Tab = 'why' | 'design' | 'stories' | 'free'
-const TABS: [Tab, string][] = [['why', 'Why-notes'], ['design', 'Design notes'], ['stories', 'STAR stories'], ['free', 'Free notes']]
+type Tab = 'why' | 'design' | 'stories' | 'papers' | 'free'
+const TABS: [Tab, string][] = [['why', 'Why-notes'], ['design', 'Design notes'], ['stories', 'STAR stories'], ['papers', 'Papers & Manager'], ['free', 'Free notes']]
 
 function WhyNotes() {
   const study = usePage('study')
@@ -70,7 +70,7 @@ function Stories({ initial }: { initial?: number }) {
 
 function FreeNotes() {
   const [open, setOpen] = useState<string | null>(null)
-  const notes = engine.state.value.notes.filter((n) => n.kind === 'free' && !/^(pick|eq|paper|plan|grow):/.test(n.refId ?? '')).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+  const notes = engine.state.value.notes.filter((n) => n.kind === 'free' && !/^(pick|eq|paper|plan|grow|cfg|trigger):/.test(n.refId ?? '')).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
   return (
     <div class="stack">
       <div><button type="button" class="btn" onClick={() => setOpen(`free-${crypto.randomUUID().slice(0, 8)}`)}>New note</button></div>
@@ -86,6 +86,51 @@ function FreeNotes() {
   )
 }
 
+function PapersAndManagerNotes() {
+  const [open, setOpen] = useState<string | null>(null)
+  const notes = engine.state.value.notes
+    .filter((n) => n.kind === 'free' && (/^paper:/.test(n.refId ?? '') || /^grow:(deepstash|review):/.test(n.refId ?? '')))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+  if (!notes.length) {
+    return (
+      <div class="empty">
+        No paper 5-Cs notes or Deepstash actions yet. Open <a href="/library?tab=papers">Papers</a> or <a href="/growth">Growth → Deepstash &amp; Manager’s Lens</a> to capture one.
+      </div>
+    )
+  }
+  const labelFor = (refId: string) => {
+    if (refId.startsWith('paper:shelf-')) return { tag: 'Paper 5-Cs', title: refId.slice('paper:shelf-'.length).replace(/-/g, ' '), href: '/library?tab=papers' }
+    if (refId.startsWith('paper:')) {
+      const id = refId.slice('paper:'.length)
+      return { tag: 'Paper 5-Cs', title: taskLabel(id), href: `/library?tab=papers#${id}` }
+    }
+    if (refId.startsWith('grow:deepstash:')) return { tag: 'Deepstash', title: `Week ${refId.slice('grow:deepstash:w'.length)} · 1 Stash → 1 Action`, href: '/growth#manager-lens' }
+    if (refId.startsWith('grow:review:')) return { tag: 'Growth review', title: `Week ${refId.slice('grow:review:w'.length)} reflection`, href: '/growth/progress#review' }
+    return { tag: 'Note', title: refId, href: '/growth' }
+  }
+  return (
+    <div class="stack">
+      {notes.map((n) => {
+        const meta = labelFor(n.refId ?? '')
+        const isOpen = open === n.refId
+        return (
+          <div class="card stack" key={n.id} style="gap:0.45rem">
+            <div class="row row--between">
+              <div>
+                <span class="chip">{meta.tag}</span>{' '}
+                <a href={meta.href} class="small"><strong>{meta.title}</strong></a>
+              </div>
+              <button type="button" class="btn btn--small btn--ghost" onClick={() => setOpen(isOpen ? null : (n.refId ?? null))}>{isOpen ? 'Close' : 'Edit'}</button>
+            </div>
+            {isOpen ? <NoteEditor kind="free" refId={n.refId ?? undefined} rows={7} /> : <div class="small"><TextBlock text={n.body || '(empty)'} /></div>}
+            <span class="small muted mono">{n.updatedAt.slice(0, 10)}</span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function NotesTool({ query }: { query: Record<string, string> }) {
   const tab = (TABS.find((t) => t[0] === query.tab)?.[0] ?? 'why') as Tab
   return (
@@ -94,7 +139,7 @@ export function NotesTool({ query }: { query: Record<string, string> }) {
         {TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => navigate(`/study/notes?tab=${id}`, { replace: true })}>{label}</button>)}
       </div>
       <p class="small muted m0">Plain text, saved on this device first and synced in the background.</p>
-      {tab === 'why' ? <WhyNotes /> : tab === 'design' ? <DesignNotes /> : tab === 'stories' ? <Stories initial={Number(query.story) || undefined} /> : <FreeNotes />}
+      {tab === 'why' ? <WhyNotes /> : tab === 'design' ? <DesignNotes /> : tab === 'stories' ? <Stories initial={Number(query.story) || undefined} /> : tab === 'papers' ? <PapersAndManagerNotes /> : <FreeNotes />}
     </div>
   )
 }

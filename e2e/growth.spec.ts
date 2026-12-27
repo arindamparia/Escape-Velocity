@@ -91,13 +91,13 @@ test.describe('Growth', () => {
 
   test('Close the day: one line tonight is the first thing tomorrow’s next-up card shows', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: kolkata('2026-12-29T21:00:00') })
+    await openApp(page, '/', { at: kolkata('2026-12-28T21:00:00') })
     const close = page.getByTestId('close-day')
     await close.locator('summary').click()
     await close.locator('textarea').fill('Start with the heap problem')
     await close.locator('textarea').blur()
-    await expect.poll(async () => (await api.state()).notes.find((n: { refId: string }) => n.refId === 'grow:tomorrow:2026-12-29')?.body).toBe('Start with the heap problem')
-    await openApp(page, '/', { at: kolkata('2026-12-30T08:00:00') })
+    await expect.poll(async () => (await api.state()).notes.find((n: { refId: string }) => n.refId === 'grow:tomorrow:2026-12-28')?.body).toBe('Start with the heap problem')
+    await openApp(page, '/', { at: kolkata('2026-12-29T08:00:00') })
     await expect(page.getByTestId('last-night')).toContainText('Start with the heap problem')
   })
 
@@ -156,7 +156,7 @@ test.describe('Growth', () => {
     await expect(r).toContainText('the week in review')
     await r.locator('textarea').fill('Worked: the morning cue. Change: earlier nights. Drop: nothing.')
     await r.locator('textarea').blur()
-    await expect.poll(async () => (await api.state()).notes.find((n: { refId: string }) => n.refId === 'grow:review:w01')?.body).toContain('morning cue')
+    await expect.poll(async () => (await api.state()).notes.find((n: { refId: string }) => n.refId === 'grow:review:w02')?.body).toContain('morning cue')
   })
 
   test('an idea links to its connections, its scenarios and its source, and a book has contents', async ({ page, api }) => {

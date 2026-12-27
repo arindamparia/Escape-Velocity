@@ -3,7 +3,9 @@ import { HistoryCalendar } from '../ui/HistoryCalendar'
 import { Restore } from '../ui/Restore'
 import { useEffect, useState } from 'preact/hooks'
 import type { AiStatus } from '../../shared/ask'
-import { chimeOn, engine, openOverlay, say, sync } from '../lib/app'
+import { chimeOn, engine, LEETCODE_USER_REF, leetcodeUsername, openOverlay, saveNote, say, sync } from '../lib/app'
+import { autoFocusOnTimer, setAutoFocus, setShowTodayDashboard, showTodayDashboard } from '../lib/focusMode'
+import { leetcodeProfile, loadLeetCode } from '../lib/leetcode'
 import { BRAND, DEFAULT_CUSTOM_NAME, focusSettings, setFocusSettings, soundNameOf, soundNotice, SOUNDS } from '../tools/focusSound'
 import { parseStreamLink } from '../tools/sound/stream'
 import { NOTIFY_KEY, notifyWanted } from '../tools/timer'
@@ -84,7 +86,7 @@ function AiSearch() {
       {st === null ? <p class="muted small m0">Checking…</p> : st === 'off' ? <p class="muted small m0">Could not read the status (offline or signed out).</p> : (
         <>
           <dl class="kv m0">
-            <dt>Answers</dt><dd>{st.configured ? `On (${st.model})` : 'Off: add the GEMINI_API_KEY secret'}</dd>
+            <dt>Answers</dt><dd>{st.configured ? `On (${st.model})` : 'Off: add the OPENAI_API_KEY secret'}</dd>
             <dt>Today</dt><dd>{st.usedToday} of {st.limit} questions</dd>
             <dt>Search by meaning</dt><dd>{!st.semantic ? 'Off (keywords only): add PINECONE_API_KEY and PINECONE_INDEX_HOST' : st.fresh ? `Up to date (${st.indexed} chunks)` : st.indexed === null ? 'Could not reach Pinecone' : `Out of date (${st.indexed} of ${st.chunks} chunks): rebuild`}</dd>
           </dl>
@@ -92,6 +94,53 @@ function AiSearch() {
           <p class="small muted m0">Type <kbd>?</kbd> and a question in the search box (⌘K). Only your question and snippets of the plan are sent; your notes, stats and why are never included. The keys live on the server.</p>
         </>
       )}
+    </section>
+  )
+}
+
+function LeetCodeSync() {
+  const saved = leetcodeUsername.value
+  const [name, setName] = useState(saved)
+  useEffect(() => { setName(saved) }, [saved])
+  const st = leetcodeProfile.value
+  const busy = st.status === 'loading'
+  const valid = /^[a-zA-Z0-9_-]{0,40}$/.test(name.trim())
+
+  const saveAndSync = (e: Event) => {
+    e.preventDefault()
+    const clean = name.trim()
+    if (!valid) { say('Use letters, numbers, - or _ only.'); return }
+    saveNote('free', LEETCODE_USER_REF, clean)
+    if (clean) {
+      void loadLeetCode(true, clean)
+      say(`Syncing @${clean} from LeetCode…`, 2400)
+    } else {
+      leetcodeProfile.value = { status: 'unconfigured', profile: null }
+      say('LeetCode username cleared.', 2000)
+    }
+  }
+
+  return (
+    <section class="card stack" id="leetcode"><h2>LeetCode</h2>
+      <form class="row" style="align-items:end;gap:0.6rem;flex-wrap:wrap" onSubmit={saveAndSync}>
+        <label class="small" style="flex:1;min-width:12rem">Public LeetCode username
+          <input type="text" value={name} maxLength={40} placeholder="arindam" aria-invalid={!valid} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
+        </label>
+        <button type="submit" class="btn" disabled={busy || !valid}>{busy ? 'Syncing…' : 'Save & sync'}</button>
+      </form>
+      {st.status === 'ok' && st.profile ? (
+        <dl class="kv m0">
+          <dt>Connected</dt><dd><strong>@{st.profile.username}</strong></dd>
+          <dt>Solved</dt><dd>{st.profile.easy + st.profile.medium + st.profile.hard} total ({st.profile.easy} easy · {st.profile.medium} med · {st.profile.hard} hard)</dd>
+          <dt>Contests</dt><dd>{st.profile.rating ? `Rating ${st.profile.rating} · ${st.profile.attended} attended` : 'No rated contests yet'}</dd>
+          <dt>Recent ACs</dt><dd>{st.profile.recentSubmissions.length} recent accepted submissions synced</dd>
+        </dl>
+      ) : st.status === 'error' ? (
+        <p class="small m0" role="alert">{st.error}</p>
+      ) : st.status === 'unconfigured' ? (
+        <p class="small muted m0">Add your public username to auto-tick morning DSA tasks and track contest rating.</p>
+      ) : null}
+      <p class="small muted m0">Uses LeetCode’s public GraphQL API (read-only, no password or cookies). AlgoTracker stays read-only and merges automatically.</p>
     </section>
   )
 }
@@ -110,6 +159,15 @@ export default function Settings() {
         <section class="card stack" id="theme"><h2>Theme</h2>
           <ThemePicker />
           <p class="small muted m0">Match the monitor mode you’re in: Dark and Light for the BenQ’s coding modes, Paper for its Paper Color or ePaper modes. Paper has no motion, shadows or gradients, and it’s also the print style.</p>
+        </section>
+        <section class="card stack" id="focus-calm"><h2>Focus &amp; calm</h2>
+          <label class="check">
+            <input type="checkbox" checked={autoFocusOnTimer.value} onChange={(e) => setAutoFocus((e.target as HTMLInputElement).checked)} /> <span>Auto-focus when starting a task or paper timer</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" checked={showTodayDashboard.value} onChange={(e) => setShowTodayDashboard((e.target as HTMLInputElement).checked)} /> <span>Show full progress dashboard on Today</span>
+          </label>
+          <p class="small muted m0">Press <kbd>f</kbd> or <kbd>Esc</kbd> anytime to toggle Focus Desk. These choices stay on this device only.</p>
         </section>
         <FocusSound />
         <section class="card stack" id="sound"><h2>Sound</h2>
@@ -130,6 +188,7 @@ export default function Settings() {
           <p class="small muted m0">Every device keeps a full copy and syncs in the background. D1 also keeps 7 days of Time Travel backups.</p>
         </section>
         <CalendarExport />
+        <LeetCodeSync />
         <AiSearch />
         <section class="card stack" id="keyboard"><h2>Keyboard</h2>
           <p class="small muted m0"><kbd>j</kbd> <kbd>k</kbd> move, <kbd>x</kbd> tick, <kbd>s</kbd> start, <kbd>t</kbd> Today, <kbd>m</kbd> mute sound, <kbd>⌘K</kbd> palette, <kbd>1</kbd> to <kbd>5</kbd> themes.</p>

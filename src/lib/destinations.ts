@@ -23,7 +23,7 @@ export const PAGES: Place[] = ([
   ['Library', '/library', 'designs systems browse', '46 designs, papers, machine coding, what companies ask, the gap check'],
   ['Progress', '/progress', 'stats points scorecard charts numbers momentum streak focus hours', 'Points, charts, the scorecard and the ready check'],
   ['Solved problems', '/progress/problems', 'leetcode algotracker dsa list done', 'Everything you solved, grouped by type'],
-  ['Papers', '/library?tab=papers', 'research paper reading spanner dynamo chubby friday three pass keshav agents react lost in the middle llm judge anthropic how complex systems fail tail at scale memcache rag habit', '3-pass daily paper habit, systems classics and AI-engineering shelf'],
+  ['Papers', '/library?tab=papers', 'research paper reading spanner dynamo chubby friday three step agents react lost in the middle llm judge anthropic how complex systems fail tail at scale memcache rag habit', '3-step daily paper habit, systems classics and AI-engineering shelf'],
   ['Gap check', '/library?tab=gaps', 'gaps missing arpit bhayani course syllabus circuit breaker leader election replication isolation', 'What the plan was missing, and whether to buy a course'],
   ['Study links', '/sources', 'resources videos docs youtube links sources week 1 2 3 4 5 6 7 8 9 10 11 12 13', 'Every video and doc in the plan, by week'],
   ['How this works', '/guide', 'help glossary terms explain guide what is overview site features', 'The guide and the glossary of every term in the plan'],
@@ -97,7 +97,7 @@ export const SECTIONS: Place[] = ([
   ['settings-sync', 'Settings: sync and backup', '/settings#sync', 'Settings · sync', 'backup export download restore import json offline status d1 time travel', 'Sync status, JSON backup download, and restore from backup'],
   ['settings-history', 'Settings: your calendar', '/settings#history', 'Settings · calendar', 'calendar history past days status what i did streak progress month hover details done missed quiet full days', 'See every day of the plan: what was done, what was missed'],
   ['settings-calendar', 'Settings: calendar', '/settings#calendar', 'Settings · calendar', 'ics ical google calendar outlook apple export blocks schedule reminders add plan to calendar time blocks', 'Download the 13 weeks as calendar blocks'],
-  ['settings-ai', 'Settings: AI search', '/settings#ai', 'Settings · AI search', 'google ai studio gemini pinecone index rebuild key model limit questions turned on', 'Is the AI search on, and is its index current'],
+  ['settings-ai', 'Settings: AI search', '/settings#ai', 'Settings · AI search', 'openai gpt chatgpt pinecone index rebuild key model limit questions turned on', 'Is the AI search on, and is its index current'],
   ['settings-keyboard', 'Settings: keyboard', '/settings#keyboard', 'Settings · keyboard', 'shortcuts keys hotkeys j k x s t m 1 2 3 4 5', 'The keyboard shortcuts'],
 ] as const).map(([slug, title, url, hint, keys, sub]) => ({ id: `section:${slug}`, title, sub, keys, url, hint }))
 

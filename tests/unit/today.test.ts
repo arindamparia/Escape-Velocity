@@ -9,22 +9,22 @@ const START = plan.config.startDate
 const LIGHT = plan.config.lightDays
 
 describe('dayInfo', () => {
-  it('Monday 28 Dec, morning: week 1, Mon', () => {
-    const d = dayInfo('2026-12-28', kolkata('2026-12-28', 7))
+  it('Sunday 27 Dec, morning: week 1, Mon slot', () => {
+    const d = dayInfo('2026-12-27', kolkata('2026-12-27', 7))
     expect(d).toMatchObject({ phase: 'during', week: 1, dow: 0, dayName: 'Mon', block: 'morning' })
     expect(d.light).toBeUndefined()
   })
   it('flags New Year\'s Day and Holi as light days, and nothing around them', () => {
     expect(dayInfo('2027-01-01').light?.label).toBe("New Year's Day")
-    expect(dayInfo('2027-01-01')).toMatchObject({ week: 1, dow: 4, dayName: 'Fri' })
-    expect(dayInfo('2026-12-31').light).toBeUndefined() // the Thursday before is a normal day
+    expect(dayInfo('2027-01-01')).toMatchObject({ week: 1, dow: 5, dayName: 'Sat' })
+    expect(dayInfo('2026-12-31').light).toBeUndefined() // the day before is a normal day
     expect(dayInfo('2027-01-02').light).toBeUndefined()
     expect(dayInfo('2027-03-22').light?.label).toBe('Holi')
-    expect(dayInfo('2026-12-27').phase).toBe('before') // the plan starts on Mon 28 Dec
+    expect(dayInfo('2026-12-26').phase).toBe('before') // the plan starts on Sun 27 Dec
   })
   it('clamps the week before the start and after the end', () => {
     expect(dayInfo('2026-12-20')).toMatchObject({ phase: 'before', week: 1 })
-    expect(dayInfo('2027-03-29')).toMatchObject({ phase: 'after', week: 13 })
+    expect(dayInfo('2027-03-28')).toMatchObject({ phase: 'after', week: 13 })
   })
 })
 
@@ -76,8 +76,8 @@ const problem = (loggedOn: string, difficulty: 'easy' | 'medium' | 'hard' = 'med
 
 describe('missed days and the welcome-back restart', () => {
   it('no history on day 1 or 2 is not "missed"', () => {
+    expect(missedDays(none, '2026-12-27', START, LIGHT)).toBe(0)
     expect(missedDays(none, '2026-12-28', START, LIGHT)).toBe(0)
-    expect(missedDays(none, '2026-12-29', START, LIGHT)).toBe(0)
   })
   it('one missed day is not a backlog; two or more triggers the restart', () => {
     const act = new Set(['2026-12-29'])
@@ -109,16 +109,16 @@ describe('missed days and the welcome-back restart', () => {
 
 describe('kind streaks', () => {
   it('counts weeks with at least 3 active days, and the week in progress never breaks it', () => {
-    const w1 = ['2026-12-28', '2026-12-29', '2026-12-31']
-    const w2 = ['2027-01-04', '2027-01-05', '2027-01-06']
-    expect(streakWeeks(new Set([...w1, ...w2]), '2027-01-11', START)).toBe(2) // week 3 only just started
-    expect(streakWeeks(new Set([...w1, ...w2, '2027-01-11', '2027-01-12', '2027-01-13']), '2027-01-14', START)).toBe(3)
+    const w1 = ['2026-12-27', '2026-12-29', '2026-12-31']
+    const w2 = ['2027-01-03', '2027-01-05', '2027-01-06']
+    expect(streakWeeks(new Set([...w1, ...w2]), '2027-01-10', START)).toBe(2) // week 3 only just started
+    expect(streakWeeks(new Set([...w1, ...w2, '2027-01-10', '2027-01-11', '2027-01-12']), '2027-01-13', START)).toBe(3)
   })
   it('a week with fewer than 3 active days ends the streak', () => {
-    const w1 = ['2026-12-28', '2026-12-29', '2026-12-31']
-    const w2 = ['2027-01-04', '2027-01-05']
-    const w3 = ['2027-01-11', '2027-01-12', '2027-01-13']
-    expect(streakWeeks(new Set([...w1, ...w2, ...w3]), '2027-01-15', START)).toBe(1)
+    const w1 = ['2026-12-27', '2026-12-29', '2026-12-31']
+    const w2 = ['2027-01-03', '2027-01-05']
+    const w3 = ['2027-01-10', '2027-01-11', '2027-01-12']
+    expect(streakWeeks(new Set([...w1, ...w2, ...w3]), '2027-01-14', START)).toBe(1)
   })
 })
 

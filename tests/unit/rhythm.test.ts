@@ -39,7 +39,7 @@ describe('chapters', () => {
     expect(c.endsOn).toBe(add(START, 27))
     expect(chapterNow(add(START, 27)).daysLeft).toBe(1) // the last day of the chapter
     expect(chapterNow(add(START, 28))).toMatchObject({ weekInChapter: 1, chapter: { name: 'Depth' } })
-    expect(chapterNow('2027-03-28').next).toBeNull()
+    expect(chapterNow('2027-03-27').next).toBeNull()
     expect(chapterNow('2026-09-01').chapter.name).toBe('Foundations') // before the start: the first chapter
   })
 })
@@ -141,7 +141,7 @@ describe('the calendar file', () => {
     expect(ics).toContain('https://example.test/weeks/1#w01-01')
     expect(ics.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true)
     // the first Monday morning is the week's DSA, at the morning start; a festival day is a short "light" block (New Year's Day, Fri 1 Jan 2027)
-    expect(blocks()[0]).toMatchObject({ date: '2026-12-28', start: 6 * 60 + 30, minutes: 60 })
+    expect(blocks()[0]).toMatchObject({ date: '2026-12-27', start: 6 * 60 + 30, minutes: 60 })
     expect(blocks().filter((b) => b.date === '2027-01-01').every((b) => b.minutes <= 20)).toBe(true) // New Year's Day: short block
     expect(new Set(ics.match(/UID:[^\r]+/g)).size).toBe(n) // every event has its own id
   })

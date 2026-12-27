@@ -3,9 +3,9 @@ title: Escape Velocity
 subtitle: From "I feel mediocre" to SDE-2 interviews at Indian fintech
 tagline: 13 weeks. 46 designs. One jump.
 owner: Arindam
-start_date: 2026-12-28
-end_date: 2027-03-28
-applications_from: 2027-03-29
+start_date: 2026-12-27
+end_date: 2027-03-27
+applications_from: 2027-03-28
 weeks: 13
 hours_per_week: 15
 weekly_points_target: 50
@@ -579,7 +579,7 @@ A second, smaller track: Atomic Habits, The 48 Laws of Power, How to Win Friends
 ## Why this plan
 <!-- surface: mindset.why-plan -->
 
-Thirteen weeks, Mon 28 Dec 2026 to Sun 28 Mar 2027, about 15 hours a week — built for **compounding engineering craft and career anti-fragility**. You are not running a rat race against AI or clinging to a single job title. You are building the judgment of a Staff Engineer and an Experienced Engineering Manager: grounded in primary-source research papers, first-principles systems trade-offs, verifiable proof of work, and calm execution. Interviews at top Indian fintech and product companies become a natural byproduct of that depth — and Dubai stays on the table after this jump.
+Thirteen weeks, Sun 27 Dec 2026 to Sat 27 Mar 2027, about 15 hours a week — built for **compounding engineering craft and career anti-fragility**. You are not running a rat race against AI or clinging to a single job title. You are building the judgment of a Staff Engineer and an Experienced Engineering Manager: grounded in primary-source research papers, first-principles systems trade-offs, verifiable proof of work, and calm execution. Interviews at top Indian fintech and product companies become a natural byproduct of that depth — and Dubai stays on the table after this jump.
 
 The method is the one that worked for JEE: a fixed syllabus, daily practice, timed mock tests, and a score you can watch move. Confidence comes from that evidence, not before it.
 
@@ -754,24 +754,24 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 
 | Week | Dates | Theme | Saturday design |
 | --- | --- | --- | --- |
-| 1 | 28 Dec to 3 Jan | Baseline and your own "why" (New Year Fri) | Bitly |
-| 2 | 4 to 10 Jan | Data foundations | None |
-| 3 | 11 to 17 Jan | Partitioning | Rate Limiter |
-| 4 | 18 to 24 Jan | Caching and contention | Ticketmaster |
-| 5 | 25 to 31 Jan | Events, async, checkpoint | Dropbox |
-| 6 | 1 to 7 Feb | Payments | Payment System, or a payment gateway you derive |
-| 7 | 8 to 14 Feb | Scaling reads and writes | Flash Sale |
-| 8 | 15 to 21 Feb | Real-time | WhatsApp |
-| 9 | 22 to 28 Feb | AI systems | ChatGPT, or an agentic checkout you derive |
-| 10 | 1 to 7 Mar | Feeds, search, first applications | FB News Feed |
-| 11 | 8 to 14 Mar | Streams and counting | Ad Click Aggregator |
-| 12 | 15 to 21 Mar | Geo and wrap-up | Uber |
-| 13 | 22 to 28 Mar | Ready check | Wallet ledger, as a mock |
+| 1 | 27 Dec to 2 Jan | Baseline and your own "why" (New Year Fri) | Bitly |
+| 2 | 3 to 9 Jan | Data foundations | None |
+| 3 | 10 to 16 Jan | Partitioning | Rate Limiter |
+| 4 | 17 to 23 Jan | Caching and contention | Ticketmaster |
+| 5 | 24 to 30 Jan | Events, async, checkpoint | Dropbox |
+| 6 | 31 Jan to 6 Feb | Payments | Payment System, or a payment gateway you derive |
+| 7 | 7 to 13 Feb | Scaling reads and writes | Flash Sale |
+| 8 | 14 to 20 Feb | Real-time | WhatsApp |
+| 9 | 21 to 27 Feb | AI systems | ChatGPT, or an agentic checkout you derive |
+| 10 | 28 Feb to 6 Mar | Feeds, search, first applications | FB News Feed |
+| 11 | 7 to 13 Mar | Streams and counting | Ad Click Aggregator |
+| 12 | 14 to 20 Mar | Geo and wrap-up | Uber |
+| 13 | 21 to 27 Mar | Ready check | Wallet ledger, as a mock |
 
 ## Weekly tasks
 <!-- surface: weeks.tasks -->
 
-### Week 01 · 28 Dec to 3 Jan · Baseline and your own "why" (New Year Fri)
+### Week 01 · 27 Dec to 2 Jan · Baseline and your own "why" (New Year Fri)
 
 - [ ] `w01-01` `dsa` `+4` Mon · Morning: 2 timed LeetCode mediums, no AI. Note your times; this is your baseline
 - [ ] `w01-02` `mindset` `+2` Mon · Night (10 min): write your "why" in 5 lines, in your own words: what kind of engineer you want to be in 2 years, and what you'll be able to do then that you can't today. Not your parents' reasons, not LinkedIn's
@@ -790,7 +790,7 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 - [ ] `w01-15` `story` `+8` Sun · Design doc for your UCP middleware (2 h): the six forces, the request flow from the Gemini agent through your middleware to SFCC and Adyen, failure modes (Adyen timeout, duplicate webhook, SFCC down), and decision cards for 3 decisions you actually made ‖ light: Write only the request flow and the three failure modes (45 minutes); the decision cards can wait
 - [ ] `w01-16` `review` `+0` Sun · Weekly review (30 min): fill in row 1 of the scorecard ‖ light: Fill in the scorecard row (10 minutes)
 
-### Week 02 · 4 to 10 Jan · Data foundations
+### Week 02 · 3 to 9 Jan · Data foundations
 
 DSA focus: arrays, two pointers, sliding window, prefix sums.
 
@@ -804,7 +804,7 @@ DSA focus: arrays, two pointers, sliding window, prefix sums.
 - [ ] `w02-08` `concept` `+3` Thu · Isolation levels in full: name the anomaly each level allows (dirty read, non-repeatable read, phantom, lost update, write skew), then build a write skew that SERIALIZABLE stops and snapshot isolation does not, on a wallet with a minimum balance. Read [Decoding isolation, the I in ACID](https://arpitbhayani.me/blogs/isolation) and [Why databases deadlock](https://arpitbhayani.me/blogs/database-deadlocks) only after your own answer. Why: which anomaly does each isolation level still allow, and how can two correct transactions on a wallet with a minimum balance both commit and still break the rule?
 - [ ] `w02-09` `concept` `+2` Fri · Raw LLM SDKs, structured outputs and tool calling (OpenAI, Anthropic or Gemini SDK — no heavy framework yet). Build one typed extraction and one function-calling loop from scratch. Why: why should you master raw SDK structured outputs and tool calling before reaching for an agent framework?
 
-### Week 03 · 11 to 17 Jan · Partitioning
+### Week 03 · 10 to 16 Jan · Partitioning
 
 DSA focus: binary search (including on the answer), heaps, intervals.
 
@@ -821,7 +821,7 @@ DSA focus: binary search (including on the answer), heaps, intervals.
 - [ ] `w03-11` `paper` `+2` Fri · Paper: [Designing Access Methods, the RUM Conjecture](https://openproceedings.org/2016/conf/edbt/paper-12.pdf). Before reading, write your own answer to why an index speeds reads and slows writes; then check it against where the paper puts the B-tree, the LSM tree and the Bloom filter
 - [ ] `w03-12` `maths` `+1` Week · Bonus equation: how many virtual nodes give a 5% load spread
 
-### Week 04 · 18 to 24 Jan · Caching and contention
+### Week 04 · 17 to 23 Jan · Caching and contention
 
 DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find).
 
@@ -841,7 +841,7 @@ DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find).
 - [ ] `w04-14` `paper` `+2` Fri · Paper: [SIEVE is Simpler than LRU](https://junchengyang.com/publication/nsdi24-SIEVE.pdf). Three passes, 45 minutes. Read it before tomorrow's pluggable-eviction machine coding, then add SIEVE as a fourth policy behind the same interface (one FIFO queue, one hand pointer, one visited bit per object)
 - [ ] `w04-15` `maths` `+1` Week · Bonus equation: the Zipf hit ratio when you cache only the top 1% of keys
 
-### Week 05 · 25 to 31 Jan · Events, async, checkpoint
+### Week 05 · 24 to 30 Jan · Events, async, checkpoint
 
 DSA focus: DP (1D and 2D, knapsack, LIS, interval DP).
 
@@ -860,7 +860,7 @@ DSA focus: DP (1D and 2D, knapsack, LIS, interval DP).
 - [ ] `w05-13` `maths` `+1` Week · Bonus equation: how many Kafka partitions
 - [ ] `w05-14` `concept` `+2` Thu · Hybrid RAG and reranking: chunking strategies, BM25 keyword search plus dense vectors, Reciprocal Rank Fusion, cross-encoder reranking and citation grounding. Why: why does pure vector similarity fail on exact IDs, error codes and domain jargon, and how do hybrid search plus reranking fix it?
 
-### Week 06 · 1 to 7 Feb · Payments, your home turf
+### Week 06 · 31 Jan to 6 Feb · Payments, your home turf
 
 DSA focus: trees, tries, monotonic stack and queue. From this week, alternate contests with a 75-minute mock online assessment.
 
@@ -882,7 +882,7 @@ DSA focus: trees, tries, monotonic stack and queue. From this week, alternate co
 - [ ] `w06-16` `paper` `+4` Fri · ★ Paper: [Spanner](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf). All three passes. Redraw TrueTime from memory and explain external consistency out loud in 5 minutes. Note what two-phase commit costs as participants grow
 - [ ] `w06-17` `maths` `+1` Week · Bonus equation: Spanner's commit wait and the hot-row ceiling (check the lock claim in the paper)
 
-### Week 07 · 8 to 14 Feb · Scaling reads and writes
+### Week 07 · 7 to 13 Feb · Scaling reads and writes
 
 DSA focus: mixed timed sets, 1 hard.
 
@@ -904,7 +904,7 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w07-16` `paper` `+4` Fri · ★ Paper: [Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). All three passes. Then one page: where Dynamo and Spanner disagree, and which one a wallet balance needs
 - [ ] `w07-17` `maths` `+1` Week · Bonus equation: shuffle-sharding combinations and blast radius
 
-### Week 08 · 15 to 21 Feb · Real-time
+### Week 08 · 14 to 20 Feb · Real-time
 
 DSA focus: mixed timed sets, 1 hard.
 
@@ -928,7 +928,7 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w08-18` `maths` `+1` Week · Bonus equation: the chance of a split vote in a Raft election
 - [ ] `w08-19` `concept` `+2` Thu · Context engineering and agent memory: context rot, compaction and pruning, prompt prefix caching, episodic versus semantic memory, and Anthropic's [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Why: why does stuffing everything into a huge context window degrade accuracy and latency, and how do compaction and prefix caching fix it?
 
-### Week 09 · 22 to 28 Feb · AI systems, your edge
+### Week 09 · 21 to 27 Feb · AI systems, your edge
 
 DSA focus: mixed timed sets, 1 hard.
 
@@ -950,7 +950,7 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w09-16` `maths` `+1` Week · Bonus equation: hedged requests and the tail
 - [ ] `w09-17` `concept` `+2` Mon · Probabilistic engineering — evals and LLMOps observability: deterministic assertions versus LLM-as-a-Judge, golden datasets, RAGAS/DeepEval faithfulness and recall, and tracing latency and token cost in Langfuse or LangSmith. Why: why do manual "vibe checks" fail in production AI systems, and how do offline golden evals plus online tracing catch silent drift?
 
-### Week 10 · 1 to 7 Mar · Feeds, search, first applications
+### Week 10 · 28 Feb to 6 Mar · Feeds, search, first applications
 
 DSA focus: interview format, 2 problems in 45 min, out loud.
 
@@ -974,7 +974,7 @@ DSA focus: interview format, 2 problems in 45 min, out loud.
 - [ ] `w10-18` `maths` `+1` Week · Bonus equation: Kingman's formula, and why service-time variance matters
 - [ ] `w10-19` `concept` `+2` Wed · Inference economics: prefill versus decode (TTFT vs TPOT), KV-cache memory growth, continuous batching, quantization, semantic caching and model routing. Why: why is LLM prefill compute-bound while decode is memory-bandwidth-bound, and how does KV-cache size cap concurrent requests?
 
-### Week 11 · 8 to 14 Mar · Streams and counting
+### Week 11 · 7 to 13 Mar · Streams and counting
 
 DSA focus: interview format.
 
@@ -996,7 +996,7 @@ DSA focus: interview format.
 - [ ] `w11-16` `paper` `+2` Fri · Paper: [Probabilistic Counting (Flajolet and Martin)](https://algo.inria.fr/flajolet/Publications/src/FlMa85.pdf), sections 1 to 3 only. Try to invent the trick first: you may keep only a few bytes and must estimate how many distinct items you saw
 - [ ] `w11-17` `maths` `+1` Week · Bonus equation: HyperLogLog accuracy against memory
 
-### Week 12 · 15 to 21 Mar · Geo and wrap-up
+### Week 12 · 14 to 20 Mar · Geo and wrap-up
 
 DSA focus: interview format.
 
@@ -1018,7 +1018,7 @@ DSA focus: interview format.
 - [ ] `w12-16` `paper` `+2` Fri · Paper: [MyRocks](https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf). Read it after Wednesday's LSM derivation and list every consequence of compaction you did not predict
 - [ ] `w12-17` `maths` `+1` Week · Bonus equation: a Snowflake-style ID and its per-node ceiling
 
-### Week 13 · 22 to 28 Mar · Ready check
+### Week 13 · 21 to 27 Mar · Ready check
 
 - [ ] `w13-01` `dsa` `+10` Week · Morning DSA, interview format
 - [ ] `w13-02` `mock` `+10` Sat · Derive a wallet with a double-entry ledger as a full 45-minute mock with a partner
@@ -1027,7 +1027,7 @@ DSA focus: interview format.
 - [ ] `w13-05` `career` `+2` Week · Resume: lead with the UCP story and the capstone
 - [ ] `w13-06` `career` `+2` Week · Ask for referrals at your target companies; research pay bands and know your number
 - [ ] `w13-07` `review` `+0` Sun · Go through the readiness checklist
-- [ ] `w13-08` `career` `+0` Sun · Target applications go out from Mon 29 Mar
+- [ ] `w13-08` `career` `+0` Sun · Target applications go out from Sun 28 Mar
 - [ ] `w13-09` `paper` `+4` Fri · ★ Unseen-paper exam: [Aurora DSQL](https://arxiv.org/abs/2607.13276). Read it once. Then write one page: how it avoids coordination on reads, what it gives up (only write-write conflicts abort), whether your wallet write-skew example gets through, and how it differs from Spanner
 - [ ] `w13-10` `paper` `+2` Sun · After Saturday's ledger mock, read [Jepsen's TigerBeetle analysis](https://jepsen.io/analyses/tigerbeetle-0.16.11). List what you got right, what you missed, and which of its guarantees you would not have thought to test
 - [ ] `w13-11` `maths` `+1` Week · Bonus equation: prove the double-entry invariant
@@ -1102,7 +1102,7 @@ STAR stories (week 11):
 5. A trade-off or disagreement you handled
 6. Something you learned fast and shipped
 
-Applying: practice companies in week 10 (ask for the AI policy per round). Target list in week 12 from Indian fintech: payments infrastructure such as Razorpay, PhonePe, Juspay and BillDesk, and consumer finance such as Groww, Zerodha, Upstox and CRED. Ask NIT Durgapur batchmates and former colleagues for referrals. Target applications go out from Mon 29 Mar. Research pay bands and know your number before the hiring manager round.
+Applying: practice companies in week 10 (ask for the AI policy per round). Target list in week 12 from Indian fintech: payments infrastructure such as Razorpay, PhonePe, Juspay and BillDesk, and consumer finance such as Groww, Zerodha, Upstox and CRED. Ask NIT Durgapur batchmates and former colleagues for referrals. Target applications go out from Sun 28 Mar. Research pay bands and know your number before the hiring manager round.
 
 ## Readiness checklist
 <!-- surface: progress.readiness -->
@@ -1272,12 +1272,12 @@ The papers form one argument, not twelve topics: measure before you add complexi
 ### How to read one in 45 minutes
 <!-- surface: library.papers -->
 
-Use Keshav's [three-pass method](https://web.stanford.edu/class/cs114/reading-keshav.pdf) as a **daily micro-habit** (10–15 minutes per pass, spread across the week — or in one 45-minute Friday block if you prefer):
+Read each paper in **three short steps** (10–15 minutes per step, spread across the week — or in one 45-minute Friday block if you prefer):
 
-1. **Pass 1 · Mon/Tue · 10 min (Skim & 5-Cs).** Title, abstract, headings, conclusion, figures. Write Keshav's five Cs, one line each: category, context, correctness, contributions, clarity.
-2. **Pass 2 · Wed/Thu · 15 min (Trade-off & Number).** Read properly; skip proofs and most of the evaluation. Hunt for the core trade-off and its number, then write it as a Decision Card.
-3. **Pass 3 · Fri/Sat · 10 min (Manager & Architect Critique).** Write a 3-line executive summary, name the one-way door and operational blast radius, and decide where you would apply or refuse this idea in production.
-4. **Starred papers only.** Redraw the system from memory and explain it out loud in 5 minutes. It is your redraw habit applied to a paper, and it doubles as Staff/EM mock practice.
+1. **Step 1 · 10 min (Skim).** Read only the title, intro, headings, and conclusion. Understand what problem the paper solves.
+2. **Step 2 · 15 min (Trade-off & Number).** Read the main sections; skip proofs. Hunt for the core trade-off and its key number, then write it as a Decision Card.
+3. **Step 3 · 10 min (3-Line Takeaway).** Write 3 short lines in your own words: what problem it solves, its biggest trade-off, and where you would use or avoid it at work.
+4. **Starred papers only.** Redraw the system from memory and explain it out loud in 5 minutes.
 
 If pass 2 loses you, abandon the paper. A paper you quit is a correctly priced decision, not a failure.
 

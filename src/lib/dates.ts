@@ -93,6 +93,11 @@ export function planDow(today: string, startDate: string): number {
   return ((diff % 7) + 7) % 7
 }
 
+/** Real calendar day of week: 0 = Mon ... 6 = Sun, from the UTC calendar date itself. */
+export function calDow(ymd: string): number {
+  return (new Date(dayNum(ymd) * DAY_MS).getUTCDay() + 6) % 7
+}
+
 export type PlanPhase = 'before' | 'during' | 'after'
 
 export function planPhase(today: string, startDate: string, endDate: string): PlanPhase {

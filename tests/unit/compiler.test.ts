@@ -36,8 +36,8 @@ describe('compiler: the real plan', () => {
   })
 
   it('reads the front matter', () => {
-    expect(out.core.config.startDate).toBe('2026-12-28')
-    expect(out.core.config.endDate).toBe('2027-03-28')
+    expect(out.core.config.startDate).toBe('2026-12-27')
+    expect(out.core.config.endDate).toBe('2027-03-27')
     expect(out.core.config.weeklyPointsTarget).toBe(50)
     expect(out.core.config.lightDays).toEqual([
       { from: '2027-01-01', to: '2027-01-01', label: "New Year's Day" },
@@ -165,7 +165,7 @@ describe('compiler: every failure rule fails the build', () => {
   })
 
   it('a week heading out of order', () => {
-    expect(errorsOf(mutate('### Week 03 · 11 to 17 Jan', '### Week 04 · 11 to 17 Jan')).join('\n')).toMatch(/out of order/)
+    expect(errorsOf(mutate('### Week 03 · 10 to 16 Jan', '### Week 04 · 10 to 16 Jan')).join('\n')).toMatch(/out of order/)
   })
 
   it('a task whose week prefix does not match its heading', () => {
@@ -190,7 +190,7 @@ describe('compiler: every failure rule fails the build', () => {
   })
 
   it('week dates that disagree with the start date', () => {
-    expect(errorsOf(mutate('### Week 02 · 4 to 10 Jan', '### Week 02 · 5 to 11 Jan')).join('\n')).toMatch(/Week 02 says "5 to 11 Jan"/)
+    expect(errorsOf(mutate('### Week 02 · 3 to 9 Jan', '### Week 02 · 5 to 11 Jan')).join('\n')).toMatch(/Week 02 says "5 to 11 Jan"/)
   })
 
   it('a task outside the tasks sections', () => {

@@ -2,6 +2,7 @@ import { useMemo } from 'preact/hooks'
 import { useLocation } from 'preact-iso'
 import { engine } from '../lib/app'
 import { today } from '../lib/clock'
+import { loopRun } from '../lib/loop'
 import { refLabel } from '../lib/plan'
 import { MAX_CARDS_PER_DAY } from '../lib/srs'
 import { dueSummary } from '../lib/today'
@@ -30,11 +31,23 @@ const TOOLS = [
 ] as const
 const GROUPS = ['Learn a design', 'Practise', 'Your notes and sheets'] as const
 
+function noteHref(kind: string, refId?: string | null): string {
+  if (kind === 'why') return '/study/notes?tab=why'
+  if (kind === 'design') return '/study/notes?tab=design'
+  if (kind === 'story') return '/study/notes?tab=stories'
+  if (refId && (/^paper:/.test(refId) || /^grow:(deepstash|review):/.test(refId))) return '/study/notes?tab=papers'
+  return '/study/notes?tab=free'
+}
+
 function Related() {
   const state = engine.state.value
   const date = today.value
   const { cards: dueNow, redraws } = useMemo(() => dueSummary(state, date), [state, date])
-  const recent = state.notes.filter((n) => n.kind !== 'free' || !/^(pick|plan|eq|paper|grow):/.test(n.refId ?? '')).slice().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 3)
+  const recent = state.notes
+    .filter((n) => n.kind !== 'free' || !/^(pick|plan|eq):/.test(n.refId ?? ''))
+    .slice()
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    .slice(0, 3)
   return (
     <>
       <section class="card">
@@ -44,7 +57,13 @@ function Related() {
       <section class="card">
         <p class="eyebrow">Recent notes</p>
         {recent.length ? recent.map((n) => (
-          <div key={n.id} style="margin-bottom:0.6rem"><span class="chip">{n.kind}</span> <span class="small muted">{n.refId ? refLabel(n.refId) : ''}</span><div class="small" style="max-height:3.2em;overflow:hidden"><TextBlock text={n.body} /></div></div>
+          <div key={n.id} style="margin-bottom:0.6rem">
+            <a href={noteHref(n.kind, n.refId)} class="small">
+              <span class="chip">{n.refId?.startsWith('paper:') ? 'paper' : n.refId?.startsWith('grow:deepstash:') ? 'deepstash' : n.refId?.startsWith('grow:review:') ? 'review' : n.kind}</span>{' '}
+              <span class="muted">{n.refId ? refLabel(n.refId) : ''}</span>
+            </a>
+            <div class="small" style="max-height:3.2em;overflow:hidden"><TextBlock text={n.body} /></div>
+          </div>
         )) : <p class="small muted m0">Nothing yet.</p>}
         <a class="small" href="/study/notes">All notes</a>
       </section>
@@ -56,6 +75,7 @@ export default function Study({ tool }: { tool?: string }) {
   const { query } = useLocation()
   const id = (TOOLS.find((t) => t.id === tool)?.id ?? 'loop') as (typeof TOOLS)[number]['id']
   const meta = TOOLS.find((t) => t.id === id)!
+  const hideAside = id === 'mock' || (id === 'loop' && !!loopRun.value)
   useTitle(meta.label)
   const hint = meta.hint
   return (
@@ -83,7 +103,7 @@ export default function Study({ tool }: { tool?: string }) {
         {id === 'notes' ? <NotesTool query={query} /> : null}
         {id === 'cheatsheet' ? <CheatsheetTool /> : null}
       </section>
-      <div class="slot-aside noprint"><Related /></div>
+      {hideAside ? null : <div class="slot-aside noprint"><Related /></div>}
     </div>
   )
 }

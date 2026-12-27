@@ -8,6 +8,7 @@ import { navigate } from '../lib/nav'
 import { TIER_LABEL, tierOf, type Tier } from '../lib/priority'
 import { Disclosure } from '../ui/Disclosure'
 import { Html } from '../ui/Html'
+import { ReturnBar } from '../ui/ReturnBar'
 import { usePage, useTitle } from '../ui/hooks'
 import { StudyLinks } from '../ui/StudyLinks'
 import { DesignDetail } from './DesignSheet'
@@ -33,8 +34,8 @@ function Chips<T extends string>({ label, options, value, onChange }: { label: s
 interface Filters { group: string; access: string; st: string; q: string; tier: string }
 
 function FilterPanel({ groups, f, set }: { groups: { title: string; designs: DesignFull[] }[]; f: Filters; set: (p: Partial<Filters>) => void }) {
-  // open beside the list on a wide screen; closed on a phone, where it would fill the first screen and push the list away
-  const [open] = useState(() => matchMedia('(min-width: 900px)').matches || Object.values(f).some(Boolean))
+  // open beside the list on very wide screens; collapsed otherwise so filters don't overwhelm
+  const [open] = useState(() => matchMedia('(min-width: 1200px)').matches || Object.values(f).some(Boolean))
   return (
     <Disclosure class="card" open={open} title="Filters" hint={Object.values(f).some(Boolean) ? 'on' : undefined}>
       <div class="filters">
@@ -48,13 +49,13 @@ function FilterPanel({ groups, f, set }: { groups: { title: string; designs: Des
   )
 }
 
-function Designs({ groups, f }: { groups: { title: string; designs: DesignFull[] }[]; f: Filters }) {
+function Designs({ groups, f, thisWeekOnly, currentWeek }: { groups: { title: string; designs: DesignFull[] }[]; f: Filters; thisWeekOnly: boolean; currentWeek: number }) {
   const state = engine.state.value
   const status = useMemo(() => new Map(state.designStatus.map((d) => [d.designId, d.status])), [state.designStatus])
   const terms = f.q.toLowerCase().split(/\s+/).filter(Boolean)
   const shown = groups.map((g) => ({
     ...g,
-    designs: g.designs.filter((d) => (!f.group || g.title === f.group) && (!f.access || d.access === f.access) && (!f.tier || tierOf(d.id) === f.tier) && (!f.st || (status.get(d.id) ?? 'not-started') === f.st) && terms.every((t) => `${d.name} ${d.teaches} ${d.derive}`.toLowerCase().includes(t))),
+    designs: g.designs.filter((d) => (!thisWeekOnly || Number(d.week) === currentWeek) && (!f.group || g.title === f.group) && (!f.access || d.access === f.access) && (!f.tier || tierOf(d.id) === f.tier) && (!f.st || (status.get(d.id) ?? 'not-started') === f.st) && terms.every((t) => `${d.name} ${d.teaches} ${d.derive}`.toLowerCase().includes(t))),
   })).filter((g) => g.designs.length)
   const total = shown.reduce((n, g) => n + g.designs.length, 0)
   return (
@@ -104,6 +105,8 @@ export default function Library() {
     selectedDesign.value = (all.find((d) => d.week === week) ?? all[0])?.id ?? null
   }, [page, query.design, tab])
   const company = query.company
+  const currentWeek = dayInfo(today.value).week
+  const [thisWeekOnly, setThisWeekOnly] = useState(false)
   const [f, setF] = useState<Filters>({ group: '', access: '', st: '', q: '', tier: '' })
   const set = (p: Partial<Filters>) => setF((x) => ({ ...x, ...p }))
   return (
@@ -118,11 +121,16 @@ export default function Library() {
         {tab === 'designs' && page ? <FilterPanel groups={page.groups} f={f} set={set} /> : null}
       </nav>
       <div class="slot-main stack">
+        <ReturnBar show={query.from === 'today'} />
         <h1>{TABS.find((t) => t[0] === tab)![1]}</h1>
         {!page ? <div class="skeleton" style="min-height:20rem" /> : tab === 'designs' ? (
           <>
+            <div class="row" role="group" aria-label="Design scope">
+              <button type="button" class="chip" aria-pressed={thisWeekOnly} onClick={() => setThisWeekOnly(true)}>This week (Week {currentWeek})</button>
+              <button type="button" class="chip" aria-pressed={!thisWeekOnly} onClick={() => setThisWeekOnly(false)}>All ({page.groups.reduce((n, g) => n + g.designs.length, 0)})</button>
+            </div>
             <Html html={page.introHtml} class="prose small" />
-            <Designs groups={page.groups} f={f} />
+            <Designs groups={page.groups} f={f} thisWeekOnly={thisWeekOnly} currentWeek={currentWeek} />
           </>
         ) : tab === 'machine' ? (
           <div class="stack">

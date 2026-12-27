@@ -129,12 +129,12 @@ test.describe('how many server calls does each thing cost', () => {
     return { calls, count: (what: string) => calls.filter((c) => c === what).length, clear: () => { calls.length = 0 } }
   }
 
-  test('opening the page: one state read, one AlgoTracker read, nothing else', async ({ page, api }) => {
+  test('opening the page: one state read, one AlgoTracker read, one LeetCode read, nothing else', async ({ page, api }) => {
     await api.onboard()
     const w = watch(page)
     await openApp(page, '/')
     await page.waitForTimeout(1500)
-    expect(w.calls.sort()).toEqual(['GET /api/solved', 'GET /api/state'])
+    expect(w.calls.sort()).toEqual(['GET /api/leetcode/contests', 'GET /api/leetcode/sync', 'GET /api/solved', 'GET /api/state'])
   })
 
   test('changing the theme costs no server call at all: it is a setting of this device', async ({ page, api }) => {

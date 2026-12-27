@@ -20,7 +20,7 @@ export interface SyncDeps {
 type Outcome<T> =
   | { kind: 'ok'; data: T }
   | { kind: 'rejected'; opId?: string; message: string }
-  | { kind: 'signed-out'; notSetUp?: boolean }
+  | { kind: 'signed-out'; notSetUp?: boolean; reason?: string }
   | { kind: 'retry'; offline: boolean }
 
 async function call<T>(f: typeof fetch, url: string, init?: RequestInit): Promise<Outcome<T>> {
@@ -32,8 +32,9 @@ async function call<T>(f: typeof fetch, url: string, init?: RequestInit): Promis
   }
   // Access redirects to its login page (an opaque redirect) or answers 401/403 when the session expired.
   if (res.status === 401) {
-    const code = ((await res.clone().json().catch(() => null)) as { error?: { code?: string } } | null)?.error?.code
-    return { kind: 'signed-out', notSetUp: code === 'access_not_configured' }
+    const body = (await res.clone().json().catch(() => null)) as { error?: { code?: string; message?: string } } | null
+    const code = body?.error?.code
+    return { kind: 'signed-out', notSetUp: code === 'access_not_configured', reason: body?.error?.message }
   }
   if (res.type === 'opaqueredirect' || res.status === 403 || (res.status >= 300 && res.status < 400)) return { kind: 'signed-out' }
   const isJson = (res.headers.get('content-type') ?? '').includes('application/json')
@@ -61,6 +62,7 @@ export function createSync(engine: Engine, deps: SyncDeps = {}) {
   const lastSyncedAt = signal<number | null>(null)
   /** signed out because the site's sign-in (Cloudflare Access) was never set up, not because a session expired */
   const signInNotSetUp = signal(false)
+  const authReason = signal<string | null>(null)
   /** ops the server refused; dropped from the outbox so one bad op can't wedge the queue */
   const rejected = signal<{ opId: string; message: string }[]>([])
 
@@ -105,6 +107,7 @@ export function createSync(engine: Engine, deps: SyncDeps = {}) {
       } else if (out.kind === 'signed-out') {
         status.value = 'signed-out'
         signInNotSetUp.value = !!out.notSetUp
+        authReason.value = out.reason ?? null
         return
       } else {
         failures++
@@ -124,6 +127,7 @@ export function createSync(engine: Engine, deps: SyncDeps = {}) {
     if (st.kind === 'ok') {
       failures = 0
       signInNotSetUp.value = false
+      authReason.value = null
       engine.replaceFromServer(st.data)
       lastSyncedAt.value = Date.now()
       if (engine.outbox.peek().length) {
@@ -136,6 +140,7 @@ export function createSync(engine: Engine, deps: SyncDeps = {}) {
     } else if (st.kind === 'signed-out') {
       status.value = 'signed-out'
       signInNotSetUp.value = !!st.notSetUp
+      authReason.value = st.reason ?? null
     } else if (st.kind === 'retry') {
       failures++
       status.value = st.offline ? 'offline' : 'error'
@@ -184,7 +189,7 @@ export function createSync(engine: Engine, deps: SyncDeps = {}) {
     }
   }
 
-  return { status, lastSyncedAt, rejected, signInNotSetUp, run, start }
+  return { status, lastSyncedAt, rejected, signInNotSetUp, authReason, run, start }
 }
 
 export type Sync = ReturnType<typeof createSync>

@@ -5,7 +5,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { canonicalProblemUrl, titleFromProblemUrl } from '../../shared/constants'
 import type { Env } from '../../worker/env'
 import { app } from '../../worker/index'
-import { parseSolved, readSolved, SOLVED_SQL } from '../../worker/solved'
+import { CHECK_PROGRESS_SQL, CHECK_QUESTION_SQL, markSolved, MARK_SOLVED_SQL, parseSolved, readSolved, SOLVED_SQL } from '../../worker/solved'
 
 const asked = vi.hoisted(() => ({ calls: [] as [string, unknown[]][], answer: null as null | (() => Promise<unknown>) }))
 vi.mock('@neondatabase/serverless', () => ({
@@ -72,6 +72,33 @@ describe('reading AlgoTracker', () => {
     expect(((await res.json()) as { solved: { name: string }[] }).solved.map((s) => s.name)).toEqual(['Problem 7'])
     const stored = await env.DB.prepare('SELECT COUNT(*) AS n FROM problem_log').first<{ n: number }>()
     expect(stored?.n).toBe(0)
+  })
+
+  it('POST /api/solved/mark marks undone catalog problems, preserves existing timestamps, and skips missing catalog items', async () => {
+    let qExists = false
+    let pExisting: { is_done: boolean; solved_at: string | null }[] = []
+    asked.answer = async () => {
+      const lastSql = asked.calls[asked.calls.length - 1][0]
+      if (lastSql === CHECK_QUESTION_SQL) return qExists ? [row(560)] : []
+      if (lastSql === CHECK_PROGRESS_SQL) return pExisting
+      return []
+    }
+    // 1. Not in AlgoTracker catalog → quiet skip
+    expect(await markSolved(DEV, 9999)).toMatchObject({ ok: true, status: 'not-in-catalog' })
+    // 2. Already done → preserve original solved_at without running MARK_SOLVED_SQL
+    qExists = true
+    pExisting = [{ is_done: true, solved_at: '2026-08-01T00:00:00.000Z' }]
+    expect(await markSolved(DEV, 560)).toMatchObject({ ok: true, status: 'already-done', solvedAt: '2026-08-01T00:00:00.000Z' })
+    expect(asked.calls.some(([sql]) => sql === MARK_SOLVED_SQL)).toBe(false)
+    // 3. Undone in catalog → writes progress row
+    pExisting = []
+    expect(await markSolved(DEV, 560, '2026-12-27T15:00:00.000Z')).toMatchObject({ ok: true, status: 'marked' })
+    expect(asked.calls.some(([sql]) => sql === MARK_SOLVED_SQL)).toBe(true)
+    // 4. Read-only DB role → clean status without leaking connection string
+    asked.answer = async () => { throw new Error('permission denied for table progress postgresql://reader:pw@db.example/tracker') }
+    const ro = await markSolved(DEV, 560)
+    expect(ro).toMatchObject({ ok: false, status: 'readonly' })
+    expect(ro.error).not.toContain('pw@db.example')
   })
 })
 
