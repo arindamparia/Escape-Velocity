@@ -16,6 +16,23 @@ import { Disclosure } from '../ui/Disclosure'
 
 const EXCALIDRAW = 'https://excalidraw.com'
 
+const AI_FORCES = [
+  { name: 'Token & Cost Budget', text: 'Cost per 1k requests, prefix-cache reuse, small-vs-frontier model routing.' },
+  { name: 'Guardrails & Sandboxing', text: 'What the model is forbidden to do; schema/tool validation; human-in-the-loop gate.' },
+  { name: 'Offline & Online Evals', text: 'Golden dataset, deterministic checks vs. LLM-as-a-Judge, latency and drift tracing.' },
+]
+
+const AI_BREAK_IT = [
+  'context window fills up after 20 tool calls',
+  'LLM provider rate-limits or adds 5s time-to-first-token',
+  'prompt injection tries to trigger an unauthorized tool call',
+  'model silently regresses after an upstream checkpoint update',
+]
+
+function isAiDesign(d: { id?: string; name?: string } | undefined): boolean {
+  return /agentic|ai-|llm-|rag|chatgpt|research-agent|pr-reviewer|fraud/.test(`${d?.id ?? ''} ${d?.name ?? ''}`.toLowerCase())
+}
+
 /** Shown after "Finish the loop". It lives here, not in the runner: finishing clears the run, which unmounts the runner. */
 const finishedLoop = signal<{ designId: string; first: string; second: string } | null>(null)
 
@@ -96,6 +113,24 @@ function Step1({ run, designId }: { run: LoopRun; designId: string }) {
           ))}
         </ul>
       </div>
+      {isAiDesign(d) ? (
+        <div class="card stack" style="gap:0.45rem">
+          <p class="eyebrow m0">AI &amp; Probabilistic Checklist (Hello Interview / Chip Huyen)</p>
+          <ul class="stack" style="list-style:none;padding:0;margin:0;gap:0.35rem">
+            {AI_FORCES.map((f, idx) => {
+              const i = 6 + idx
+              return (
+                <li key={f.name}>
+                  <label class="check">
+                    <input type="checkbox" checked={!!run.forces[i]} onChange={(e) => { const f2 = run.forces.slice(); while (f2.length <= i) f2.push(false); f2[i] = (e.target as HTMLInputElement).checked; patchLoop({ forces: f2 }) }} />
+                    <span><strong>{f.name}.</strong> <span class="muted">{f.text}</span></span>
+                  </label>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ) : null}
       <div class="row">
         <a class="btn" href={EXCALIDRAW} target="_blank" rel="noopener noreferrer"><Icon name="link" /> Open Excalidraw</a>
         {!running ? <button type="button" class="btn btn--primary" onClick={() => startTimer('loop', run.short ? 20 : 45, { refId: stepRef(run, 1), label: 'Attempt cold' })}><Icon name="play" /> Start {run.short ? 20 : 45}-min timer</button> : <span class="chip chip--accent">Timer running</span>}
@@ -130,9 +165,12 @@ function Step2({ run, designId }: { run: LoopRun; designId: string }) {
 
 function Step4({ run }: { run: LoopRun }) {
   const study = usePage('study')
+  const { byId } = useDesigns()
+  const d = byId.get(run.designId)
   const t = timer.value
   const running = t?.kind === 'loop' && t.refId === stepRef(run, 4)
-  const options = study?.breakIt ?? []
+  const base = study?.breakIt ?? []
+  const options = isAiDesign(d) ? [...base, ...AI_BREAK_IT] : base
   const constraint = run.breakIt ?? (options.length ? options[0] : '')
   return (
     <div class="stack">

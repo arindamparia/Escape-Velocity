@@ -2,11 +2,11 @@
 // hiding behind clicks, waiting and extras in clear dedicated sections.
 import { expect, kolkata, openApp, test } from './support'
 
-const THU = kolkata('2026-11-19T10:00:00') // week 3, a normal day with two tasks, a Waiting list and a bonus equation
+const THU = kolkata('2027-01-14T10:00:00') // week 3, a normal day with two tasks, a Waiting list and a bonus equation
 
 test.beforeEach(async ({ api }) => {
   await api.seedTypical()
-  await api.activeOn('2026-11-17'); await api.activeOn('2026-11-18')
+  await api.activeOn('2027-01-12'); await api.activeOn('2027-01-13')
 })
 
 test('the page layout is balanced for a normal weekday, on a desktop and on a phone', async ({ page }) => {

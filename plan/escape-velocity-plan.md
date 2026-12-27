@@ -1,16 +1,17 @@
 ---
 title: Escape Velocity
 subtitle: From "I feel mediocre" to SDE-2 interviews at Indian fintech
-tagline: 13 weeks. 42 designs. One jump.
+tagline: 13 weeks. 46 designs. One jump.
 owner: Arindam
-start_date: 2026-11-02
-end_date: 2027-01-31
-applications_from: 2027-02-01
+start_date: 2026-12-28
+end_date: 2027-03-28
+applications_from: 2027-03-29
 weeks: 13
 hours_per_week: 15
 weekly_points_target: 50
 light_days:
-  - { date: 2026-11-08, label: "Kali Puja / Diwali" }
+  - { date: 2027-01-01, label: "New Year's Day" }
+  - { date: 2027-03-22, label: "Holi" }
 ---
 
 # Escape Velocity
@@ -545,7 +546,7 @@ These pairs were checked: text contrast is at least 14:1 in Dark and Light, mute
 
 - **Front matter:** `start_date`, `end_date`, `weekly_points_target`, `light_days`.
 - **Surface marker:** `<!-- surface: weeks.dsa -->` on the line right after a heading. Required on every level-1 or level-2 heading in Parts 2 to 6 that has its own content before the next level-1 or level-2 heading; level-3 headings may carry one, otherwise they inherit. Allowed surfaces: `mindset.why-plan`, `mindset.main`, `library.companies`, `library.designs`, `library.machine-coding`, `library.reading`, `library.resources`, `library.papers`, `library.equations`, `library.gaps`, `study.loop-guide`, `study.loop-steps`, `study.decision-card`, `study.six-forces`, `study.formulas`, `today.rules`, `today.routine`, `progress.points-help`, `progress.readiness`, `progress.scorecard`, `weeks.timeline`, `weeks.tasks`, `weeks.dsa`, `weeks.capstone`, `weeks.interview`.
-- **Week heading:** `### Week 01 · 2 to 8 Nov · Theme (Diwali Sun)`
+- **Week heading:** `### Week 01 · 28 Dec to 3 Jan · Theme (Diwali Sun)`
 - **Task line:** ``- [ ] `w04-07` `design` `+10` Sat · text…``
   - Pattern: ``^- \[( |x)\] `((?:w\d{2})-\d{2}|r-\d{2})` `([a-z0-9]+)` `\+(\d+)` (Mon|Tue|Wed|Thu|Fri|Sat|Sun|Week) · (.+)$``
   - Types: `dsa`, `boss`, `concept`, `infra`, `design`, `design2`, `lld`, `maths`, `capstone`, `redraw`, `read`, `mock`, `story`, `career`, `mindset`, `review`, `rest`, `ai`, `ready`, `paper`
@@ -578,16 +579,17 @@ A second, smaller track: Atomic Habits, The 48 Laws of Power, How to Win Friends
 ## Why this plan
 <!-- surface: mindset.why-plan -->
 
-Thirteen weeks, Mon 2 Nov 2026 to Sun 31 Jan 2027, about 15 hours a week, ending with you sitting SDE-2 backend interviews at Indian fintech companies. Dubai stays on the table as the move after this jump.
+Thirteen weeks, Mon 28 Dec 2026 to Sun 28 Mar 2027, about 15 hours a week — built for **compounding engineering craft and career anti-fragility**. You are not running a rat race against AI or clinging to a single job title. You are building the judgment of a Staff Engineer and an Experienced Engineering Manager: grounded in primary-source research papers, first-principles systems trade-offs, verifiable proof of work, and calm execution. Interviews at top Indian fintech and product companies become a natural byproduct of that depth — and Dubai stays on the table after this jump.
 
 The method is the one that worked for JEE: a fixed syllabus, daily practice, timed mock tests, and a score you can watch move. Confidence comes from that evidence, not before it.
 
-What 2026 interview loops actually test:
+What 2026–2027 interview loops actually test:
 
 - **System design decides your level.** It now appears at mid levels too, GenAI/LLM system design is its own question category, and cost and operational thinking are graded explicitly. Over-engineering is a red flag.
-- **AI rules differ by round.** Meta and others run AI-enabled coding rounds that grade how you verify AI output, while Amazon prohibits AI. Train both: solving without AI, and checking AI code critically.
+- **Probabilistic engineering sits beside deterministic systems.** Top teams expect you to build around unreliable LLMs: hybrid RAG with citations, context engineering, MCP tool protocols, automated golden evals, and inference cost math.
+- **AI rules differ by round.** Meta and others run AI-enabled coding rounds that grade how you verify AI output, while Amazon prohibits AI. Train both: solving without AI, and checking AI code critically like an editor-in-chief.
 - **Indian product companies still run machine coding.** Flipkart's 90-minute round is eliminative and rewards working code over polished patterns.
-- **Your edge is rare:** payments + commerce + agentic AI (UCP, MCP, A2A). Weeks 6 to 9 lean into it on purpose.
+- **Your edge is rare:** payments + commerce + agentic AI (UCP, MCP, A2A). Weeks 2, 5, 6–9 and 10 lean into it on purpose.
 
 ## Reality check: what these companies actually ask
 <!-- surface: library.companies -->
@@ -671,6 +673,22 @@ Self-determination theory separates **controlled motivation** (studying to avoid
 | Competence | Feeling yourself get better at something hard | A weekly boss problem, a maths derivation, redraws that prove what stuck, a scorecard with points |
 | Relatedness | Being connected to people doing the same | A mock partner from week 8, explaining designs out loud, publishing your capstone and a blog post |
 
+**Escaping the AI rat race: five mental shifts.** AI is rapidly commoditizing syntax generation. Competing on typing speed or framework trivia is a losing game; compete on judgment, context and ownership:
+
+1. **Problem framing over code generation.** Challenge the premise before generating a line: turn messy ambiguity, edge cases and business constraints into crisp specs.
+2. **Deterministic plus probabilistic thinking.** Traditional code is predictable; LLM systems hallucinate and drift silently. Think in guardrails, fallbacks, latency budgets and automated evals instead of manual vibe checks.
+3. **Editor-in-chief taste and ruthless verification.** Treat AI as a fast, overconfident junior developer. Spot subtle races, security flaws and over-engineering quickly, and delete unnecessary complexity.
+4. **End-to-end outcome ownership.** Cross boundaries (backend, infra, evals, logs, product impact) and stay accountable when production breaks.
+5. **Anchor on timeless fundamentals, treat tools as disposable.** Master data modeling, concurrency, distributed systems, networking and security; adopt new AI tools without chasing every hype cycle.
+
+**Thinking like an experienced engineering manager and Staff+ engineer.** Senior leaders don't compete on typing speed — they manage risk, alignment, economics and systems:
+
+1. **One-way vs. two-way doors.** Slow down with RFCs, ADRs and pre-mortems on irreversible decisions (databases, public APIs, security boundaries); empower fast movement on reversible ones.
+2. **Pre-mortems and systems over heroics.** Before building, assume the system failed in six months and trace why; fix policies and feedback loops instead of celebrating late-night firefighting.
+3. **Business and economics lens.** Frame every technical trade-off in cost-to-serve, blast radius, error budgets and user or client impact.
+4. **Write to think (RFCs and ADRs).** Influence without authority through crisp one-page proposals naming options, rejected alternatives and a clear recommendation.
+5. **Career anti-fragility.** Security comes from primary-source depth (research papers), public proof of work, calm negotiation and daily compounding habits — never from clinging to a single role.
+
 ### Rules for your head
 <!-- surface: today.rules -->
 
@@ -703,7 +721,7 @@ This draws on motivation research; it isn't therapy. If the low feeling stays mo
 4. **Missed a day? Nothing is lost, and nothing is stacked.** What you missed waits quietly under "Waiting for you" on Today. Take one thing when there is room, never all of it at once.
 5. **Timeboxes.** Medium 25 min, hard 40 min. Stuck at the limit: take one hint, finish, and mark it for a redo in two weeks.
 6. **Body first.** 7+ hours of sleep and a 20 to 30 minute walk or workout most days.
-7. **Festivals are planned in, and kept light, not stopped.** Kali Puja/Diwali (Sun 8 Nov) has no points target, and every task planned for a festival day has a small version (shown in place of the full one). Do the small version, or one problem, or nothing: whatever is left waits for you.
+7. **Festivals are planned in, and kept light, not stopped.** New Year's Day (Fri 1 Jan) and Holi (Mon 22 Mar) have no points target, and every task planned for a festival day has a small version (shown in place of the full one). Do the small version, or one problem, or nothing: whatever is left waits for you.
 8. **Core first.** Papers and bonus equations are extras: drop them before anything else. If a week overflows, cut that week's second design, never the Saturday design, the DSA or a mock.
 
 ## Points
@@ -736,24 +754,24 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 
 | Week | Dates | Theme | Saturday design |
 | --- | --- | --- | --- |
-| 1 | 2 to 8 Nov | Baseline and your own "why" (Diwali Sun) | Bitly |
-| 2 | 9 to 15 Nov | Data foundations | None |
-| 3 | 16 to 22 Nov | Partitioning | Rate Limiter |
-| 4 | 23 to 29 Nov | Caching and contention | Ticketmaster |
-| 5 | 30 Nov to 6 Dec | Events, async, checkpoint | Dropbox |
-| 6 | 7 to 13 Dec | Payments | Payment System, or a payment gateway you derive |
-| 7 | 14 to 20 Dec | Scaling reads and writes | Flash Sale |
-| 8 | 21 to 27 Dec | Real-time | WhatsApp |
-| 9 | 28 Dec to 3 Jan | AI systems | ChatGPT, or an agentic checkout you derive |
-| 10 | 4 to 10 Jan | Feeds, search, first applications | FB News Feed |
-| 11 | 11 to 17 Jan | Streams and counting | Ad Click Aggregator |
-| 12 | 18 to 24 Jan | Geo and wrap-up | Uber |
-| 13 | 25 to 31 Jan | Ready check | Wallet ledger, as a mock |
+| 1 | 28 Dec to 3 Jan | Baseline and your own "why" (New Year Fri) | Bitly |
+| 2 | 4 to 10 Jan | Data foundations | None |
+| 3 | 11 to 17 Jan | Partitioning | Rate Limiter |
+| 4 | 18 to 24 Jan | Caching and contention | Ticketmaster |
+| 5 | 25 to 31 Jan | Events, async, checkpoint | Dropbox |
+| 6 | 1 to 7 Feb | Payments | Payment System, or a payment gateway you derive |
+| 7 | 8 to 14 Feb | Scaling reads and writes | Flash Sale |
+| 8 | 15 to 21 Feb | Real-time | WhatsApp |
+| 9 | 22 to 28 Feb | AI systems | ChatGPT, or an agentic checkout you derive |
+| 10 | 1 to 7 Mar | Feeds, search, first applications | FB News Feed |
+| 11 | 8 to 14 Mar | Streams and counting | Ad Click Aggregator |
+| 12 | 15 to 21 Mar | Geo and wrap-up | Uber |
+| 13 | 22 to 28 Mar | Ready check | Wallet ledger, as a mock |
 
 ## Weekly tasks
 <!-- surface: weeks.tasks -->
 
-### Week 01 · 2 to 8 Nov · Baseline and your own "why" (Diwali Sun)
+### Week 01 · 28 Dec to 3 Jan · Baseline and your own "why" (New Year Fri)
 
 - [ ] `w01-01` `dsa` `+4` Mon · Morning: 2 timed LeetCode mediums, no AI. Note your times; this is your baseline
 - [ ] `w01-02` `mindset` `+2` Mon · Night (10 min): write your "why" in 5 lines, in your own words: what kind of engineer you want to be in 2 years, and what you'll be able to do then that you can't today. Not your parents' reasons, not LinkedIn's
@@ -764,7 +782,7 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 - [ ] `w01-07` `infra` `+2` Wed · Night: [Networking Essentials](https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials): DNS, TCP vs UDP, TLS, HTTP versions, L4 vs L7 load balancers. Why: why do WebSocket connections need sticky routing when plain REST calls don't?
 - [ ] `w01-08` `dsa` `+2` Thu · Morning: 1 to 2 mediums
 - [ ] `w01-09` `concept` `+2` Thu · Night: [API Design](https://www.hellointerview.com/learn/system-design/core-concepts/api-design), then Stripe's post on [idempotency](https://stripe.com/blog/idempotency). Why: why must the client, not the server, create the idempotency key?
-- [ ] `w01-10` `dsa` `+2` Fri · Morning: 1 medium. Night off
+- [ ] `w01-10` `dsa` `+2` Fri · Morning: 1 medium. Night off ‖ light: 1 easy or medium warm-up, untimed
 - [ ] `w01-11` `design` `+10` Sat · Design #1 through the full loop: [Bitly](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly). Attempt cold for 45 min before opening the breakdown ‖ light: Just the 45-minute cold attempt, no breakdown. Finish steps 2 to 5 next Saturday
 - [ ] `w01-12` `maths` `+3` Sat · How many base62 characters cover 1 billion URLs? With random codes, roughly when do collisions start? What does that tell you about generating codes? ‖ check: 62^5 is about 916 million (too few) and 62^6 about 56.8 billion, so 6 characters. The birthday bound is about the square root of 62^7, around 1.9 million codes, so random codes need a collision check ‖ light: The first question only; the collision part can wait
 - [ ] `w01-13` `lld` `+8` Sat · SOLID refresh, then a parking lot in Java. Untimed; clean classes and a working main ‖ light: Sketch the classes on paper (20 minutes); write the code another day
@@ -772,7 +790,7 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 - [ ] `w01-15` `story` `+8` Sun · Design doc for your UCP middleware (2 h): the six forces, the request flow from the Gemini agent through your middleware to SFCC and Adyen, failure modes (Adyen timeout, duplicate webhook, SFCC down), and decision cards for 3 decisions you actually made ‖ light: Write only the request flow and the three failure modes (45 minutes); the decision cards can wait
 - [ ] `w01-16` `review` `+0` Sun · Weekly review (30 min): fill in row 1 of the scorecard ‖ light: Fill in the scorecard row (10 minutes)
 
-### Week 02 · 9 to 15 Nov · Data foundations
+### Week 02 · 4 to 10 Jan · Data foundations
 
 DSA focus: arrays, two pointers, sliding window, prefix sums.
 
@@ -782,10 +800,11 @@ DSA focus: arrays, two pointers, sliding window, prefix sums.
 - [ ] `w02-04` `infra` `+2` Wed · Docker basics (images, layers, containers, volumes). Build and run a small Go container. Why: why does layer order in a Dockerfile change build time? ‖ light: Watch the first video; build the container on Thursday night
 - [ ] `w02-05` `concept` `+2` Thu · [PostgreSQL deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/postgres). Why: two transfers debit the same account at once under READ COMMITTED. What goes wrong, and would you fix it with SELECT FOR UPDATE, an atomic UPDATE, or SERIALIZABLE?
 - [ ] `w02-06` `maths` `+3` Thu · B-tree height for 1 billion rows at fan-out 500. Why does that keep lookups fast? ‖ check: log base 500 of 10^9 is about 3.3, so 4 levels; the top levels stay cached, so most lookups cost one or two disk reads
-- [ ] `w02-07` `rest` `+0` Fri · Fri to Sun: catch-up days, after Diwali week. Anything still waiting goes here; if nothing is, rest
+- [ ] `w02-07` `rest` `+0` Fri · Fri to Sun: catch-up days, after New Year week. Anything still waiting goes here; if nothing is, rest
 - [ ] `w02-08` `concept` `+3` Thu · Isolation levels in full: name the anomaly each level allows (dirty read, non-repeatable read, phantom, lost update, write skew), then build a write skew that SERIALIZABLE stops and snapshot isolation does not, on a wallet with a minimum balance. Read [Decoding isolation, the I in ACID](https://arpitbhayani.me/blogs/isolation) and [Why databases deadlock](https://arpitbhayani.me/blogs/database-deadlocks) only after your own answer. Why: which anomaly does each isolation level still allow, and how can two correct transactions on a wallet with a minimum balance both commit and still break the rule?
+- [ ] `w02-09` `concept` `+2` Fri · Raw LLM SDKs, structured outputs and tool calling (OpenAI, Anthropic or Gemini SDK — no heavy framework yet). Build one typed extraction and one function-calling loop from scratch. Why: why should you master raw SDK structured outputs and tool calling before reaching for an agent framework?
 
-### Week 03 · 16 to 22 Nov · Partitioning
+### Week 03 · 11 to 17 Jan · Partitioning
 
 DSA focus: binary search (including on the answer), heaps, intervals.
 
@@ -802,7 +821,7 @@ DSA focus: binary search (including on the answer), heaps, intervals.
 - [ ] `w03-11` `paper` `+2` Fri · Paper: [Designing Access Methods, the RUM Conjecture](https://openproceedings.org/2016/conf/edbt/paper-12.pdf). Before reading, write your own answer to why an index speeds reads and slows writes; then check it against where the paper puts the B-tree, the LSM tree and the Bloom filter
 - [ ] `w03-12` `maths` `+1` Week · Bonus equation: how many virtual nodes give a 5% load spread
 
-### Week 04 · 23 to 29 Nov · Caching and contention
+### Week 04 · 18 to 24 Jan · Caching and contention
 
 DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find).
 
@@ -822,7 +841,7 @@ DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find).
 - [ ] `w04-14` `paper` `+2` Fri · Paper: [SIEVE is Simpler than LRU](https://junchengyang.com/publication/nsdi24-SIEVE.pdf). Three passes, 45 minutes. Read it before tomorrow's pluggable-eviction machine coding, then add SIEVE as a fourth policy behind the same interface (one FIFO queue, one hand pointer, one visited bit per object)
 - [ ] `w04-15` `maths` `+1` Week · Bonus equation: the Zipf hit ratio when you cache only the top 1% of keys
 
-### Week 05 · 30 Nov to 6 Dec · Events, async, checkpoint
+### Week 05 · 25 to 31 Jan · Events, async, checkpoint
 
 DSA focus: DP (1D and 2D, knapsack, LIS, interval DP).
 
@@ -839,8 +858,9 @@ DSA focus: DP (1D and 2D, knapsack, LIS, interval DP).
 - [ ] `w05-11` `review` `+0` Sun · Checkpoint: look at five weeks of scorecard rows. Is the loop working? Decide on Hello Interview Premium
 - [ ] `w05-12` `paper` `+2` Fri · Paper: [Kora, Kafka as a multi-tenant cloud service](https://vldb.org/pvldb/vol16/p3822-povzner.pdf). One decision card on why cells cut the load from 73% to 53%, and what a tenant loses by living in one
 - [ ] `w05-13` `maths` `+1` Week · Bonus equation: how many Kafka partitions
+- [ ] `w05-14` `concept` `+2` Thu · Hybrid RAG and reranking: chunking strategies, BM25 keyword search plus dense vectors, Reciprocal Rank Fusion, cross-encoder reranking and citation grounding. Why: why does pure vector similarity fail on exact IDs, error codes and domain jargon, and how do hybrid search plus reranking fix it?
 
-### Week 06 · 7 to 13 Dec · Payments, your home turf
+### Week 06 · 1 to 7 Feb · Payments, your home turf
 
 DSA focus: trees, tries, monotonic stack and queue. From this week, alternate contests with a 75-minute mock online assessment.
 
@@ -856,13 +876,13 @@ DSA focus: trees, tries, monotonic stack and queue. From this week, alternate co
 - [ ] `w06-10` `capstone` `+8` Sun · Inventory service: stock reservations with a TTL, release on failure or expiry, and no overselling when many orders race
 - [ ] `w06-11` `read` `+2` Sun · Stripe's [idempotency post](https://stripe.com/blog/idempotency) again, and the [Hyperswitch](https://github.com/juspay/hyperswitch) README
 - [ ] `w06-12` `redraw` `+6` Sun · Redraw: Dropbox, Rate Limiter
-- [ ] `w06-13` `ai` `+2` Week · AI-fluency rep: a small task with an AI assistant; verify and explain every line
+- [ ] `w06-13` `ai` `+2` Week · AI-fluency rep (Problem Framing): write a crisp one-page spec with edge cases and failure modes before letting an AI generate code; verify every line against the spec
 - [ ] `w06-14` `review` `+0` Sun · Weekly review
 - [ ] `w06-15` `concept` `+3` Mon · Circuit breakers and bulkheads: your payment provider starts taking 30 s instead of 200 ms. Trace exactly how your service dies, then show what a timeout, a retry cap, a circuit breaker and a bulkhead would each save, and what each costs you. Then read [Martin Fowler on circuit breakers](https://martinfowler.com/bliki/CircuitBreaker.html) and AWS on [timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/). Why: when a payment provider slows from 200 ms to 30 s, how does your own service die, and which of a timeout, a retry cap, a circuit breaker and a bulkhead stops it?
 - [ ] `w06-16` `paper` `+4` Fri · ★ Paper: [Spanner](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf). All three passes. Redraw TrueTime from memory and explain external consistency out loud in 5 minutes. Note what two-phase commit costs as participants grow
 - [ ] `w06-17` `maths` `+1` Week · Bonus equation: Spanner's commit wait and the hot-row ceiling (check the lock claim in the paper)
 
-### Week 07 · 14 to 20 Dec · Scaling reads and writes
+### Week 07 · 8 to 14 Feb · Scaling reads and writes
 
 DSA focus: mixed timed sets, 1 hard.
 
@@ -877,14 +897,14 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w07-09` `boss` `+5` Sun · Boss problem
 - [ ] `w07-10` `capstone` `+8` Sun · Transactional outbox, a payment service with retries and a dead-letter queue, and a mock payment provider that sends signed webhooks, sometimes late, twice or out of order
 - [ ] `w07-11` `redraw` `+6` Sun · Redraw: your week 6 design, Ticketmaster
-- [ ] `w07-12` `ai` `+2` Week · AI-fluency rep
+- [ ] `w07-12` `ai` `+2` Week · AI-fluency rep (Ruthless Verification): generate a concurrent module with AI, then audit every line for race conditions, connection leaks and missing idempotency
 - [ ] `w07-13` `review` `+0` Sun · Weekly review
 - [ ] `w07-14` `concept` `+3` Tue · Replication, RPO and RTO: set them separately for the order table and for the audit ledger, then pick the replication mode and the backup strategy each needs, and say what a failover loses. Read his [master-replica](https://arpitbhayani.me/blogs/master-replica-replication), [MySQL internals](https://arpitbhayani.me/blogs/mysql-replication-internals), [multi-master](https://arpitbhayani.me/blogs/multi-master-replication) and [leaderless](https://arpitbhayani.me/blogs/leaderless-replication) posts after your answer. Why: why do an order table and an audit ledger need different RPO and RTO, and what does each replication mode lose when the primary dies mid-settlement?
 - [ ] `w07-15` `concept` `+3` Wed · Hot shards, three ways: one merchant is 40% of your writes. Fix it by splitting the key, by isolating the tenant and by shuffle sharding, and cost each in query complexity. Then read AWS on [shuffle sharding](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding). Why: if one merchant is 40% of your writes, what do key splitting, tenant isolation and shuffle sharding each fix, and what does each cost your queries?
 - [ ] `w07-16` `paper` `+4` Fri · ★ Paper: [Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). All three passes. Then one page: where Dynamo and Spanner disagree, and which one a wallet balance needs
 - [ ] `w07-17` `maths` `+1` Week · Bonus equation: shuffle-sharding combinations and blast radius
 
-### Week 08 · 21 to 27 Dec · Real-time
+### Week 08 · 15 to 21 Feb · Real-time
 
 DSA focus: mixed timed sets, 1 hard.
 
@@ -899,36 +919,38 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w08-09` `capstone` `+8` Sun · Handle the provider's webhooks (signature check, dedupe, out-of-order events) and send your own signed, retried webhooks to the store; add the reconciliation job for orders, payments and stock
 - [ ] `w08-10` `mock` `+10` Sun · Mock #1 with a peer
 - [ ] `w08-11` `redraw` `+6` Sun · Redraw: your week 7 design, Dropbox
-- [ ] `w08-12` `ai` `+2` Week · AI-fluency rep
+- [ ] `w08-12` `ai` `+2` Week · AI-fluency rep (Taste & Simplification): let AI propose a solution, then delete every unnecessary abstraction or dependency until only the simplest maintainable design survives
 - [ ] `w08-13` `review` `+0` Sun · Weekly review
 - [ ] `w08-14` `boss` `+5` Sun · Boss problem
 - [ ] `w08-15` `concept` `+3` Wed · Leader election and fencing: elect one node to run settlement, then survive a 40 s GC pause on the leader without a double write. Kubernetes' own etcd is Raft, so this is the same lesson as tonight's Kubernetes task. Answer first, then read [Raft, visualised](https://thesecretlivesofdata.com/raft/), his [Why consensus](https://arpitbhayani.me/blogs/why-consensus) and [Heartbeats](https://arpitbhayani.me/blogs/heartbeats-in-distributed-systems), Kleppmann on [locks and fencing tokens](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html), and Hello Interview's [ZooKeeper deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/zookeeper) (Premium). Why: your reconciliation job runs on 3 nodes and must run once: how do you elect the one, and what stops a leader that wakes from a 40 s pause from writing?
 - [ ] `w08-16` `concept` `+3` Tue · Scaling WebSockets: 1 million sockets at 50k per node. Work out the node count, the memory, what happens on a deploy, and how a message for one user finds the one node holding that socket. Why: with 1 million connected users and 50k sockets a node, what happens on a deploy, and how does a message reach the one node holding that user's socket?
 - [ ] `w08-17` `paper` `+4` Fri · ★ Paper: [Chubby](https://static.googleusercontent.com/media/research.google.com/en//archive/chubby-osdi06.pdf). All three passes. Find the sequencer and connect it to the fencing-token problem in this week's leader-election task. Why did Google ship a lock service instead of a Paxos library?
 - [ ] `w08-18` `maths` `+1` Week · Bonus equation: the chance of a split vote in a Raft election
+- [ ] `w08-19` `concept` `+2` Thu · Context engineering and agent memory: context rot, compaction and pruning, prompt prefix caching, episodic versus semantic memory, and Anthropic's [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Why: why does stuffing everything into a huge context window degrade accuracy and latency, and how do compaction and prefix caching fix it?
 
-### Week 09 · 28 Dec to 3 Jan · AI systems, your edge
+### Week 09 · 22 to 28 Feb · AI systems, your edge
 
 DSA focus: mixed timed sets, 1 hard.
 
 - [ ] `w09-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w09-02` `concept` `+2` Mon · [Vector Databases](https://www.hellointerview.com/learn/system-design/deep-dives/vector-databases). Why: why can't a B-tree do similarity search, and what does approximate nearest-neighbour search trade away?
-- [ ] `w09-03` `concept` `+2` Tue · LLM systems from your own work: gateway (routing, rate limits, cost), RAG, agent tool calls, evals, guardrails. Decision cards for where your UCP middleware draws the line on what the agent may do. Then a 15-minute quick-fire on LLM basics (tokens, temperature, top-p, top-k, embeddings, RAG), which appeared as MCQs in a Razorpay assessment
+- [ ] `w09-03` `concept` `+2` Tue · LLM systems — workflows versus agents, ReAct and the Model Context Protocol (MCP) (plus RAG and agent tool calls): read Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and the [MCP introduction](https://modelcontextprotocol.io/introduction). Write decision cards for where your UCP middleware draws the line on what an agent may do, plus a 15-minute drill on LLM basics (tokens, temperature, top-p, top-k). Why: when should you build a deterministic workflow instead of an autonomous agent loop, and what problem does MCP solve for tool integrations?
 - [ ] `w09-04` `infra` `+2` Wed · Ingress, ConfigMaps and Secrets, probes, HPA
-- [ ] `w09-05` `design2` `+4` Thu · Second design: [Notification System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system) or [Job Scheduler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler) (both Premium; otherwise [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler) or a deep research agent at scale you derive)
+- [ ] `w09-05` `design2` `+4` Thu · Second design: [Notification System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system) or [Job Scheduler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler) (both Premium; otherwise [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler), a deep research agent at scale, an Enterprise Hybrid RAG Assistant, or an LLM Gateway and Semantic Cache you derive)
 - [ ] `w09-06` `maths` `+3` Thu · A request fans out to 100 servers, each slow 1% of the time. What is the chance at least one is slow? Why does p99 matter more than the average? ‖ check: 1 − 0.99^100, about 63%
 - [ ] `w09-07` `design` `+10` Sat · [ChatGPT](https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt) (Premium), or derive an agentic checkout gateway from your UCP work
 - [ ] `w09-08` `lld` `+8` Sat · Timed 90 min: movie ticket booking with seat locking
 - [ ] `w09-09` `boss` `+5` Sun · Boss problem
-- [ ] `w09-10` `capstone` `+8` Sun · OpenTelemetry traces, Prometheus and Grafana; deploy on kind, then a short cloud session; tear it down afterwards
+- [ ] `w09-10` `capstone` `+8` Sun · OpenTelemetry traces across deterministic and LLM steps, Prometheus and Grafana; expose a read-only MCP tool server for order/quote status; deploy on kind, then a short cloud session; tear it down afterwards
 - [ ] `w09-11` `redraw` `+6` Sun · Redraw: WhatsApp, your week 6 design
-- [ ] `w09-12` `ai` `+2` Week · AI-fluency rep
+- [ ] `w09-12` `ai` `+2` Week · AI-fluency rep (Eval Harness): replace manual prompt checks with a 15-case golden eval suite combining deterministic checks and an LLM-as-a-Judge rubric
 - [ ] `w09-13` `review` `+0` Sun · Weekly review
 - [ ] `w09-14` `infra` `+3` Wed · Load balancers that are not a single point of failure: your ALB is the single point of failure; remove it. Derive the layers from DNS down (anycast, a virtual IP with failover, health checks, then the balancing algorithm) and justify least-connections over round-robin for a payment API with variable latency. It pairs with tonight's Ingress task. Why: what balances the load balancer, and why does least-connections beat round-robin when request times vary?
 - [ ] `w09-15` `paper` `+2` Fri · Paper: [vLLM and PagedAttention](https://arxiv.org/abs/2309.06180). One decision card: which operating-system idea did they borrow, and what does it save? Then use it to answer why one LLM request can cost 100 times another
 - [ ] `w09-16` `maths` `+1` Week · Bonus equation: hedged requests and the tail
+- [ ] `w09-17` `concept` `+2` Mon · Probabilistic engineering — evals and LLMOps observability: deterministic assertions versus LLM-as-a-Judge, golden datasets, RAGAS/DeepEval faithfulness and recall, and tracing latency and token cost in Langfuse or LangSmith. Why: why do manual "vibe checks" fail in production AI systems, and how do offline golden evals plus online tracing catch silent drift?
 
-### Week 10 · 4 to 10 Jan · Feeds, search, first applications
+### Week 10 · 1 to 7 Mar · Feeds, search, first applications
 
 DSA focus: interview format, 2 problems in 45 min, out loud.
 
@@ -945,13 +967,14 @@ DSA focus: interview format, 2 problems in 45 min, out loud.
 - [ ] `w10-11` `career` `+4` Week · Apply to 3 to 5 practice companies; ask each recruiter for the AI policy per round
 - [ ] `w10-12` `story` `+4` Week · Prepare a 10-minute architecture walkthrough of your Tapestry cart and checkout work (diagram, traffic, failures, what you'd change)
 - [ ] `w10-13` `redraw` `+6` Sun · Redraw: your week 9 design, your week 7 design
-- [ ] `w10-14` `ai` `+2` Week · AI-fluency rep
+- [ ] `w10-14` `ai` `+2` Week · AI-fluency rep (Workplace Leverage): pick one repetitive bottleneck in your day job and prototype a guardrailed MCP tool or automated eval check for it
 - [ ] `w10-15` `review` `+0` Sun · Weekly review
 - [ ] `w10-16` `boss` `+5` Sun · Boss problem
 - [ ] `w10-17` `paper` `+2` Fri · Paper: [Understanding Inverse Document Frequency](https://www.staff.city.ac.uk/~sbrp622/idfpapers/Robertson_idf_JDoc.pdf). Before reading, derive why a rare term should weigh more; then see which of the paper's arguments Robertson accepts and which he rejects
 - [ ] `w10-18` `maths` `+1` Week · Bonus equation: Kingman's formula, and why service-time variance matters
+- [ ] `w10-19` `concept` `+2` Wed · Inference economics: prefill versus decode (TTFT vs TPOT), KV-cache memory growth, continuous batching, quantization, semantic caching and model routing. Why: why is LLM prefill compute-bound while decode is memory-bandwidth-bound, and how does KV-cache size cap concurrent requests?
 
-### Week 11 · 11 to 17 Jan · Streams and counting
+### Week 11 · 8 to 14 Mar · Streams and counting
 
 DSA focus: interview format.
 
@@ -959,11 +982,11 @@ DSA focus: interview format.
 - [ ] `w11-02` `concept` `+2` Mon · [Flink deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/flink). Why: why does stream processing need watermarks, and what happens to late events?
 - [ ] `w11-03` `concept` `+2` Tue · [Data Structures for Big Data](https://www.hellointerview.com/learn/system-design/deep-dives/data-structures-for-big-data). Why: what do HyperLogLog and count-min sketch give up, and why is it worth it?
 - [ ] `w11-04` `infra` `+2` Wed · CI/CD with GitHub Actions (build, test, push the image, deploy)
-- [ ] `w11-05` `design2` `+4` Thu · Second design: [YouTube Top K](https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k) or a real-time fraud detection system you derive (rules plus model scoring inside the payment's latency budget)
+- [ ] `w11-05` `design2` `+4` Thu · Second design: [YouTube Top K](https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k), a real-time fraud detection system you derive (rules plus model scoring inside the payment's latency budget), or an Autonomous Code and PR Reviewer you derive
 - [ ] `w11-06` `maths` `+3` Thu · A count-min sketch with width e/ε and depth ln(1/δ) overestimates by at most εN with probability 1 − δ. Size one for ε = 0.1% and δ = 1% ‖ check: width about 2,718, depth about 4.6 so 5, so about 13,600 counters
 - [ ] `w11-07` `design` `+10` Sat · [Ad Click Aggregator](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator), then read [Razorpay's anomaly detection on Amazon MSK](https://aws.amazon.com/blogs/big-data/how-razorpay-built-real-time-anomaly-detection-with-amazon-msk/)
 - [ ] `w11-08` `lld` `+8` Sat · Timed 90 min; asked in a Razorpay assessment that allowed an AI assistant: a Git-like version control system (init, add, commit, log, diff, checkout). Use an AI assistant, but verify and explain every line
-- [ ] `w11-09` `capstone` `+8` Sun · CI/CD pipeline that also runs a failure-injection suite: crash the consumer, send a webhook twice, time out the provider
+- [ ] `w11-09` `capstone` `+8` Sun · CI/CD pipeline that runs a failure-injection suite (crash the consumer, send a webhook twice, time out the provider) and an automated golden eval suite for the guardrailed agentic checkout flow
 - [ ] `w11-10` `story` `+4` Week · Write your 6 STAR stories and rehearse them out loud
 - [ ] `w11-11` `mock` `+20` Week · Two mocks this week
 - [ ] `w11-12` `redraw` `+6` Sun · Redraw: FB News Feed, WhatsApp
@@ -973,7 +996,7 @@ DSA focus: interview format.
 - [ ] `w11-16` `paper` `+2` Fri · Paper: [Probabilistic Counting (Flajolet and Martin)](https://algo.inria.fr/flajolet/Publications/src/FlMa85.pdf), sections 1 to 3 only. Try to invent the trick first: you may keep only a few bytes and must estimate how many distinct items you saw
 - [ ] `w11-17` `maths` `+1` Week · Bonus equation: HyperLogLog accuracy against memory
 
-### Week 12 · 18 to 24 Jan · Geo and wrap-up
+### Week 12 · 15 to 21 Mar · Geo and wrap-up
 
 DSA focus: interview format.
 
@@ -995,7 +1018,7 @@ DSA focus: interview format.
 - [ ] `w12-16` `paper` `+2` Fri · Paper: [MyRocks](https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf). Read it after Wednesday's LSM derivation and list every consequence of compaction you did not predict
 - [ ] `w12-17` `maths` `+1` Week · Bonus equation: a Snowflake-style ID and its per-node ceiling
 
-### Week 13 · 25 to 31 Jan · Ready check
+### Week 13 · 22 to 28 Mar · Ready check
 
 - [ ] `w13-01` `dsa` `+10` Week · Morning DSA, interview format
 - [ ] `w13-02` `mock` `+10` Sat · Derive a wallet with a double-entry ledger as a full 45-minute mock with a partner
@@ -1004,7 +1027,7 @@ DSA focus: interview format.
 - [ ] `w13-05` `career` `+2` Week · Resume: lead with the UCP story and the capstone
 - [ ] `w13-06` `career` `+2` Week · Ask for referrals at your target companies; research pay bands and know your number
 - [ ] `w13-07` `review` `+0` Sun · Go through the readiness checklist
-- [ ] `w13-08` `career` `+0` Sun · Target applications go out from Mon 1 Feb
+- [ ] `w13-08` `career` `+0` Sun · Target applications go out from Mon 29 Mar
 - [ ] `w13-09` `paper` `+4` Fri · ★ Unseen-paper exam: [Aurora DSQL](https://arxiv.org/abs/2607.13276). Read it once. Then write one page: how it avoids coordination on reads, what it gives up (only write-write conflicts abort), whether your wallet write-skew example gets through, and how it differs from Spanner
 - [ ] `w13-10` `paper` `+2` Sun · After Saturday's ledger mock, read [Jepsen's TigerBeetle analysis](https://jepsen.io/analyses/tigerbeetle-0.16.11). List what you got right, what you missed, and which of its guarantees you would not have thought to test
 - [ ] `w13-11` `maths` `+1` Week · Bonus equation: prove the double-entry invariant
@@ -1053,8 +1076,8 @@ One project, the checkout of an online store, that covers cloud, Docker, Kuberne
 
 - **Scenario:** a buyer places an order. The system checks the cart, holds the stock, takes the payment, tells the store, and stays correct when a step fails, a message arrives twice, or a hundred buyers want the last item.
 - **Language:** Go for the services; Java stays your LLD language.
-- **Parts:** order API, inventory service, payment service, a mock payment provider, a webhook sender, Kafka, Postgres, Redis, a reconciliation job.
-- **Must-haves:** idempotency keys, price and product checks at checkout, quantity limits and delivery-area checks, stock reservations with a TTL, no overselling under concurrent orders, an order state machine with compensation, transactional outbox, signature checks and dedupe on the provider's webhooks, out-of-order event handling, signed outbound webhooks to the store, retries with backoff and a dead-letter queue, reconciliation across orders and payments and stock, traces and metrics, a k6 load test with a flash-sale oversell check, a failure-injection suite, CI/CD, deployment on Kubernetes.
+- **Parts:** order API, inventory service, payment service, a mock payment provider, a webhook sender, Kafka, Postgres, Redis, a reconciliation job, an MCP tool server, a guardrailed agentic checkout endpoint, an automated eval runner.
+- **Must-haves:** idempotency keys, price and product checks at checkout, quantity limits and delivery-area checks, stock reservations with a TTL, no overselling under concurrent orders, an order state machine with compensation, transactional outbox, signature checks and dedupe on the provider's webhooks, out-of-order event handling, signed outbound webhooks to the store, retries with backoff and a dead-letter queue, reconciliation across orders and payments and stock, MCP tool contracts for read/quote/cart, a deterministic policy guardrail that prevents an AI agent from bypassing price/inventory/idempotency checks, OpenTelemetry traces across both deterministic and LLM steps, an automated golden eval suite in CI, a k6 load test with a flash-sale oversell check, a failure-injection suite, CI/CD, deployment on Kubernetes.
 - **Done means:** a public GitHub repo with a design doc, an architecture diagram, load-test and failure-injection findings, and a blog post on your site.
 - **Cost guard:** build locally with Docker Compose and kind or k3d; use the cloud only for short sessions, with a billing alarm set on day one.
 
@@ -1079,7 +1102,7 @@ STAR stories (week 11):
 5. A trade-off or disagreement you handled
 6. Something you learned fast and shipped
 
-Applying: practice companies in week 10 (ask for the AI policy per round). Target list in week 12 from Indian fintech: payments infrastructure such as Razorpay, PhonePe, Juspay and BillDesk, and consumer finance such as Groww, Zerodha, Upstox and CRED. Ask NIT Durgapur batchmates and former colleagues for referrals. Target applications go out from Mon 1 Feb. Research pay bands and know your number before the hiring manager round.
+Applying: practice companies in week 10 (ask for the AI policy per round). Target list in week 12 from Indian fintech: payments infrastructure such as Razorpay, PhonePe, Juspay and BillDesk, and consumer finance such as Groww, Zerodha, Upstox and CRED. Ask NIT Durgapur batchmates and former colleagues for referrals. Target applications go out from Mon 29 Mar. Research pay bands and know your number before the hiring manager round.
 
 ## Readiness checklist
 <!-- surface: progress.readiness -->
@@ -1115,7 +1138,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 # Part 5 · Design library
 <!-- surface: library.designs -->
 
-42 designs grouped by the lesson they teach. Never open a breakdown before your 45-minute cold attempt. Access: `free` and `premium` are Hello Interview breakdowns; `derive` means no breakdown exists.
+46 designs grouped by the lesson they teach. Never open a breakdown before your 45-minute cold attempt. Access: `free` and `premium` are Hello Interview breakdowns; `derive` means no breakdown exists.
 
 ### Foundations: read scaling, IDs, blobs, geo
 
@@ -1188,6 +1211,10 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 | --- | --- | --- | --- | --- | --- | --- |
 | chatgpt | ChatGPT | premium | LLM serving, streamed responses, cost-aware rate limits | Where do you put the rate limit when one request can cost 100 times another? | 9 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt |
 | deep-research-agent | Deep research agent at scale | derive | Agent orchestration, fan-out, per-request cost ceilings, partial results | One query becomes 200 tool calls. How do you cap cost and latency and still return something useful? | Thu option 9 | |
+| enterprise-hybrid-rag | Enterprise Hybrid RAG Assistant | derive | Hybrid retrieval (BM25 + dense vectors), RRF, reranking, ACL permission filtering, citation grounding | How do you guarantee a RAG answer never leaks a document the caller cannot read, and cites the exact span it used? | Thu option 9 | |
+| llm-gateway-semantic-cache | LLM Gateway and Semantic Cache | derive | Token-aware rate limiting, multi-provider failover, prompt caching, semantic caching, cost routing | One request costs 100 times another and providers throttle unpredictably. How do you route, cache and cap spend without breaking streaming? | Thu option 9 | |
+| autonomous-pr-reviewer | Autonomous Code and PR Reviewer | derive | Repo context assembly, diff chunking, deterministic plus LLM guardrails, signal-to-noise suppression, offline evals | How do you stop an AI code reviewer from spamming 30 nitpicks while still catching real concurrency and security bugs? | Thu option 11 | |
+| ai-eval-observability-pipeline | LLM Eval and Observability Pipeline | derive | Multi-step agent trace capture, async LLM-as-a-Judge scoring, CI regression gates, production drift alerts | Your prompt passes 5 manual tests but silently regresses on 15% of live traffic. How do you measure and gate quality automatically? | Extra | |
 
 ### Fintech designs you derive yourself
 
@@ -1238,19 +1265,19 @@ Design every one for change: a new eviction policy should be a new class, not a 
 ## Papers, one a week
 <!-- surface: library.papers -->
 
-A paper shows a real team's trade-off with the numbers attached, and no interview-prep site gives you that. The track is short on purpose: one paper a week from week 3, on **Friday night, 45 minutes, hard stop**. It is optional and it is always the first thing dropped: skip it with no make-up when the week is hard. Missing a paper costs nothing; missing a Saturday design costs a week. Weeks 1 and 2 have none (week 1's Friday night is off, and the Puja days are light); the one paper that fits them is on the shelf below.
+A paper shows a real team's trade-off with the numbers attached, and no interview-prep site gives you that. Make paper reading a calm **10–15 minute daily habit** split into three light passes across the week (instead of one intimidating Friday-night block). In the plan it stays optional and the first thing dropped in an overloaded week: missing a week's paper costs nothing, while the steady habit compounds for years.
 
-The papers form one argument, not twelve topics: measure before you add complexity (SIEVE), then **three answers to one question, how much consistency do you buy and what does it cost** (Spanner, then Dynamo, then, in week 13, Aurora DSQL), then who coordinates the coordinators (Chubby), an old trick in a new place (vLLM), why a heuristic works (IDF), approximation as a design tool (Flajolet and Martin), and an engine decision at scale (MyRocks). By January you can hold the Spanner, Dynamo and DSQL triangle in your head, which is the most useful thing a paper track can give an SDE-2. A paper never lands after the Saturday design that covers the same system, because that would spoil your cold attempt. **Week 13 is an exam:** a paper you have never seen, read once, and critiqued with only the vocabulary you built.
+The papers form one argument, not twelve topics: measure before you add complexity (SIEVE), then **three answers to one question, how much consistency do you buy and what does it cost** (Spanner, then Dynamo, then, in week 13, Aurora DSQL), then who coordinates the coordinators (Chubby), an old trick in a new place (vLLM), why a heuristic works (IDF), approximation as a design tool (Flajolet and Martin), and an engine decision at scale (MyRocks). By March you can hold the Spanner, Dynamo and DSQL triangle in your head — alongside an AI-engineering and resilience shelf (*How Complex Systems Fail*, *Scaling Memcache at Facebook*, original *RAG*, *The Tail at Scale*, *Lost in the Middle*, *ReAct*, *Building Effective Agents*, and *LLM-as-a-Judge*). A paper never lands after the Saturday design that covers the same system, because that would spoil your cold attempt. **Week 13 is an exam:** a paper you have never seen, read once, and critiqued with only the vocabulary you built.
 
 ### How to read one in 45 minutes
 <!-- surface: library.papers -->
 
-Use Keshav's [three-pass method](https://web.stanford.edu/class/cs114/reading-keshav.pdf), fitted to 45 minutes. It is faster than a craft schedule of days per paper, and it is enough for an interview.
+Use Keshav's [three-pass method](https://web.stanford.edu/class/cs114/reading-keshav.pdf) as a **daily micro-habit** (10–15 minutes per pass, spread across the week — or in one 45-minute Friday block if you prefer):
 
-1. **Pass 1, 10 minutes.** Title, abstract, headings, conclusion, figures. Then Keshav's five Cs, one line each: category, context, correctness, contributions, clarity.
-2. **Pass 2, 30 minutes.** Read properly; skip proofs and most of the evaluation. Hunt for the trade-off and its number, then write it as a decision card.
-3. **5 minutes.** One paragraph in your own words and one sketch, no peeking.
-4. **Starred papers only, pass 3.** Redraw the system from memory and explain it out loud in 5 minutes. It is your redraw habit applied to a paper, and it doubles as mock practice.
+1. **Pass 1 · Mon/Tue · 10 min (Skim & 5-Cs).** Title, abstract, headings, conclusion, figures. Write Keshav's five Cs, one line each: category, context, correctness, contributions, clarity.
+2. **Pass 2 · Wed/Thu · 15 min (Trade-off & Number).** Read properly; skip proofs and most of the evaluation. Hunt for the core trade-off and its number, then write it as a Decision Card.
+3. **Pass 3 · Fri/Sat · 10 min (Manager & Architect Critique).** Write a 3-line executive summary, name the one-way door and operational blast radius, and decide where you would apply or refuse this idea in production.
+4. **Starred papers only.** Redraw the system from memory and explain it out loud in 5 minutes. It is your redraw habit applied to a paper, and it doubles as Staff/EM mock practice.
 
 If pass 2 loses you, abandon the paper. A paper you quit is a correctly priced decision, not a failure.
 
@@ -1271,9 +1298,22 @@ If pass 2 loses you, abandon the paper. A paper you quit is a correctly priced d
 | w12-16 | 12 | MyRocks | https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf | 14 pages | The same week as the LSM derivation. You derive an engine on paper, then see what moving a social graph onto one cost and bought | Roughly 62% smaller than compressed InnoDB; about 75% fewer bytes written to flash. Why did the bottleneck shift from IOPS to capacity? | |
 | w13-09 | 13 | Aurora DSQL: Scalable, Multi-Region OLTP | https://arxiv.org/abs/2607.13276 | 9 sections (Brooker et al., AWS, July 2026) | An exam, not a lesson. It forces everything you built to work together: snapshot isolation, two-phase commit, optimistic concurrency, clocks. Marc Brooker's [design posts](https://brooker.co.za/blog/2024/12/04/inside-dsql.html) from Dec 2024 explain the same system, for after the exam | Coordination-free reads via MVCC and precision clocks; optimistic writes; about 7.4 ms p99 single-region commit; only write-write conflicts abort | ★ |
 | w13-10 | 13 | Jepsen: TigerBeetle 0.16.11 | https://jepsen.io/analyses/tigerbeetle-0.16.11 | a report, not a paper | Your wallet ledger, checked against a real system: double-entry accounts and transfers, strong serializability, deterministic simulation, recovery from disk corruption. Read it after Saturday's ledger mock, never before | Jepsen found 7 crashes and 2 safety issues, and said it appeared to meet its promise of strong serializability from 0.16.30 | |
+| — | 1 | How Complex Systems Fail | https://how.complexsystems.fail/ | 5 pages (Richard I. Cook) | Essential 15-minute read for thinking like a Staff engineer and experienced manager: why complex systems and AI pipelines always run in degraded mode | 18 short theses: complex systems are intrinsically hazardous, safety is an active achievement, and catastrophe requires multiple small failures aligning | |
+| — | 2 | A Critique of ANSI SQL Isolation Levels | https://arxiv.org/abs/cs/0701157 | 10 pages (Berenson et al., SIGMOD 1995) | Pairs with Postgres (w02-05) and isolation levels (w02-08): proves why the ANSI SQL standard misses lost updates and write skew, and defines Snapshot Isolation vs Serializable for money and inventory systems | Snapshot Isolation prevents dirty, non-repeatable and phantom reads but still allows write skew (two concurrent transactions reading overlapping sets and writing disjoint rows) | |
+| — | 4 | Scaling Memcache at Facebook | https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala | 14 pages (USENIX NSDI 2013) | Pairs with Caching (w04-02) and Redis (w04-03): production leases, thundering-herd mitigation, regional pools and stale-set protection at billions of RPS | Leases bound stale sets and cut thundering-herd DB queries by orders of magnitude across regional pools | |
+| — | 5 | Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | https://arxiv.org/abs/2005.11401 | 19 pages (Lewis et al., NeurIPS 2020) | The original RAG paper pairing parametric model memory with non-parametric dense retrieval (pairs with w05-14 Hybrid RAG) | RAG-Sequence and RAG-Token match or beat parametric-only models on open-domain QA while letting knowledge update by swapping the index without retraining | |
+| — | 6 | Making Retries Safe with Idempotent APIs | https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ | 12-min engineering paper (AWS Builders' Library) | Pairs with Payment System (w06-07): the production blueprint for idempotency tokens, payload fingerprinting, atomic state transitions and expiry windows so retries never double-charge | Store the idempotency key and request hash in the same database transaction as the state mutation, returning the cached response on replay and rejecting mismatched payloads | |
+| — | 7 | Timeouts, Retries, and Backoff with Jitter | https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ | 15-min engineering paper (Marc Brooker, AWS Builders' Library) | Pairs with Flash Sale (w07-07) and Circuit Breakers (w07-14): the concrete decision rules for timeout budgets, jittered backoff and retry-budget caps across microservices and LLM calls | Unjittered retries synchronize into metastable overload; full jitter spreads load evenly and capping retries at ~10% of steady traffic stops retry amplification | |
+| — | 9 | The Tail at Scale | https://research.google/pubs/the-tail-at-scale/ | 8 pages (Jeff Dean & Luiz Barroso, CACM 2013) | The primary source behind week 9's fan-out tail-latency maths (w09-06) and hedged-request equation (eq-09), directly governing multi-step AI agent SLOs | With 1% slow sub-requests across 100 servers, 63% of user requests are slow; hedged requests after the 95th percentile cut 99.9th latency from 1,800 ms to 74 ms for ~2% extra load | |
+| — | 10 | Simple Testing Can Prevent Most Critical Failures | https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan | 16 pages (Yuan et al., OSDI 2014) | A Staff engineer and manager's decision anchor for where to invest reliability effort: empirical study of 198 catastrophic failures across Cassandra, HBase, HDFS and Redis | 92% of catastrophic distributed-system failures came from incorrect handling of non-fatal errors (empty catch blocks, stale error paths), and 77% were reproducible with a 3-node test | |
+| — | 12 | Choose Boring Technology | https://mcfunley.com/choose-boring-technology | 12-min architecture essay (Dan McKinley) | The classic Staff/VP decision framework ("innovation tokens"): how to defend pragmatic Postgres/Redis choices in system design interviews and RFCs instead of chasing resume-driven complexity | Every team gets roughly three innovation tokens; spend them only where novelty creates core product differentiation, and keep every other layer boring with known failure modes | |
 | — | 1 | Web Search for a Planet: The Google Cluster Architecture | https://storage.googleapis.com/gweb-research2023-media/pubtools/4448.pdf | a short magazine article | A gentle first paper beside Numbers to Know: the argument for commodity hardware plus replication, with the cost reasoning | A cluster of more than 15,000 commodity PCs: what do they say they gain against fewer, bigger servers? | |
 | w03-11 | 3 | Designing Access Methods: The RUM Conjecture | https://openproceedings.org/2016/conf/edbt/paper-12.pdf | 6 pages | It answers the indexing why-question properly, and it is short. Bound two of read, update and memory overhead, and the third is bounded from below | Where do the B-tree, the LSM tree and the Bloom filter sit in the conjecture? | |
 | w05-12 | 5 | Kora: A Cloud-Native Event Streaming Platform for Kafka | https://vldb.org/pvldb/vol16/p3822-povzner.pdf | 13 pages | The Kafka task, run as a multi-tenant service. Cells restrict each tenant to a few brokers: blast-radius thinking you will reuse in week 7 | A 24-broker cluster with 6-broker cells ran at 53% load against 73% without cells; the 99.99% multi-zone SLA | |
+| — | 5 | Lost in the Middle: How Language Models Use Long Contexts | https://arxiv.org/abs/2307.03172 | 18 pages (Liu et al., TACL 2024) | Pairs with Hybrid RAG (w05-14): proves why dumping 20 retrieved docs into a prompt degrades accuracy when the answer sits in the middle | U-shaped accuracy curve: over 20 percentage points lost when the key document moves from the start or end into the middle of 20 retrieved passages | |
+| — | 8 | ReAct: Synergizing Reasoning and Acting in Language Models | https://arxiv.org/abs/2210.03629 | 15 pages (Yao et al., ICLR 2023) | The origin of the Reason, Act, Observe agent loop before frameworks wrapped it | Interleaving reasoning traces with environment actions cuts hallucination on multi-hop QA compared to chain-of-thought alone | |
+| — | 9 | Building Effective Agents | https://www.anthropic.com/engineering/building-effective-agents | Engineering blueprint (Anthropic) | The clearest production taxonomy of workflows (chaining, routing, parallelization, evaluator-optimizer) versus autonomous agents | Start with the simplest composable pattern; reserve autonomous agent loops for open-ended problems whose step count cannot be hardcoded | |
+| — | 9 | Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena | https://arxiv.org/abs/2306.05685 | 16 pages (Zheng et al., NeurIPS 2023) | Pairs with Probabilistic Evals (w09-17): shows when an LLM judge matches humans and names the three biases you must control | Strong LLM judges reach over 80% agreement with human preferences (matching human-to-human agreement), but suffer position, verbosity and self-enhancement biases | |
 
 ### Alternates, if one does not grip you
 <!-- surface: library.papers -->
@@ -1292,7 +1332,7 @@ Quit and switch: do not push through. These are on Arpit Bhayani's list, but his
 ### One honest warning
 <!-- surface: library.papers -->
 
-Arpit reads a paper a week because it is his craft and he has done it for years. You have interviews in January and 15 hours a week. If a paper ever competes with a mock, a machine-coding problem or the capstone, the paper loses. The goal is not to match his shelf. It is that by January you have read eleven papers properly, can hold Spanner, Dynamo and DSQL against each other, and have a decision card for each. Almost no SDE-2 candidate can say that.
+Arpit reads a paper a week because it is his craft and he has done it for years. You have interviews in March and 15 hours a week. If a paper ever competes with a mock, a machine-coding problem or the capstone, the paper loses. The goal is not to match his shelf. It is that by March you have read eleven papers properly, can hold Spanner, Dynamo and DSQL against each other, and have a decision card for each. Almost no SDE-2 candidate can say that.
 
 ## Equation bank: derive it on paper
 <!-- surface: library.equations -->
@@ -1336,6 +1376,8 @@ The Thursday equation is the part of this plan that fits how you learn best, so 
 | eq-19 | 3 | Token bucket against fixed window | $\text{most in any window of length } t = b + r\,t$ | A token bucket with a bucket of b = 100 and a refill of r = 10 a second. The most requests it can pass in 1 s, and in 60 s? Then a fixed window limit of 600 a minute: the most it can pass across a boundary in a 60 s span? | 110 and 700. The fixed window can pass 1,200 in a 60 s span straddling the boundary: nearly double. This is the design's own derive-it question | The rate limiter design (w03-05) |
 | eq-21 | 6 | Trying providers in turn | $P(\text{success}) = 1 - \prod_i (1 - p_i)$ | Your payment router tries three providers in turn, succeeding 92%, 90% and 85% of the time. What is the combined success rate? Which assumption makes this number lie during a bank-wide outage? | 99.88%. It assumes the providers fail independently; during a shared upstream outage they fail together, so the real figure is worse | The payment router and the Payment System design (w06-07) |
 | eq-22 | 13 | Loan EMI | $\text{EMI} = \dfrac{P\, r\,(1+r)^{n}}{(1+r)^{n} - 1}$ | A ₹1,00,000 loan at 12% a year, reducing balance, over 12 months (r = 1% a month). The EMI, the total paid and the interest. Why should money never be held in floating point? | ₹8,884.88 a month; ₹1,06,618.55 in total; ₹6,618.55 interest. Hold money as integer paise or fixed-point decimals, never floats | The lending side of Indian fintech, and the wallet ledger mock (w13-02) |
+| eq-23 | 9 | KV-cache memory per request | $\text{KV bytes} = 2 \cdot L \cdot n_{\text{kv}} \cdot d_{\text{head}} \cdot S \cdot b$ | A 70B-class GQA model has L = 80 layers, n_kv = 8 KV heads, d_head = 128, FP16 (b = 2 bytes). Compute KV-cache size for one request at S = 32,768 tokens. How many concurrent requests fit in 40 GB of free GPU VRAM? | 2 × 80 × 8 × 128 × 32,768 × 2 ≈ 10.7 GB per request, so at most 3 concurrent 32k-token requests fit in 40 GB VRAM. That is why PagedAttention and GQA exist | vLLM (w09-15) and inference economics (w10-19) |
+| eq-24 | 9 | Prompt-cache cost saving | $\text{cost} = \dfrac{T_{\text{in}}(1 - h + h c) p_{\text{in}} + T_{\text{out}} p_{\text{out}}}{10^{6}}$ | An agent handles 100,000 turns a day with T_in = 8,000 input tokens ($3/M) and T_out = 500 output tokens ($15/M). Compare daily cost with no caching (h = 0) against an 80% prefix-cache hit rate (h = 0.8) priced at c = 0.1× | No cache: $2,400 input + $750 output = $3,150/day. With 80% cache hit: $672 input + $750 output = $1,422/day — a 55% daily bill drop | Context engineering (w08-19) and LLM gateway |
 
 ## Gap check: what the plan was missing
 <!-- surface: library.gaps -->
@@ -1435,7 +1477,7 @@ Each has a derive-it question in your usual style. Answer it before you read.
 ### What you are still missing
 <!-- surface: library.gaps -->
 
-His courses are high-level design only. Three things matter more for your January target than any topic above:
+His courses are high-level design only. Three things matter more for your March target than any topic above:
 
 1. **Machine coding is the eliminator.** Your plan already has 8 real problems from Groww, PhonePe, CRED, Flipkart and Razorpay. No course teaches that. Do not trade a Saturday machine-coding slot for a concept task.
 2. **Mocks out loud.** You have 7 scheduled. They are the thinnest-looking and highest-yield part of the plan. Protect them.
@@ -1458,7 +1500,7 @@ Facts, checked on 6 Oct 2026 on his own pages.
 
 **Beginners: no.** It is aimed at under 2 years, and 85% of it is already in your plan at interview depth. You would be paying ₹20,000 to re-learn caching and Kafka.
 
-**Masterclass: not before January.** The design list overlaps about 80% with your library, so you would be paying mainly for his implementation angle. The January cohort dates are not announced, which puts it after your 11 Jan application date. And 40 hours of weekend sessions collide with your Saturday design and Sunday capstone slots, the highest-value hours in the plan. It would be worth it after you land the jump, as depth rather than interview prep: being walked through building each system in Go with someone answering your questions is the one thing free material does not give you.
+**Masterclass: not before March.** The design list overlaps about 80% with your library, so you would be paying mainly for his implementation angle. The January cohort dates are not announced, which puts it after your 11 Jan application date. And 40 hours of weekend sessions collide with your Saturday design and Sunday capstone slots, the highest-value hours in the plan. It would be worth it after you land the jump, as depth rather than interview prep: being walked through building each system in Go with someone answering your questions is the one thing free material does not give you.
 
 **The free substitute is the ten gaps above:** his [100+ blogs](https://arpitbhayani.me/blogs/) and 250+ YouTube videos cover the theory behind most of his syllabi, and the [exercises repo](https://github.com/addi-11/system-design-excercises) gives you the code. Reviews could not be checked properly (one forum blocked the check), so judge it from his free videos: if 10 of them do not grip you, a ₹50,000 version of them will not either.
 
@@ -1474,7 +1516,11 @@ Facts, checked on 6 Oct 2026 on his own pages.
 | Real systems | Stripe, Razorpay, Juspay and Hello Interview's "In the Wild" posts |
 | LLD | Hello Interview's LLD track + your own Java |
 | DSA | LeetCode + your existing tracker |
-| Cloud cert (optional, after January) | [AWS Solutions Architect Associate, SAA-C03](https://www.learnersink.com/blog/aws-saa-vs-saa-c03-changes) |
+| Cloud cert (optional, after March) | [AWS Solutions Architect Associate, SAA-C03](https://www.learnersink.com/blog/aws-saa-vs-saa-c03-changes) |
+| AI Engineering | [AI Engineering by Chip Huyen](https://github.com/chiphuyen/aie-book): evaluation, RAG, agents, finetuning and inference optimization |
+| Interactive Labs | [Fanout.sh](https://fanout.sh): back-of-the-envelope, RAG chunking, KV-cache, tokenizer and agent control-room labs |
+| AI Roadmaps | [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) and [AI Agents](https://roadmap.sh/ai-agents) |
+| Production Recipes | [OpenAI Cookbook](https://cookbook.openai.com/) and [Anthropic Engineering](https://www.anthropic.com/engineering/building-effective-agents) |
 | Mocks | [Aced](https://www.tryexponent.com/practice), [Codemia](https://codemia.io/), [Practick](https://practick.io/) |
 | Distributed-systems code | [Go exercises from Arpit Bhayani's course](https://github.com/addi-11/system-design-excercises): runnable connection pools, LSM and B+ trees, Bitcask, two-phase commit, consistent hashing, ID generators, SSE brokers, a toy CDN and HLS streaming |
 | Papers | One a week from week 3: the schedule, the three-pass method and the shelf are in the Library, under Papers |
@@ -1756,6 +1802,19 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 9 | Mon | Vector databases | — | video | free | What is a Vector Database? | IBM Technology | https://www.youtube.com/watch?v=gl1r1XV0SLw | 10 |
 | 9 | Mon | Vector databases | — | video | free | Vector databases simply explained (embeddings and indexes) | AssemblyAI | https://www.youtube.com/watch?v=dN0lsF2cvm4 | 4 |
 | 9 | Mon | Vector databases | — | video | free | Vector database search: the HNSW algorithm | Redis | https://www.youtube.com/watch?v=cZyTZ-EMskI | 13 |
+| 2 | Fri | Raw LLM SDKs and tool calling | — | video | free | Embeddings, vector databases, agents, RAG and MCP: how modern AI systems work | ByteMonk | https://www.youtube.com/watch?v=PByDzuOrkek | 10 |
+| 2 | Fri | Raw LLM SDKs and tool calling | — | doc | free | OpenAI Cookbook (raw SDK structured outputs and tool calling) | OpenAI | https://cookbook.openai.com/ | — |
+| 2 | Fri | Raw LLM SDKs and tool calling | — | doc | free | AI Engineer Roadmap | roadmap.sh | https://roadmap.sh/ai-engineer | — |
+| 5 | Thu | Hybrid RAG and reranking | — | video | free | How to build a scalable RAG system for AI apps (full architecture) | ByteMonk | https://www.youtube.com/watch?v=4KiiKQ9RVvA | 16 |
+| 5 | Thu | Hybrid RAG and reranking | — | doc | free | AI Engineering book resources (RAG and retrieval) | Chip Huyen | https://github.com/chiphuyen/aie-book | — |
+| 5 | Thu | Hybrid RAG and reranking | — | doc | free | Interactive RAG chunking and retrieval lab | Fanout.sh | https://fanout.sh | — |
+| 8 | Thu | Context engineering and agent memory | — | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
+| 8 | Thu | Context engineering and agent memory | — | doc | free | Effective context engineering for AI agents | Anthropic Engineering | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | — |
+| 8 | Thu | Context engineering and agent memory | — | doc | free | AI Agents Roadmap | roadmap.sh | https://roadmap.sh/ai-agents | — |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | — | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | — | doc | free | AI Engineering book resources (evaluation methodology) | Chip Huyen | https://github.com/chiphuyen/aie-book | — |
+| 9 | Tue | LLM systems | — | doc | free | Building effective agents | Anthropic Engineering | https://www.anthropic.com/engineering/building-effective-agents | — |
+| 9 | Tue | LLM systems | — | doc | free | Model Context Protocol (MCP) introduction | MCP | https://modelcontextprotocol.io/introduction | — |
 | 9 | Tue | LLM systems | — | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
 | 9 | Tue | LLM systems | — | video | free | Embeddings, vector databases, agents, RAG and MCP: how modern AI systems work | ByteMonk | https://www.youtube.com/watch?v=PByDzuOrkek | 10 |
 | 9 | Tue | LLM systems | — | video | free | How to build a scalable RAG system for AI apps (full architecture) | ByteMonk | https://www.youtube.com/watch?v=4KiiKQ9RVvA | 16 |
@@ -1796,6 +1855,10 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 10 | Tue | Long-running tasks | — | doc | free | Slack job queue | Hello Interview | https://www.hellointerview.com/learn/system-design/in-the-wild/slack-job-queue | — |
 | 10 | Tue | Long-running tasks | — | video | free | System Design Interview: Distributed Message Queue | System Design Interview | https://www.youtube.com/watch?v=iJLL-KPqBpM | 26 |
 | 10 | Tue | Long-running tasks | — | video | free | Message Queues in System Design Interviews | Hello Interview | https://www.youtube.com/watch?v=1ISRd0bS714 | 27 |
+| 10 | Wed | Inference economics | — | video | free | What is vLLM? Efficient AI inference for large language models | IBM Technology | https://www.youtube.com/watch?v=McLdlg5Gc9s | 5 |
+| 10 | Wed | Inference economics | — | video | free | Fast LLM Serving with vLLM and PagedAttention | Anyscale | https://www.youtube.com/watch?v=5ZlavKF_98U | 32 |
+| 10 | Wed | Inference economics | — | doc | free | Anatomy of a high-throughput LLM inference system | vLLM | https://vllm.ai/blog/2025-09-05-anatomy-of-vllm | — |
+| 10 | Wed | Inference economics | — | doc | free | Inference memory and KV-cache lab | Fanout.sh | https://fanout.sh | — |
 | 10 | Wed | Helm | — | doc | free | Helm docs | Helm | https://helm.sh/docs/ | — |
 | 10 | Wed | Helm | — | video | free | What is Helm in Kubernetes? | TechWorld with Nana | https://www.youtube.com/watch?v=-ykwb1d0DXU | 14 |
 | 10 | Thu | FB Post Search (option) | fb-post-search | doc | free | Design FB Post Search | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search | — |
@@ -1909,5 +1972,8 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | Arpit Bhayani | Start here for most concept nights: isolation, replication, leader election, load balancers, storage engines, hot shards, and his paper walkthroughs (his links are listed first on every task) | 2–12 | https://www.youtube.com/watch?v=m6DtqSb1BDM |
 | Computerphile, Martin Kleppmann | Intuition for the Thursday maths (collisions, quorums) | 1, 7 | https://www.youtube.com/watch?v=uNxl3BFcKSA |
 | CodeNCode, Concept && Coding | LLD in Java | Every Saturday LLD | https://www.youtube.com/watch?v=wIo7igW3sW4 |
+| Fanout.sh | Interactive labs: capacity, RAG chunking, KV-cache, tokenizer, agent control room | 2, 5, 8–10 | https://fanout.sh |
+| roadmap.sh | Free AI Engineer, AI Agents and System Design skill trees | All | https://roadmap.sh/ai-engineer |
+| Anthropic Engineering | Production blueprints for workflows, agents and context engineering | 8–9 | https://www.anthropic.com/engineering/building-effective-agents |
 
 Rule: start with one resource per topic (the first video), add the others only if it did not click, and always after your own attempt.

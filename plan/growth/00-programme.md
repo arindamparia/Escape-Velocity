@@ -45,7 +45,7 @@ One line on the Monday card, for the week ahead.
 | Wk | Note |
 | --- | --- |
 | 1 | **Start small, on purpose.** This week is about showing up at the same time every day, not about how much you do. Two minutes counts. |
-| 2 | **One cue, every day.** Use the same anchor every morning. Diwali Sunday is light: one problem, or nothing. Never miss twice. |
+| 2 | **One cue, every day.** Use the same anchor every morning. New Year's is behind you; keep the rhythm steady. Never miss twice. |
 | 3 | **Retrieval beats rereading.** Close the tab and explain the concept from memory before you check. The struggle is the learning. |
 | 4 | **Track, don't judge.** Look at your calendar in Settings: count the days you showed up, not the points you missed. |
 | 5 | **The plateau starts here.** Designs get harder and progress can look flat. That is the plateau of latent potential: the work is stored, not lost. Keep the system. |
@@ -64,10 +64,10 @@ A suggested identity statement for each chapter. Rewrite it in your own words on
 
 | Chapter | Statement |
 | --- | --- |
-| 1 | I am an engineer who shows up every morning, whatever the result. |
-| 2 | I am an engineer who stays with hard problems longer than is comfortable. |
-| 3 | I am an engineer who explains systems clearly, out loud, to anyone. |
-| 4 | I am an engineer who walks into interviews prepared and calm, and asks for what I am worth. |
+| 1 | I am a calm, first-principles engineer who shows up daily — building compounding depth instead of chasing the rat race. |
+| 2 | I am an engineer who reads primary sources and stays with hard systems problems longer than is comfortable. |
+| 3 | I think like a Staff Engineer and Engineering Manager: framing problems, weighing one-way doors, and explaining trade-offs clearly. |
+| 4 | I am career anti-fragile: I bring verifiable proof of work, calm executive presence, and ask for what I am worth. |
 
 ## Why did it fail
 

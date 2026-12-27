@@ -2,8 +2,8 @@
 // own progress, which never moves study points. Every Growth action is one POST /api/ops, like a tick.
 import { expect, kolkata, openApp, test } from './support'
 
-const MON = kolkata('2026-11-02T08:00:00')
-const TUE = kolkata('2026-11-03T08:00:00')
+const MON = kolkata('2026-12-28T08:00:00')
+const TUE = kolkata('2026-12-29T08:00:00')
 
 test.describe('Growth', () => {
   test('a lesson asks first, then teaches; rating your guess learns it, and the server keeps it', async ({ page, api }) => {
@@ -67,7 +67,7 @@ test.describe('Growth', () => {
     const habit = page.getByRole('region', { name: 'Your habits' })
     await habit.getByRole('checkbox', { name: /Morning medium/ }).check()
     await expect(habit.locator('.grow-day[data-kept="1"]')).toHaveCount(1)
-    await expect.poll(async () => (await api.state()).growth?.map((r: { key: string }) => r.key)).toContain('kept:h1:2026-11-02')
+    await expect.poll(async () => (await api.state()).growth?.map((r: { key: string }) => r.key)).toContain('kept:h1:2026-12-28')
   })
 
   test('on Today, Growth is one folded row and two quiet lines; it never changes the points', async ({ page, api }) => {
@@ -91,13 +91,13 @@ test.describe('Growth', () => {
 
   test('Close the day: one line tonight is the first thing tomorrow’s next-up card shows', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: kolkata('2026-11-03T21:00:00') })
+    await openApp(page, '/', { at: kolkata('2026-12-29T21:00:00') })
     const close = page.getByTestId('close-day')
     await close.locator('summary').click()
     await close.locator('textarea').fill('Start with the heap problem')
     await close.locator('textarea').blur()
-    await expect.poll(async () => (await api.state()).notes.find((n: { refId: string }) => n.refId === 'grow:tomorrow:2026-11-03')?.body).toBe('Start with the heap problem')
-    await openApp(page, '/', { at: kolkata('2026-11-04T08:00:00') })
+    await expect.poll(async () => (await api.state()).notes.find((n: { refId: string }) => n.refId === 'grow:tomorrow:2026-12-29')?.body).toBe('Start with the heap problem')
+    await openApp(page, '/', { at: kolkata('2026-12-30T08:00:00') })
     await expect(page.getByTestId('last-night')).toContainText('Start with the heap problem')
   })
 
@@ -118,7 +118,7 @@ test.describe('Growth', () => {
   test('a whole day is done from the session page: ideas, a card, a scenario, a thing to try, a habit', async ({ page, api }) => {
     await api.onboard()
     // the first five ideas were learned last week, so the habit loop is known and their cards are due
-    await api.send(['ah-01', 'ah-02', 'ah-03', 'ah-04', 'ah-05', 'ah-06', 'ah-07', 'ah-08', 'ah-16'].map((id) => api.op('growth.set', { key: `learned:${id}`, value: 'new', on: '2026-11-02' })))
+    await api.send(['ah-01', 'ah-02', 'ah-03', 'ah-04', 'ah-05', 'ah-06', 'ah-07', 'ah-08', 'ah-16'].map((id) => api.op('growth.set', { key: `learned:${id}`, value: 'new', on: '2026-12-28' })))
     await openApp(page, '/growth', { at: TUE })
     // 1. two new ideas
     for (const id of ['ah-09', 'hf-01']) {
@@ -144,14 +144,14 @@ test.describe('Growth', () => {
     await h.getByLabel('The habit').fill('Morning medium')
     await h.getByRole('button', { name: 'Save' }).click()
     await h.getByRole('checkbox', { name: /Morning medium/ }).check()
-    await expect.poll(async () => (await api.state()).growth?.map((r: { key: string }) => r.key)).toEqual(expect.arrayContaining(['learned:ah-09', 'learned:hf-01', 'scenario:sc-01', 'tried:hf-01', 'kept:h1:2026-11-03']))
+    await expect.poll(async () => (await api.state()).growth?.map((r: { key: string }) => r.key)).toEqual(expect.arrayContaining(['learned:ah-09', 'learned:hf-01', 'scenario:sc-01', 'tried:hf-01', 'kept:h1:2026-12-29']))
     await expect(page.locator('#ideas .grow-step__n')).toHaveText('✓')
     await expect(page.locator('#scenario .grow-step__n')).toHaveText('✓')
   })
 
   test('on Sunday the session ends with the week in review, written in place', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/growth', { at: kolkata('2026-11-08T18:00:00') })
+    await openApp(page, '/growth', { at: kolkata('2027-01-03T18:00:00') })
     const r = page.locator('#review')
     await expect(r).toContainText('the week in review')
     await r.locator('textarea').fill('Worked: the morning cue. Change: earlier nights. Drop: nothing.')

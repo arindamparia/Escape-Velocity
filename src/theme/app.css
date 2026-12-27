@@ -55,19 +55,26 @@ button { cursor: pointer; }
 /* ---------- shell ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 0.75rem;
+  display: flex; align-items: center; gap: 0.5rem;
   /* the bar's contents line up with the page below, not with the far edges of a wide screen */
   padding: 0.6rem max(var(--gutter, 1rem), calc((100% - var(--page-max, 1680px)) / 2 + var(--gutter, 1rem)));
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   border-bottom: 1px solid var(--line);
 }
 [data-theme='paper'] .topbar { background: var(--bg); }
+html[data-focus-desk='1'] .topbar .nav { display: none; }
+html[data-focus-desk='1'] .slot-rail,
+html[data-focus-desk='1'] .slot-aside { display: none; }
+html[data-focus-desk='1'] .page {
+  grid-template-columns: minmax(0, 72ch);
+  justify-content: center;
+}
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: 0.01em; }
 .brand .i { color: var(--accent); width: 1.5em; height: 1.5em; }
-.nav { display: flex; gap: 0.25rem; margin-left: 1rem; }
+.nav { display: flex; gap: 0.25rem; margin-left: 0.5rem; }
 .nav a {
-  padding: 0.4rem 0.8rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-weight: 500;
-  border: 1px solid transparent;
+  padding: 0.4rem 0.72rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-weight: 500;
+  border: 1px solid transparent; white-space: nowrap;
 }
 .nav a:hover { color: var(--text); }
 .nav a[aria-current='page'] { color: var(--text); background: var(--surface-2); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
@@ -75,7 +82,7 @@ button { cursor: pointer; }
 .topbar .spacer { flex: 1; }
 .iconbtn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-  min-width: 2.4rem; height: 2.4rem; padding: 0 0.7rem;
+  min-width: 2.4rem; height: 2.4rem; padding: 0 0.7rem; white-space: nowrap; flex-shrink: 0;
   border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text-muted);
 }
 [data-theme='paper'] .iconbtn { border-radius: 2px; }
@@ -83,6 +90,7 @@ button { cursor: pointer; }
 a.iconbtn { text-decoration: none; }
 
 .btn-label { font-size: 0.9rem; font-weight: 500; }
+@media (max-width: 1380px) { .sync-label { display: none; } }
 @media (max-width: 899px) { .btn-label { display: none; } }
 main { min-height: calc(100vh - 3.6rem); }
 .sitefoot {

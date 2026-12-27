@@ -30,17 +30,18 @@ describe('compiler: the real plan', () => {
   const out = compilePlan(source)
 
   it('compiles to exactly the expected counts', () => {
-    expect(out.core.counts).toEqual({ tasks: 203, weeklyTasks: 195, readiness: 8, designs: 42, flashcards: 37 })
+    expect(out.core.counts).toEqual({ tasks: 208, weeklyTasks: 200, readiness: 8, designs: 46, flashcards: 43 })
     expect(out.core.weeks).toHaveLength(13)
     expect(Object.keys(out.weekChunks)).toHaveLength(13)
   })
 
   it('reads the front matter', () => {
-    expect(out.core.config.startDate).toBe('2026-11-02')
-    expect(out.core.config.endDate).toBe('2027-01-31')
+    expect(out.core.config.startDate).toBe('2026-12-28')
+    expect(out.core.config.endDate).toBe('2027-03-28')
     expect(out.core.config.weeklyPointsTarget).toBe(50)
     expect(out.core.config.lightDays).toEqual([
-      { from: '2026-11-08', to: '2026-11-08', label: 'Kali Puja / Diwali' },
+      { from: '2027-01-01', to: '2027-01-01', label: "New Year's Day" },
+      { from: '2027-03-22', to: '2027-03-22', label: 'Holi' },
     ])
   })
 
@@ -107,7 +108,7 @@ describe('compiler: the real plan', () => {
     expect(out.pages.weeks.capstoneFlow[0]).toBe('Client')
     const facts = Object.fromEntries(out.pages.weeks.capstoneFacts.map((f) => [f.label, f]))
     expect(Object.keys(facts)).toEqual(['Scenario', 'Language', 'Parts', 'Must-haves', 'Done means', 'Cost guard'])
-    expect(facts['Parts'].parts).toEqual(['order API', 'inventory service', 'payment service', 'a mock payment provider', 'a webhook sender', 'Kafka', 'Postgres', 'Redis', 'a reconciliation job'])
+    expect(facts['Parts'].parts).toEqual(['order API', 'inventory service', 'payment service', 'a mock payment provider', 'a webhook sender', 'Kafka', 'Postgres', 'Redis', 'a reconciliation job', 'an MCP tool server', 'a guardrailed agentic checkout endpoint', 'an automated eval runner'])
     expect(facts['Must-haves'].parts).toEqual(expect.arrayContaining(['idempotency keys', 'stock reservations with a TTL', 'no overselling under concurrent orders', 'an order state machine with compensation']))
     expect(facts['Scenario'].html).toContain('the last item')
     expect(out.pages.weeks.capstoneIntroHtml).toContain('cloud, Docker, Kubernetes')
@@ -164,7 +165,7 @@ describe('compiler: every failure rule fails the build', () => {
   })
 
   it('a week heading out of order', () => {
-    expect(errorsOf(mutate('### Week 03 · 16 to 22 Nov', '### Week 04 · 16 to 22 Nov')).join('\n')).toMatch(/out of order/)
+    expect(errorsOf(mutate('### Week 03 · 11 to 17 Jan', '### Week 04 · 11 to 17 Jan')).join('\n')).toMatch(/out of order/)
   })
 
   it('a task whose week prefix does not match its heading', () => {
@@ -189,7 +190,7 @@ describe('compiler: every failure rule fails the build', () => {
   })
 
   it('week dates that disagree with the start date', () => {
-    expect(errorsOf(mutate('### Week 02 · 9 to 15 Nov', '### Week 02 · 10 to 16 Nov')).join('\n')).toMatch(/Week 02 says "10 to 16 Nov"/)
+    expect(errorsOf(mutate('### Week 02 · 4 to 10 Jan', '### Week 02 · 5 to 11 Jan')).join('\n')).toMatch(/Week 02 says "5 to 11 Jan"/)
   })
 
   it('a task outside the tasks sections', () => {
@@ -271,17 +272,17 @@ describe('compiler: the extras (papers, equations, gaps)', () => {
     for (const f of out.pages.study.formulas) expect(f.check, f.taskId).toBeTruthy()
   })
 
-  it('reads the equation bank: 11 bonus equations carried by a task, 11 on the shelf, all as MathML', () => {
+  it('reads the equation bank: 11 bonus equations carried by a task, 13 on the shelf, all as MathML', () => {
     const bonus = out.core.tasks.filter((t) => t.eq)
     expect(bonus).toHaveLength(11)
     expect(bonus.every((t) => t.type === 'maths' && t.optional && t.day === 'Week' && t.points === 1)).toBe(true)
-    expect(out.pages.study.shelf).toHaveLength(11)
+    expect(out.pages.study.shelf).toHaveLength(13)
     for (const e of out.pages.study.shelf) {
       expect(e.formulaHtml, e.id).toContain('<math')
       expect(e.checkHtml, e.id).toBeTruthy()
     }
-    expect(out.core.shelfIds).toHaveLength(11)
-    // no bonus equation in the gentle first two weeks (week 1, and week 2 with Diwali on its Sunday)
+    expect(out.core.shelfIds).toHaveLength(13)
+    // no bonus equation in the gentle first two weeks
     expect(bonus.map((t) => t.week).filter((w) => [1, 2].includes(w!))).toEqual([])
   })
 
@@ -290,7 +291,7 @@ describe('compiler: the extras (papers, equations, gaps)', () => {
     expect(papers).toHaveLength(12)
     expect(papers.every((t) => t.optional && t.day !== 'Sat')).toBe(true)
     expect(out.pages.library.papers.schedule.map((p) => p.taskId).sort()).toEqual(papers.map((t) => t.id).sort())
-    expect(out.pages.library.papers.shelf.length).toBe(1)
+    expect(out.pages.library.papers.shelf.length).toBe(14)
     expect(out.pages.library.papers.schedule.filter((p) => p.anchor).map((p) => p.week)).toEqual([6, 7, 8, 13])
     // no paper in the first two weeks, and week 1's Friday night is off
     expect(papers.map((t) => t.week).filter((w) => [1, 2].includes(w!))).toEqual([])
@@ -362,7 +363,7 @@ describe('compiler: the extras (papers, equations, gaps)', () => {
     expect(errorsOf(mutate('| G4 | Isolation levels, properly | w02-08 | write-skew |', '| G4 | Isolation levels, properly | w02-08 | nope |')).join('\n')).toMatch(/sketch "nope"/)
     expect(errorsOf(mutate('| eq-04 | 4 | Zipf hit ratio | $', '| eq-04 | 4 | Zipf hit ratio | no tex $')).join('\n')).toMatch(/must be TeX between dollar signs/)
     expect(errorsOf(mutate('| **Partial gap → G4** |', '| **Partial gap → G99** |')).join('\n')).toMatch(/"G99" is neither a gap nor a design/)
-    expect(errorsOf(source.replace('tagline: 13 weeks. 42 designs.', 'tagline: 13 weeks. 37 designs.')).join('\n')).toMatch(/tagline says 37 designs but the library has 42/)
+    expect(errorsOf(source.replace('tagline: 13 weeks. 46 designs.', 'tagline: 13 weeks. 37 designs.')).join('\n')).toMatch(/tagline says 37 designs but the library has 46/)
     expect(errorsOf(mutate('‖ check: 62^5 is about 916 million (too few) and 62^6 about 56.8 billion, so 6 characters. The birthday bound is about the square root of 62^7, around 1.9 million codes, so random codes need a collision check', '‖ check: ')).join('\n')).toMatch(/nothing after it/)
   })
 })

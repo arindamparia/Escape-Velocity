@@ -9,21 +9,22 @@ const START = plan.config.startDate
 const LIGHT = plan.config.lightDays
 
 describe('dayInfo', () => {
-  it('Monday 2 Nov, morning: week 1, Mon', () => {
-    const d = dayInfo('2026-11-02', kolkata('2026-11-02', 7))
+  it('Monday 28 Dec, morning: week 1, Mon', () => {
+    const d = dayInfo('2026-12-28', kolkata('2026-12-28', 7))
     expect(d).toMatchObject({ phase: 'during', week: 1, dow: 0, dayName: 'Mon', block: 'morning' })
     expect(d.light).toBeUndefined()
   })
-  it('flags Diwali as a light day, and nothing around it', () => {
-    expect(dayInfo('2026-11-08').light?.label).toBe('Kali Puja / Diwali')
-    expect(dayInfo('2026-11-08')).toMatchObject({ week: 1, dow: 6, dayName: 'Sun' })
-    expect(dayInfo('2026-11-07').light).toBeUndefined() // the Saturday before is a normal day
-    expect(dayInfo('2026-11-09').light).toBeUndefined()
-    expect(dayInfo('2026-11-01').phase).toBe('before') // the plan starts on Mon 2 Nov
+  it('flags New Year\'s Day and Holi as light days, and nothing around them', () => {
+    expect(dayInfo('2027-01-01').light?.label).toBe("New Year's Day")
+    expect(dayInfo('2027-01-01')).toMatchObject({ week: 1, dow: 4, dayName: 'Fri' })
+    expect(dayInfo('2026-12-31').light).toBeUndefined() // the Thursday before is a normal day
+    expect(dayInfo('2027-01-02').light).toBeUndefined()
+    expect(dayInfo('2027-03-22').light?.label).toBe('Holi')
+    expect(dayInfo('2026-12-27').phase).toBe('before') // the plan starts on Mon 28 Dec
   })
   it('clamps the week before the start and after the end', () => {
-    expect(dayInfo('2026-10-22')).toMatchObject({ phase: 'before', week: 1 })
-    expect(dayInfo('2027-02-01')).toMatchObject({ phase: 'after', week: 13 })
+    expect(dayInfo('2026-12-20')).toMatchObject({ phase: 'before', week: 1 })
+    expect(dayInfo('2027-03-29')).toMatchObject({ phase: 'after', week: 13 })
   })
 })
 
@@ -59,9 +60,10 @@ describe('the one next action', () => {
     expect(pickNextUp(4, 4, 'night', new Set(['w04-01']))).toBeUndefined()
   })
   it('skips rest tasks, and returns nothing when the day is done', () => {
-    // Fri of week 2 has only a rest task dated to it, so the weekly DSA task is all that is left
-    expect(pickNextUp(2, 4, 'night', none)?.id).toBe('w02-01')
-    expect(pickNextUp(2, 4, 'night', new Set(['w02-01']))).toBeUndefined()
+    // Fri of week 2 has the raw LLM SDK concept task (w02-09) and the weekly DSA task (w02-01)
+    expect(pickNextUp(2, 4, 'night', none)?.id).toBe('w02-09')
+    expect(pickNextUp(2, 4, 'night', new Set(['w02-09']))?.id).toBe('w02-01')
+    expect(pickNextUp(2, 4, 'night', new Set(['w02-09', 'w02-01']))).toBeUndefined()
     const allMonday = new Set(['w01-01', 'w01-02', 'w01-03'])
     expect(pickNextUp(1, 0, 'night', allMonday)).toBeUndefined()
   })
@@ -74,49 +76,49 @@ const problem = (loggedOn: string, difficulty: 'easy' | 'medium' | 'hard' = 'med
 
 describe('missed days and the welcome-back restart', () => {
   it('no history on day 1 or 2 is not "missed"', () => {
-    expect(missedDays(none, '2026-11-02', START, LIGHT)).toBe(0)
-    expect(missedDays(none, '2026-11-03', START, LIGHT)).toBe(0)
+    expect(missedDays(none, '2026-12-28', START, LIGHT)).toBe(0)
+    expect(missedDays(none, '2026-12-29', START, LIGHT)).toBe(0)
   })
   it('one missed day is not a backlog; two or more triggers the restart', () => {
-    const act = new Set(['2026-11-03'])
-    expect(missedDays(act, '2026-11-04', START, LIGHT)).toBe(0)
-    expect(missedDays(act, '2026-11-05', START, LIGHT)).toBe(1)
-    expect(missedDays(act, '2026-11-06', START, LIGHT)).toBe(2)
-    expect(missedDays(new Set(['2026-11-05']), '2026-11-09', START, LIGHT)).toBe(2) // the 6th and 7th; Diwali (the 8th) is skipped, not counted
+    const act = new Set(['2026-12-29'])
+    expect(missedDays(act, '2026-12-30', START, LIGHT)).toBe(0)
+    expect(missedDays(act, '2026-12-31', START, LIGHT)).toBe(1)
+    expect(missedDays(act, '2027-01-01', START, LIGHT)).toBe(2)
+    expect(missedDays(new Set(['2026-12-29']), '2027-01-02', START, LIGHT)).toBe(2) // the 30th and 31st; New Year's (1 Jan) is skipped
   })
   it('work done on a light day ends the run of missed days (a light day is kept light, not skipped)', () => {
-    expect(missedDays(new Set(['2026-11-08']), '2026-11-09', START, LIGHT)).toBe(0) // Sunday 8 Nov was Diwali, and something was done
+    expect(missedDays(new Set(['2027-01-01']), '2027-01-02', START, LIGHT)).toBe(0)
   })
   it('light days never count as missed', () => {
-    const act = new Set(['2026-11-07'])
-    expect(missedDays(act, '2026-11-09', START, LIGHT)).toBe(0) // yesterday was Diwali: it is skipped, and the day before had work
-    expect(missedDays(act, '2026-11-10', START, LIGHT)).toBe(1)
+    const act = new Set(['2026-12-31'])
+    expect(missedDays(act, '2027-01-02', START, LIGHT)).toBe(0) // yesterday was New Year's Day: skipped
+    expect(missedDays(act, '2027-01-03', START, LIGHT)).toBe(1)
   })
   it('a minimum day (one problem) counts as active', () => {
-    const act = activityDates(stateWith({ problemLog: [problem('2026-11-05')] }))
-    expect(missedDays(act, '2026-11-06', START, LIGHT)).toBe(0)
+    const act = activityDates(stateWith({ problemLog: [problem('2026-12-30')] }))
+    expect(missedDays(act, '2026-12-31', START, LIGHT)).toBe(0)
   })
   it('counts ticks by their plan day: after midnight is still the day before, from 04:00 it is the next', () => {
-    const late = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2026-11-02T19:00:00.000Z', updatedAt: '' }] }))
-    expect(late.has('2026-11-02')).toBe(true) // 00:30 on the 6th in Kolkata: the 5th's late night
-    expect(late.has('2026-11-03')).toBe(false)
-    const morning = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2026-11-02T22:30:00.000Z', updatedAt: '' }] }))
-    expect(morning.has('2026-11-03')).toBe(true) // 04:00 on the 6th
+    const late = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2026-12-28T19:00:00.000Z', updatedAt: '' }] }))
+    expect(late.has('2026-12-28')).toBe(true) // 00:30 on the 29th in Kolkata: the 28th's late night
+    expect(late.has('2026-12-29')).toBe(false)
+    const morning = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2026-12-28T22:30:00.000Z', updatedAt: '' }] }))
+    expect(morning.has('2026-12-29')).toBe(true) // 04:00 on the 29th
   })
 })
 
 describe('kind streaks', () => {
   it('counts weeks with at least 3 active days, and the week in progress never breaks it', () => {
-    const w1 = ['2026-11-02', '2026-11-03', '2026-11-05']
-    const w2 = ['2026-11-09', '2026-11-10', '2026-11-11']
-    expect(streakWeeks(new Set([...w1, ...w2]), '2026-11-16', START)).toBe(2) // week 3 only just started
-    expect(streakWeeks(new Set([...w1, ...w2, '2026-11-16', '2026-11-17', '2026-11-18']), '2026-11-19', START)).toBe(3)
+    const w1 = ['2026-12-28', '2026-12-29', '2026-12-31']
+    const w2 = ['2027-01-04', '2027-01-05', '2027-01-06']
+    expect(streakWeeks(new Set([...w1, ...w2]), '2027-01-11', START)).toBe(2) // week 3 only just started
+    expect(streakWeeks(new Set([...w1, ...w2, '2027-01-11', '2027-01-12', '2027-01-13']), '2027-01-14', START)).toBe(3)
   })
   it('a week with fewer than 3 active days ends the streak', () => {
-    const w1 = ['2026-11-02', '2026-11-03', '2026-11-05']
-    const w2 = ['2026-11-09', '2026-11-10']
-    const w3 = ['2026-11-16', '2026-11-17', '2026-11-18']
-    expect(streakWeeks(new Set([...w1, ...w2, ...w3]), '2026-11-20', START)).toBe(1)
+    const w1 = ['2026-12-28', '2026-12-29', '2026-12-31']
+    const w2 = ['2027-01-04', '2027-01-05']
+    const w3 = ['2027-01-11', '2027-01-12', '2027-01-13']
+    expect(streakWeeks(new Set([...w1, ...w2, ...w3]), '2027-01-15', START)).toBe(1)
   })
 })
 

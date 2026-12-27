@@ -16,6 +16,7 @@ import { chapterNow, formatMinutes } from '../lib/rhythm'
 import { algotracker } from '../lib/solved'
 import { dayInfo } from '../lib/today'
 import { BookIdea, DeckReview, HabitEditor, Habits, IdeaLesson, ScenarioCard, TryBox, useBook } from '../ui/GrowthParts'
+import { DeepstashPanel } from '../ui/DeepstashPanel'
 import { Html } from '../ui/Html'
 import { Icon } from '../ui/Icon'
 import { NoteEditor } from '../ui/NoteEditor'
@@ -183,6 +184,10 @@ function Session() {
           ) : null}
           <a class="small" href="/growth/habits">All habits and anchors</a>
         </section>
+      </Step>
+
+      <Step n={++n} title="Deepstash & Manager’s Lens" id="manager-lens">
+        <DeepstashPanel />
       </Step>
 
       {info.dow === 6 ? (

@@ -2,12 +2,12 @@
 // ambient light and gentle motion, respecting reduced-motion and still mode.
 import { expect, kolkata, openApp, test } from './support'
 
-const THU = kolkata('2026-11-19T10:00:00')
+const THU = kolkata('2027-01-14T10:00:00')
 
 test.describe('Living Paper theme and motion', () => {
   test.beforeEach(async ({ api }) => {
     await api.seedTypical()
-    await api.activeOn('2026-11-17'); await api.activeOn('2026-11-18')
+    await api.activeOn('2027-01-12'); await api.activeOn('2027-01-13')
   })
   test('Paper has living texture and Fraunces typography by default', async ({ page }) => {
     await openApp(page, '/', { at: THU, theme: 'paper', living: true })
@@ -136,6 +136,50 @@ test.describe('Living Paper theme and motion', () => {
       return beforeBg.includes('svg')
     })
     expect(hasNavHighlighter).toBe(true)
+
+    // Focus desk mode hides sidebars cleanly without mutating server state
+    await page.getByRole('button', { name: /Focus desk mode/i }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-focus-desk', '1')
+    await page.getByRole('button', { name: /Focus desk mode/i }).click()
+    await expect(page.locator('html')).not.toHaveAttribute('data-focus-desk', '1')
+  })
+
+  test('AI & Inference Lab and Keshav 5-Cs Paper worksheet work and capture screenshots', async ({ page }) => {
+    // AI & Inference Lab in Study -> Envelope calculator
+    await openApp(page, '/study/envelope', { at: THU, theme: 'paper', living: true })
+    await page.getByRole('tab', { name: /AI & Inference Lab/i }).click()
+    await expect(page.getByText(/monthly cost \(cached\)/i)).toBeVisible()
+    await expect(page.getByText(/KV-cache per request/i)).toBeVisible()
+    await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/ai-envelope-paper.png' })
+
+    // Papers tab shows Paper Reading Habit card, How Complex Systems Fail, AI-era shelf papers and 3-pass stepper
+    await openApp(page, '/library?tab=papers', { at: THU, theme: 'paper', living: true })
+    await expect(page.getByTestId('paper-habit-card')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'How Complex Systems Fail' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Building Effective Agents' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Lost in the Middle: How Language Models Use Long Contexts' })).toBeVisible()
+    await page.locator('[aria-label="Three-pass reading habit"] input[type="checkbox"]').first().check()
+    await expect(page.getByTestId('paper-habit-card')).toContainText('1 pass')
+    await page.getByText('Your Keshav 5-Cs sheet & notes').first().click()
+    await expect(page.getByRole('button', { name: 'Fill 5-Cs template' }).first()).toBeVisible()
+    await page.getByTestId('paper-habit-card').scrollIntoViewIfNeeded()
+    await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/papers-paper.png' })
+
+    // Growth tab shows Deepstash & Manager's Lens panel
+    await openApp(page, '/growth', { at: THU, theme: 'paper', living: true })
+    const ds = page.getByTestId('deepstash-panel')
+    await expect(ds).toBeVisible()
+    await expect(ds).toContainText('Think in Systems')
+    await ds.getByText('Experienced Manager’s 3-Question Decision Lens').click()
+    await expect(ds).toContainText('one-way door')
+    await ds.scrollIntoViewIfNeeded()
+    await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/growth-paper.png' })
+
+    // Dark/Night Paper check on AI & Inference Lab
+    await openApp(page, '/study/envelope', { at: THU, theme: 'paper-night', living: true })
+    await page.getByRole('tab', { name: /AI & Inference Lab/i }).click()
+    await expect(page.getByText(/concurrent KV-cache/i)).toBeVisible()
+    await page.screenshot({ path: '/Users/arindam/.gemini/antigravity/brain/fb66ecad-8b6a-46e3-be54-e650c39e75f6/ai-envelope-paper-night.png' })
   })
 })
 

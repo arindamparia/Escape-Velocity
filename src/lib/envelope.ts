@@ -85,3 +85,112 @@ export function human(n: number, unit: Step['unit']): string {
     case 'bytes/s': return `${scaled(n, ['B', 'KB', 'MB', 'GB', 'TB'], 1000)}/s`
   }
 }
+
+// ---------------------------------------------------------------- AI & Inference Lab estimator
+
+export type KvPreset = '8b' | '70b' | '405b'
+
+export const KV_PRESETS: Record<KvPreset, { label: string; layers: number; kvHeads: number; headDim: number }> = {
+  '8b': { label: '8B GQA (L=32, kv=8, d=128)', layers: 32, kvHeads: 8, headDim: 128 },
+  '70b': { label: '70B GQA (L=80, kv=8, d=128)', layers: 80, kvHeads: 8, headDim: 128 },
+  '405b': { label: '405B GQA (L=126, kv=8, d=128)', layers: 126, kvHeads: 8, headDim: 128 },
+}
+
+export interface AiEnvelopeInput {
+  dailyRequests: number
+  avgInputTokens: number
+  avgOutputTokens: number
+  cacheHitPct: number
+  inputPricePerM: number
+  outputPricePerM: number
+  contextWindowTokens: number
+  concurrentReqs: number
+  kvPreset: KvPreset
+  decodeTokPerSec: number
+}
+
+export interface AiStep { label: string; working: string; display: string }
+
+export interface AiEnvelopeResult {
+  steps: AiStep[]
+  dailyCostUncachedUsd: number
+  dailyCostCachedUsd: number
+  monthlyCostCachedUsd: number
+  savingsPct: number
+  ttftMs: number
+  decodeSec: number
+  totalLatencySec: number
+  kvPerReqBytes: number
+  kvBatchBytes: number
+  gpus80GbForKv: number
+  contextUsedPct: number
+}
+
+export function validateAiEnvelope(i: AiEnvelopeInput): string | null {
+  const fields: [keyof AiEnvelopeInput, string][] = [
+    ['dailyRequests', 'Daily requests'], ['avgInputTokens', 'Average input tokens'], ['avgOutputTokens', 'Average output tokens'],
+    ['cacheHitPct', 'Prompt-cache hit rate'], ['inputPricePerM', 'Input price per 1M tokens'], ['outputPricePerM', 'Output price per 1M tokens'],
+    ['contextWindowTokens', 'Context window'], ['concurrentReqs', 'Concurrent requests'], ['decodeTokPerSec', 'Decode speed'],
+  ]
+  for (const [k, name] of fields) {
+    const v = i[k] as number
+    if (!Number.isFinite(v) || v < 0) return `${name} must be a number, zero or more`
+  }
+  if (i.cacheHitPct > 100) return 'Prompt-cache hit rate must be between 0 and 100%'
+  if (i.contextWindowTokens <= 0) return 'Context window must be greater than zero'
+  if (i.decodeTokPerSec <= 0) return 'Decode speed must be greater than zero'
+  if (!(i.kvPreset in KV_PRESETS)) return 'Unknown model preset'
+  return null
+}
+
+function usd(n: number): string {
+  if (n === 0) return '$0'
+  if (n < 0.01) return `$${n.toFixed(4)}`
+  if (n < 100) return `$${n.toFixed(2)}`
+  return `$${Math.round(n).toLocaleString('en-US')}`
+}
+
+export function estimateAi(i: AiEnvelopeInput): AiEnvelopeResult {
+  const totalInputM = (i.dailyRequests * i.avgInputTokens) / 1e6
+  const totalOutputM = (i.dailyRequests * i.avgOutputTokens) / 1e6
+  const cacheRate = i.cacheHitPct / 100
+  const cacheFactor = 1 - cacheRate + cacheRate * 0.1 // 90% discount on cached prefix tokens
+
+  const dailyInputUncached = totalInputM * i.inputPricePerM
+  const dailyInputCached = dailyInputUncached * cacheFactor
+  const dailyOutput = totalOutputM * i.outputPricePerM
+  const dailyCostUncachedUsd = dailyInputUncached + dailyOutput
+  const dailyCostCachedUsd = dailyInputCached + dailyOutput
+  const monthlyCostCachedUsd = dailyCostCachedUsd * 30
+  const savingsPct = dailyCostUncachedUsd > 0 ? ((dailyCostUncachedUsd - dailyCostCachedUsd) / dailyCostUncachedUsd) * 100 : 0
+
+  const seqTokens = i.avgInputTokens + i.avgOutputTokens
+  const contextUsedPct = (seqTokens / i.contextWindowTokens) * 100
+
+  const ttftMs = 120 + i.avgInputTokens * 0.04
+  const decodeSec = i.avgOutputTokens / i.decodeTokPerSec
+  const totalLatencySec = ttftMs / 1000 + decodeSec
+
+  const p = KV_PRESETS[i.kvPreset]
+  const kvPerReqBytes = 2 * p.layers * p.kvHeads * p.headDim * seqTokens * 2 // K+V, FP16 (2 bytes)
+  const kvBatchBytes = kvPerReqBytes * i.concurrentReqs
+  const gpus80GbForKv = kvBatchBytes === 0 ? 0 : Math.ceil(kvBatchBytes / (80e9 * 0.6)) // 60% VRAM budget left for KV after weights
+
+  const steps: AiStep[] = [
+    { label: 'Input tokens / day', working: `${i.dailyRequests.toLocaleString('en-US')} req × ${i.avgInputTokens.toLocaleString('en-US')} tok`, display: `${totalInputM.toFixed(2)} M` },
+    { label: 'Output tokens / day', working: `${i.dailyRequests.toLocaleString('en-US')} req × ${i.avgOutputTokens.toLocaleString('en-US')} tok`, display: `${totalOutputM.toFixed(2)} M` },
+    { label: 'Daily cost (no cache)', working: `(${totalInputM.toFixed(1)}M × $${i.inputPricePerM}) + (${totalOutputM.toFixed(1)}M × $${i.outputPricePerM})`, display: usd(dailyCostUncachedUsd) },
+    { label: 'Daily cost (prefix cache)', working: `${i.cacheHitPct}% hit at 0.1× input price + output`, display: `${usd(dailyCostCachedUsd)} (−${savingsPct.toFixed(0)}%)` },
+    { label: 'Monthly cost (30 days)', working: `daily cached cost × 30`, display: usd(monthlyCostCachedUsd) },
+    { label: 'Context window used', working: `(${i.avgInputTokens.toLocaleString('en-US')} + ${i.avgOutputTokens.toLocaleString('en-US')}) ÷ ${i.contextWindowTokens.toLocaleString('en-US')}`, display: `${contextUsedPct.toFixed(1)}%` },
+    { label: 'Estimated TTFT (prefill)', working: `120 ms overhead + 0.04 ms × ${i.avgInputTokens} input tok`, display: `${Math.round(ttftMs)} ms` },
+    { label: 'Decode duration', working: `${i.avgOutputTokens} output tok ÷ ${i.decodeTokPerSec} tok/s`, display: `${decodeSec.toFixed(2)} s` },
+    { label: 'KV-cache per request (FP16)', working: `2 × ${p.layers}L × ${p.kvHeads}kv × ${p.headDim}d × ${seqTokens.toLocaleString('en-US')} × 2 B`, display: human(kvPerReqBytes, 'bytes') },
+    { label: `KV-cache for ${i.concurrentReqs} concurrent`, working: `per-request KV × ${i.concurrentReqs} active`, display: human(kvBatchBytes, 'bytes') },
+    { label: '80 GB GPUs needed for KV', working: `KV batch ÷ (48 GB usable KV per H100/A100)`, display: `${gpus80GbForKv} GPU${gpus80GbForKv === 1 ? '' : 's'}` },
+  ]
+  return {
+    steps, dailyCostUncachedUsd, dailyCostCachedUsd, monthlyCostCachedUsd, savingsPct,
+    ttftMs, decodeSec, totalLatencySec, kvPerReqBytes, kvBatchBytes, gpus80GbForKv, contextUsedPct,
+  }
+}

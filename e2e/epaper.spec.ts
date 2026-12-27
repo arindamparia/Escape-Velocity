@@ -55,8 +55,8 @@ test.describe('told apart without colour', () => {
   test('today, an ordinary day and a light day differ by border width, weight, icon and word', async ({ page, api }) => {
     await api.onboard()
     // Saturday 7 Nov: Friday is an ordinary day, Sunday is Diwali, a light day
-    await openApp(page, '/', { at: kolkata('2026-11-07T10:00:00'), theme: 'paper' })
-    await api.activeOn('2026-11-06')
+    await openApp(page, '/', { at: kolkata('2027-01-02T10:00:00'), theme: 'paper' })
+    await api.activeOn('2027-01-01')
     const rail = page.locator('.dayrail')
     const style = (name: string) => rail.locator('a', { hasText: name }).first().evaluate((e) => {
       const cs = getComputedStyle(e)

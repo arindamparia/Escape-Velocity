@@ -86,9 +86,13 @@ export function buildChunks(out: CompileOutput, growth?: GrowthOutput): RagChunk
   // papers, equations and gaps: scheduled ones belong to their task (that is where you act), the rest to their part of a page
   const lib = out.pages.library
   for (const p of [...lib.papers.schedule, ...lib.papers.shelf]) {
+    const why = plain(p.whyHtml)
+    const find = plain(p.findHtml)
+    const where = p.taskId ? `Read in week ${p.week}${p.anchor ? ', a starred paper with a third pass' : ''}.` : `On the shelf, fits week ${p.week}.`
     chunks.push({
       id: `paper:${p.taskId || p.title}`, entry: p.taskId ? `task:${p.taskId}` : 'section:papers-shelf', kind: 'paper', title: `Paper: ${p.title}`,
-      text: clip(`Paper: ${p.title} (${p.length}). ${p.taskId ? `Read in week ${p.week}${p.anchor ? ', a starred paper with a third pass' : ''}.` : `On the shelf, fits week ${p.week}.`} Why: ${plain(p.whyHtml)} The number to find: ${plain(p.findHtml)}`, 700),
+      text: clip(`Paper: ${p.title} (${p.length}). ${where} Why: ${why} The number to find: ${find}`, 700),
+      gate: `${where} ${why} ${find}`,
     })
   }
   for (const f of out.pages.study.formulas.filter((x) => x.bonus)) {

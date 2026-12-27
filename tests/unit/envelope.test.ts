@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { estimate, human, validateEnvelope, type EnvelopeInput } from '../../src/lib/envelope'
+import { estimate, estimateAi, human, validateAiEnvelope, validateEnvelope, type AiEnvelopeInput, type EnvelopeInput } from '../../src/lib/envelope'
 
 const base: EnvelopeInput = { dailyUsers: 10_000_000, actionsPerUserPerDay: 5, readsPerWrite: 100, payloadKB: 1, retentionYears: 5, peakFactor: 3 }
+
+const aiBase: AiEnvelopeInput = {
+  dailyRequests: 100_000,
+  avgInputTokens: 8000,
+  avgOutputTokens: 500,
+  cacheHitPct: 80,
+  inputPricePerM: 3,
+  outputPricePerM: 15,
+  contextWindowTokens: 128_000,
+  concurrentReqs: 16,
+  kvPreset: '70b',
+  decodeTokPerSec: 60,
+}
 
 describe('envelope calculator', () => {
   it('derives requests per second and storage by hand-checkable steps', () => {
@@ -39,5 +52,30 @@ describe('envelope calculator', () => {
     expect(human(180_693_069_306, 'bytes')).toBe('181 GB')
     expect(human(2_500_000, 'bytes/s')).toBe('2.50 MB/s')
     expect(human(0, 'bytes')).toBe('0 B')
+  })
+})
+
+describe('AI & inference estimator', () => {
+  it('computes token cost, prefix-cache savings, latency, and KV-cache VRAM', () => {
+    const r = estimateAi(aiBase)
+    expect(r.dailyCostUncachedUsd).toBeCloseTo(3150, 1) // 800M * $3 + 50M * $15
+    expect(r.dailyCostCachedUsd).toBeCloseTo(1422, 1) // 2400 * 0.28 + 750
+    expect(r.savingsPct).toBeCloseTo(54.86, 1)
+    expect(r.monthlyCostCachedUsd).toBeCloseTo(1422 * 30, 0)
+    expect(r.contextUsedPct).toBeCloseTo((8500 / 128_000) * 100, 2)
+    expect(r.ttftMs).toBeCloseTo(440, 1)
+    expect(r.decodeSec).toBeCloseTo(500 / 60, 2)
+    // 2 * 80 * 8 * 128 * 8500 * 2 bytes ≈ 2.785 GB
+    expect(r.kvPerReqBytes).toBe(2 * 80 * 8 * 128 * 8500 * 2)
+    expect(r.kvBatchBytes).toBe(r.kvPerReqBytes * 16)
+    expect(r.gpus80GbForKv).toBe(1)
+    expect(r.steps.length).toBeGreaterThanOrEqual(10)
+  })
+  it('validates AI estimator inputs', () => {
+    expect(validateAiEnvelope(aiBase)).toBeNull()
+    expect(validateAiEnvelope({ ...aiBase, cacheHitPct: 120 })).toMatch(/0 and 100/)
+    expect(validateAiEnvelope({ ...aiBase, contextWindowTokens: 0 })).toMatch(/Context window/)
+    expect(validateAiEnvelope({ ...aiBase, decodeTokPerSec: 0 })).toMatch(/Decode speed/)
+    expect(validateAiEnvelope({ ...aiBase, dailyRequests: -5 })).toMatch(/Daily requests/)
   })
 })

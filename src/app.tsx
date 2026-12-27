@@ -1,4 +1,5 @@
 import { ErrorBoundary, LocationProvider, Route, Router, lazy, useLocation } from 'preact-iso'
+import { signal } from '@preact/signals'
 import { useEffect } from 'preact/hooks'
 import { BRAND, soundActive, soundState, toggleFocusSound } from './tools/focusSound'
 import { closeOverlay, engine, needsOnboarding, openOverlay, overlay, say, setTheme, sync, toast, toastAction, toggleTask } from './lib/app'
@@ -47,6 +48,23 @@ function SyncDot() {
   )
 }
 
+const FOCUS_KEY = 'ev:focus-desk'
+function loadFocusDesk(): boolean {
+  try { return localStorage.getItem(FOCUS_KEY) === '1' } catch { return false }
+}
+const focusDesk = signal<boolean>(loadFocusDesk())
+function applyFocusDesk(on: boolean) {
+  if (on) document.documentElement.setAttribute('data-focus-desk', '1')
+  else document.documentElement.removeAttribute('data-focus-desk')
+}
+function toggleFocusDesk() {
+  const next = !focusDesk.peek()
+  focusDesk.value = next
+  applyFocusDesk(next)
+  try { if (next) localStorage.setItem(FOCUS_KEY, '1'); else localStorage.removeItem(FOCUS_KEY) } catch { /* ignore */ }
+  say(next ? 'Focus desk on (press f to exit).' : 'Focus desk off.', 1800)
+}
+
 function TopBar() {
   const { path } = useLocation()
   return (
@@ -58,6 +76,9 @@ function TopBar() {
       <span class="spacer" />
       <SyncDot />
       <TimerChip />
+      <button type="button" class="iconbtn" aria-pressed={focusDesk.value} aria-label="Focus desk mode (f)" title="Focus desk mode (f)" onClick={toggleFocusDesk}>
+        <Icon name="book" /><span class="btn-label">{focusDesk.value ? 'Exit focus' : 'Focus'}</span>
+      </button>
       <button type="button" class="iconbtn" aria-label="Command palette (⌘K)" title="Command palette (⌘K)" onClick={() => openOverlay({ kind: 'palette' })}>
         <Icon name="search" /><span class="btn-label">Search</span><kbd class="noprint">⌘K</kbd>
       </button>
@@ -133,6 +154,7 @@ function useShortcuts() {
           break
         }
         case 't': navigate('/'); break
+        case 'f': toggleFocusDesk(); break
         case 'm': {
           if (!soundActive()) return
           toggleFocusSound()
@@ -156,6 +178,7 @@ function useShortcuts() {
 
 function Shell() {
   useShortcuts()
+  useEffect(() => { applyFocusDesk(focusDesk.peek()) }, [])
   useEffect(readSolvedOnOpen, [])
   useEffect(() => watchHash(), [])
   const { path, url } = useLocation()

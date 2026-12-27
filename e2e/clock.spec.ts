@@ -9,75 +9,74 @@ const ymdPlus = (ymd: string, n: number) => new Date(Date.parse(`${ymd}T00:00:00
 test.describe('the Kolkata day', () => {
   test('at 04:00 Kolkata time, Today rolls to the new day without a reload (not at midnight)', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: kolkata('2026-11-05T03:59:30'), ticking: true })
-    await expect(eyebrow(page)).toHaveText('Wednesday 4 Nov · week 1 of 13')
+    await openApp(page, '/', { at: kolkata('2026-12-31T03:59:30'), ticking: true })
+    await expect(eyebrow(page)).toHaveText('Wednesday 30 Dec · week 1 of 13')
     await page.clock.runFor(31_000)
-    await expect(eyebrow(page)).toHaveText('Thursday 5 Nov · week 1 of 13')
+    await expect(eyebrow(page)).toHaveText('Thursday 31 Dec · week 1 of 13')
     await expect(page.getByRole('heading', { name: /^Today’s tasks/ })).toBeVisible()
     await expect(page.getByTestId('late-night')).toHaveCount(0)
   })
 
   test('midnight does not end the day: at 01:30 it is still Wednesday, it says so, and it is still the night block', async ({ page, api }) => {
     await api.onboard()
-    await api.activeOn('2026-11-03')
-    await openApp(page, '/', { at: kolkata('2026-11-05T01:30:00'), ticking: true })
-    await expect(eyebrow(page)).toHaveText('Wednesday 4 Nov · week 1 of 13')
-    await expect(page.getByTestId('late-night')).toContainText('still Wednesday 4 Nov')
+    await api.activeOn('2026-12-29')
+    await openApp(page, '/', { at: kolkata('2026-12-31T01:30:00'), ticking: true })
+    await expect(eyebrow(page)).toHaveText('Wednesday 30 Dec · week 1 of 13')
+    await expect(page.getByTestId('late-night')).toContainText('still Wednesday 30 Dec')
     await expect(page.getByTestId('late-night')).toContainText('4:00 am')
     await expect(page.locator('.hero .eyebrow')).toHaveText('Night · next up · Infra') // late night is the night block
     await page.clock.runFor(60_000)
-    await expect(eyebrow(page)).toHaveText('Wednesday 4 Nov · week 1 of 13') // a minute later, still
+    await expect(eyebrow(page)).toHaveText('Wednesday 30 Dec · week 1 of 13') // a minute later, still
   })
 
   test('a task ticked at 01:00 counts for the day before, and a problem logged then is dated that day', async ({ page, api }) => {
     await api.onboard()
-    await api.activeOn('2026-11-03')
-    await openApp(page, '/', { at: kolkata('2026-11-05T01:00:00') })
+    await api.activeOn('2026-12-29')
+    await openApp(page, '/', { at: kolkata('2026-12-31T01:00:00') })
     await page.getByRole('button', { name: 'Bad day? Minimum day' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Log it' }).click()
-    await expect.poll(async () => (await api.state()).problemLog.map((p) => p.loggedOn)).toEqual(['2026-11-03', '2026-11-04']) // not the 8th
+    await expect.poll(async () => (await api.state()).problemLog.map((p) => p.loggedOn)).toEqual(['2026-12-29', '2026-12-30'])
   })
 
   test('Sunday night to Monday 4 am starts the next week, and says so', async ({ page, api }) => {
     await api.onboard()
-    await api.activeOn('2026-11-21'); await api.activeOn('2026-11-22')
-    await openApp(page, '/', { at: kolkata('2026-11-23T03:59:30'), ticking: true })
-    await expect(eyebrow(page)).toHaveText('Sunday 22 Nov · week 3 of 13')
+    await api.activeOn('2027-01-16'); await api.activeOn('2027-01-17')
+    await openApp(page, '/', { at: kolkata('2027-01-18T03:59:30'), ticking: true })
+    await expect(eyebrow(page)).toHaveText('Sunday 17 Jan · week 3 of 13')
     await expect(hero(page)).toContainText('Redraw time. Let’s see what stuck.')
     await page.clock.runFor(31_000)
-    await expect(eyebrow(page)).toHaveText('Monday 23 Nov · week 4 of 13')
+    await expect(eyebrow(page)).toHaveText('Monday 18 Jan · week 4 of 13')
     await expect(page.locator('main header')).toContainText('New week, new constellation.')
   })
 
   test('22:29 UTC is still Wednesday in Kolkata (03:59); 22:30 UTC is Thursday (04:00)', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: new Date('2026-11-04T22:29:59Z') })
-    await expect(eyebrow(page)).toHaveText('Wednesday 4 Nov · week 1 of 13')
-    await page.clock.setFixedTime(new Date('2026-11-04T22:30:00Z'))
+    await openApp(page, '/', { at: new Date('2026-12-30T22:29:59Z') })
+    await expect(eyebrow(page)).toHaveText('Wednesday 30 Dec · week 1 of 13')
+    await page.clock.setFixedTime(new Date('2026-12-30T22:30:00Z'))
     await page.reload()
-    await expect(eyebrow(page)).toHaveText('Thursday 5 Nov · week 1 of 13')
+    await expect(eyebrow(page)).toHaveText('Thursday 31 Dec · week 1 of 13')
   })
 
   test('a problem logged near midnight is dated in Kolkata, not in the browser zone', async ({ page, api }) => {
     await api.onboard()
-    await api.activeOn('2026-11-03')
+    await api.activeOn('2026-12-29')
     // 10:00 in Kolkata is still the previous evening in Los Angeles
-    await openApp(page, '/')
+    await openApp(page, '/', { at: kolkata('2026-12-30T10:00:00') })
     await page.getByRole('button', { name: 'Bad day? Minimum day' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Log it' }).click()
     await expect(page.getByText('One problem. Still counts. Tomorrow’s you says thanks.')).toBeVisible()
-    // the seeded 6 Oct problem, and the new one dated 7 Oct in Kolkata (it was still the evening of 6 Oct in Los Angeles)
-    await expect.poll(async () => (await api.state()).problemLog.map((p) => p.loggedOn)).toEqual(['2026-11-03', '2026-11-04'])
+    await expect.poll(async () => (await api.state()).problemLog.map((p) => p.loggedOn)).toEqual(['2026-12-29', '2026-12-30'])
   })
 
   test('morning leads with DSA, night with concepts, between the two both are offered', async ({ page, api }) => {
     await api.onboard()
-    await api.activeOn('2026-11-03')
-    await openApp(page, '/', { at: kolkata('2026-11-04T10:00:00') })
+    await api.activeOn('2026-12-29')
+    await openApp(page, '/', { at: kolkata('2026-12-30T10:00:00') })
     await expect(page.locator('.hero .eyebrow')).toHaveText('Morning · next up · DSA')
-    await openApp(page, '/', { at: kolkata('2026-11-04T14:00:00') })
+    await openApp(page, '/', { at: kolkata('2026-12-30T14:00:00') })
     await expect(page.locator('.hero .eyebrow')).toHaveText('Next up · DSA')
-    await openApp(page, '/', { at: kolkata('2026-11-04T20:00:00') })
+    await openApp(page, '/', { at: kolkata('2026-12-30T20:00:00') })
     await expect(page.locator('.hero .eyebrow')).toHaveText('Night · next up · Infra')
   })
 })
@@ -85,26 +84,26 @@ test.describe('the Kolkata day', () => {
 test.describe('the edges of the plan', () => {
   test('the day before the start shows a countdown, not a task list', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: kolkata('2026-11-01T10:00:00') })
-    await expect(hero(page)).toContainText('Starts tomorrow: Monday 2 Nov')
+    await openApp(page, '/', { at: kolkata('2026-12-27T10:00:00') })
+    await expect(hero(page)).toContainText('Starts tomorrow: Monday 28 Dec')
     // one clear way to start, not the same button twice
     await expect(page.getByRole('button', { name: 'Write your why' })).toHaveCount(1)
     await expect(hero(page).getByRole('button', { name: 'Write your why' })).toBeVisible()
     await expect(page.locator('[data-task]')).toHaveCount(0)
-    await openApp(page, '/', { at: kolkata('2026-10-31T10:00:00') })
+    await openApp(page, '/', { at: kolkata('2026-12-26T10:00:00') })
     await expect(hero(page)).toContainText('Starts in 2 days')
   })
 
   test('the start day is week 1, Monday', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: kolkata('2026-11-02T10:00:00') })
-    await expect(eyebrow(page)).toHaveText('Monday 2 Nov · week 1 of 13')
+    await openApp(page, '/', { at: kolkata('2026-12-28T10:00:00') })
+    await expect(eyebrow(page)).toHaveText('Monday 28 Dec · week 1 of 13')
     await expect(page.locator('main header')).toContainText('New week, new constellation.')
   })
 
-  test('25 to 31 Jan stays inside week 13, and the last day is still a plan day', async ({ page, api }) => {
+  test('22 to 28 Mar stays inside week 13, and the last day is still a plan day', async ({ page, api }) => {
     await api.onboard()
-    for (const [at, label] of [['2027-01-28T10:00:00', 'Thursday 28 Jan'], ['2027-01-29T10:00:00', 'Friday 29 Jan'], ['2027-01-31T10:00:00', 'Sunday 31 Jan']] as const) {
+    for (const [at, label] of [['2027-03-25T10:00:00', 'Thursday 25 Mar'], ['2027-03-26T10:00:00', 'Friday 26 Mar'], ['2027-03-28T10:00:00', 'Sunday 28 Mar']] as const) {
       await openApp(page, '/', { at: kolkata(at) })
       await expect(eyebrow(page), at).toHaveText(`${label} · week 13 of 13`)
     }
@@ -112,7 +111,7 @@ test.describe('the edges of the plan', () => {
 
   test('after the last day: "Plan complete" and the readiness check', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: kolkata('2027-02-01T10:00:00') })
+    await openApp(page, '/', { at: kolkata('2027-03-29T10:00:00') })
     await expect(hero(page)).toContainText('Plan complete')
     await expect(hero(page)).toContainText('13 constellations. Go collect offers.')
     await expect(hero(page).getByRole('link', { name: 'Open readiness check' })).toHaveAttribute('href', '/progress')
@@ -140,20 +139,21 @@ test.describe('light days: no target, no guilt', () => {
 
   test('the days around a light day are ordinary days with a target', async ({ page, api }) => {
     await api.onboard()
-    await api.activeOn('2026-11-11'); await api.activeOn('2026-11-16')
-    await openApp(page, '/', { at: kolkata('2026-11-12T10:00:00') }) // the Thursday of the light week: an ordinary day
+    await api.activeOn('2027-01-06'); await api.activeOn('2027-01-11')
+    await openApp(page, '/', { at: kolkata('2027-01-07T10:00:00') }) // week 2: ordinary day
     await expect(hero(page)).not.toContainText('Keep it light')
-    await openApp(page, '/', { at: kolkata('2026-11-17T10:00:00') }) // week 3, no light day
+    await openApp(page, '/', { at: kolkata('2027-01-12T10:00:00') }) // week 3, no light day
     await expect(hero(page)).not.toContainText('Keep it light')
     await expect(page.locator('main header')).toContainText('of 50 points this week')
   })
 
-  test('the timeline marks the light week (week 1, with Diwali on its Sunday) with an icon and a "no target" figure', async ({ page, api }) => {
+  test('the timeline marks the light weeks (week 1 New Year and week 13 Holi) with an icon and a "no target" figure', async ({ page, api }) => {
     await api.onboard()
     await openApp(page, '/weeks/1')
     await expect(page.locator('.timeline a[href="/weeks/1"]')).toContainText('0')
-    await expect(page.locator('.timeline a[data-light="true"]')).toHaveCount(1)
+    await expect(page.locator('.timeline a[data-light="true"]')).toHaveCount(2)
     await expect(page.locator('.timeline a[href="/weeks/1"] [aria-label="light week"]')).toHaveCount(1)
+    await expect(page.locator('.timeline a[href="/weeks/13"] [aria-label="light week"]')).toHaveCount(1)
     for (const n of [2, 3, 4]) await expect(page.locator(`.timeline a[href="/weeks/${n}"]`)).toContainText('/50')
   })
 })
@@ -161,7 +161,7 @@ test.describe('light days: no target, no guilt', () => {
 test.describe('no backlog, ever', () => {
   test('after two quiet days, Today offers a 10-minute restart instead of a list of what was missed', async ({ page, api }) => {
     await api.onboard()
-    await openApp(page, '/', { at: kolkata('2026-11-04T10:00:00') }) // nothing done on Monday or Tuesday
+    await openApp(page, '/', { at: kolkata('2026-12-30T10:00:00') }) // nothing done on Monday or Tuesday
     await expect(hero(page)).toContainText('Welcome back: a 10-minute restart')
     await expect(hero(page)).toContainText('No backlog here. Ten minutes and you’re back.')
     await expect(page.locator('[data-task]')).toHaveCount(0)
@@ -171,8 +171,8 @@ test.describe('no backlog, ever', () => {
 
   test('with activity yesterday there is no welcome-back screen', async ({ page, api }) => {
     await api.onboard()
-    await api.send([api.op('problem.add', { id: crypto.randomUUID(), loggedOn: '2026-11-03', difficulty: 'medium', minutes: 20, noAi: true })])
-    await openApp(page, '/', { at: kolkata('2026-11-04T10:00:00') })
+    await api.send([api.op('problem.add', { id: crypto.randomUUID(), loggedOn: '2026-12-29', difficulty: 'medium', minutes: 20, noAi: true })])
+    await openApp(page, '/', { at: kolkata('2026-12-30T10:00:00') })
     await expect(hero(page)).not.toContainText('Welcome back')
     await expect(page.locator('[data-task]').first()).toBeVisible()
   })

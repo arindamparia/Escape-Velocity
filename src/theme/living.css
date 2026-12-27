@@ -256,6 +256,31 @@ html:not([data-still])[data-theme='paper'] .card {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 3px 10px rgba(0, 0, 0, 0.02);
 }
 
+/* margin callout rule for focused reflection and derivation cards */
+html:not([data-still])[data-theme='paper'] :is(.card:has(.eyebrow), .why) {
+  border-left: 3px solid color-mix(in srgb, var(--text) 42%, transparent);
+}
+
+/* chapter / week bookmark tick on masthead eyebrow */
+html:not([data-still])[data-theme='paper'] .slot-main > header .eyebrow {
+  display: inline-block;
+  border-top: 2px solid color-mix(in srgb, var(--text) 55%, transparent);
+  padding-top: 0.25rem;
+}
+
+/* warm highlighter underline for active sub-tabs (Study Calculator, Weeks tracks) */
+html:not([data-still])[data-theme='paper'] .tabs [role='tab'][aria-selected='true'] {
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 3px solid #d97706;
+  background: color-mix(in srgb, var(--hl) 28%, transparent);
+  border-radius: 3px 3px 0 0;
+}
+html:not([data-still])[data-theme='paper'][data-tone='night'] .tabs [role='tab'][aria-selected='true'] {
+  border-bottom-color: #fbbf24;
+  background: color-mix(in srgb, var(--hl) 22%, transparent);
+}
+
 /* hand-crafted tactile controls in Living Paper */
 html:not([data-still])[data-theme='paper'] :is(a.iconbtn, button.iconbtn, .timerchip) {
   border: 1.5px solid color-mix(in srgb, var(--text) 22%, transparent);
