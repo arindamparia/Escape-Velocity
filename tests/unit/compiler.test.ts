@@ -30,7 +30,7 @@ describe('compiler: the real plan', () => {
   const out = compilePlan(source)
 
   it('compiles to exactly the expected counts', () => {
-    expect(out.core.counts).toEqual({ tasks: 208, weeklyTasks: 200, readiness: 8, designs: 46, flashcards: 43 })
+    expect(out.core.counts).toEqual({ tasks: 214, weeklyTasks: 206, readiness: 8, designs: 50, flashcards: 55 })
     expect(out.core.weeks).toHaveLength(13)
     expect(Object.keys(out.weekChunks)).toHaveLength(13)
   })
@@ -132,7 +132,7 @@ describe('compiler: the real plan', () => {
     expect(out.pages.library.companiesLessonsHtml).toHaveLength(7)
     expect(out.pages.library.companiesIntroHtml).toContain('machine coding was underweighted')
     const r = out.pages.library.reading
-    expect(r).toHaveLength(9)
+    expect(r).toHaveLength(13)
     expect(r[0].designIds).toEqual(['bitly', 'payment-system'])
     expect(r.find((x) => x.html.includes('Shopify'))!.designIds).toEqual(['flash-sale'])
     expect(r.find((x) => x.html.includes('Hyperswitch'))!.designIds).toEqual(['payment-system', 'payment-router-or-switch'])
@@ -276,12 +276,12 @@ describe('compiler: the extras (papers, equations, gaps)', () => {
     const bonus = out.core.tasks.filter((t) => t.eq)
     expect(bonus).toHaveLength(11)
     expect(bonus.every((t) => t.type === 'maths' && t.optional && t.day === 'Week' && t.points === 1)).toBe(true)
-    expect(out.pages.study.shelf).toHaveLength(13)
+    expect(out.pages.study.shelf).toHaveLength(25)
     for (const e of out.pages.study.shelf) {
       expect(e.formulaHtml, e.id).toContain('<math')
       expect(e.checkHtml, e.id).toBeTruthy()
     }
-    expect(out.core.shelfIds).toHaveLength(13)
+    expect(out.core.shelfIds).toHaveLength(25)
     // no bonus equation in the gentle first two weeks
     expect(bonus.map((t) => t.week).filter((w) => [1, 2].includes(w!))).toEqual([])
   })
@@ -291,7 +291,7 @@ describe('compiler: the extras (papers, equations, gaps)', () => {
     expect(papers).toHaveLength(12)
     expect(papers.every((t) => t.optional && t.day !== 'Sat')).toBe(true)
     expect(out.pages.library.papers.schedule.map((p) => p.taskId).sort()).toEqual(papers.map((t) => t.id).sort())
-    expect(out.pages.library.papers.shelf.length).toBe(14)
+    expect(out.pages.library.papers.shelf.length).toBe(15)
     expect(out.pages.library.papers.schedule.filter((p) => p.anchor).map((p) => p.week)).toEqual([6, 7, 8, 13])
     // no paper in the first two weeks, and week 1's Friday night is off
     expect(papers.map((t) => t.week).filter((w) => [1, 2].includes(w!))).toEqual([])
@@ -363,7 +363,7 @@ describe('compiler: the extras (papers, equations, gaps)', () => {
     expect(errorsOf(mutate('| G4 | Isolation levels, properly | w02-08 | write-skew |', '| G4 | Isolation levels, properly | w02-08 | nope |')).join('\n')).toMatch(/sketch "nope"/)
     expect(errorsOf(mutate('| eq-04 | 4 | Zipf hit ratio | $', '| eq-04 | 4 | Zipf hit ratio | no tex $')).join('\n')).toMatch(/must be TeX between dollar signs/)
     expect(errorsOf(mutate('| **Partial gap → G4** |', '| **Partial gap → G99** |')).join('\n')).toMatch(/"G99" is neither a gap nor a design/)
-    expect(errorsOf(source.replace('tagline: 13 weeks. 46 designs.', 'tagline: 13 weeks. 37 designs.')).join('\n')).toMatch(/tagline says 37 designs but the library has 46/)
+    expect(errorsOf(source.replace('tagline: 13 weeks. 50 designs.', 'tagline: 13 weeks. 37 designs.')).join('\n')).toMatch(/tagline says 37 designs but the library has 50/)
     expect(errorsOf(mutate('‖ check: 62^5 is about 916 million (too few) and 62^6 about 56.8 billion, so 6 characters. The birthday bound is about the square root of 62^7, around 1.9 million codes, so random codes need a collision check', '‖ check: ')).join('\n')).toMatch(/nothing after it/)
   })
 })

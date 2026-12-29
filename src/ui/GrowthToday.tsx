@@ -63,7 +63,6 @@ function InlineGrowthIdea({ idea, bookTitle, day }: { idea: GrowthIdeaRef; bookT
         <button type="button" class="btn btn--small btn--ghost" onClick={() => setGrowth(`learned:${idea.id}`, 'had', day)}>
           Already knew this
         </button>
-        <a class="small muted" href="/growth">Browse all books →</a>
       </div>
     </div>
   )

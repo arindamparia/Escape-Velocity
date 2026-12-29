@@ -95,12 +95,21 @@ export interface LeetCodeContest {
   duration: number
   kind: 'weekly' | 'biweekly'
 }
+export type LeetCodeContestMode = 'virtual' | 'upcoming' | 'live'
+export interface LeetCodeContestSlot {
+  contest: LeetCodeContest
+  mode: LeetCodeContestMode
+}
 export interface LeetCodeDaily {
   date: string
   title: string
   titleSlug: string
   difficulty: 'Easy' | 'Medium' | 'Hard'
   frontendId: string
+  /** Rounded acceptance rate percentage (e.g. 87) */
+  acRate?: number
+  /** Up to 3 topic tags (e.g. ['Math', 'String', 'Simulation']) */
+  topicTags?: string[]
 }
 export interface LeetCodeRecentContest {
   title: string

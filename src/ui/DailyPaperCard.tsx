@@ -5,6 +5,7 @@ import type { PageChunks } from '../../shared/plan-types'
 import { getPasses, paperKey, togglePass } from '../lib/paperHabit'
 import { paperNoteRef, weekPaper } from '../lib/relations'
 import { startTimer } from '../tools/timer'
+import { BookmarkRibbon, Stamp } from './Doodles'
 import { Html } from './Html'
 import { Icon } from './Icon'
 import { NoteEditor } from './NoteEditor'
@@ -30,7 +31,8 @@ export function DailyPaperCard({
   const stepIndex = step === 'done' ? 3 : step - 1
 
   return (
-    <section class="card guided-card stack" data-testid="today-paper-habit" aria-label="Today’s reading">
+    <section class="card guided-card guided-card--bookmarked stack" data-testid="today-paper-habit" aria-label="Today’s reading">
+      <BookmarkRibbon />
       <div class="guided-card__head">
         <div class="guided-card__meta">
           <span class="eyebrow m0">
@@ -59,7 +61,8 @@ export function DailyPaperCard({
       </div>
 
       {step === 'done' ? (
-        <>
+        <div class="guided-done guided-step-anim">
+          <Stamp top="Paper" bottom="done" />
           <p class="m0 small dsa-card__solved">
             <Icon name="check" /> Finished this week’s reading: <a href={pick.url} target="_blank" rel="noopener noreferrer">{pick.title}</a>
           </p>
@@ -71,9 +74,9 @@ export function DailyPaperCard({
               placeholder="1. What it solves…&#10;2. Biggest trade-off…&#10;3. Where I’d use or avoid it…"
             />
           ) : null}
-        </>
+        </div>
       ) : (
-        <div class="stack" style="gap:0.65rem">
+        <div key={step} class="stack guided-step-anim" style="gap:0.65rem">
           <div class="row row--between" style="gap:0.5rem;align-items:baseline;flex-wrap:wrap">
             <strong style="font-size:1.05rem">{pick.title}</strong>
             <span class="small muted">{pick.length}</span>

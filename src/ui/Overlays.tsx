@@ -4,7 +4,7 @@ import { canonicalProblemUrl, slugFromProblemUrl, titleFromProblemUrl } from '..
 import { closeOverlay, engine, findNote, logProblem, needsOnboarding, overlay, say, sayLogged, saveTrigger, triggerRef, whyNote } from '../lib/app'
 import { today } from '../lib/clock'
 import { DSA_PROBLEM_BY_SLUG } from '../lib/dsaSheet'
-import { taskById, taskLabel } from '../lib/plan'
+import { plan, taskById, taskLabel } from '../lib/plan'
 import { markAlgoTrackerSolved } from '../lib/solved'
 import { Dialog } from './Dialog'
 import { Palette } from './Palette'
@@ -202,7 +202,7 @@ function Onboarding() {
   return (
     <Dialog title="Escape Velocity" onClose={() => engine.dispatch('setting.set', { key: 'onboarded', value: '1' })} wide>
       <div class="stack">
-        <p class="eyebrow">13 weeks. 46 designs. One jump.</p>
+        <p class="eyebrow">{plan.config.tagline}</p>
         <p class="small muted m0" aria-live="polite">Step {step + 1} of 3</p>
         {step === 0 ? (
           <>

@@ -12,6 +12,7 @@ import { NOTIFY_KEY, notifyWanted } from '../tools/timer'
 import { SoundCards } from '../ui/SoundPicker'
 import { ThemePicker } from '../ui/ThemePicker'
 import { useTitle } from '../ui/hooks'
+import { plan } from '../lib/plan'
 
 /** Cabin: what plays while a timer runs. Kept on this device; a sound that cannot play says why and falls back to Engine hum. */
 function FocusSound() {
@@ -195,7 +196,7 @@ export default function Settings() {
           <div><button type="button" class="btn btn--small" onClick={() => openOverlay({ kind: 'shortcuts' })}>All shortcuts</button></div>
         </section>
         <section class="card stack"><h2>About</h2>
-          <p class="small muted m0">Escape Velocity: 13 weeks. 42 designs. One jump. Open it in any browser; it keeps a copy of your data on each device. <a href="/guide">How this works</a> · <a href="/library?tab=resources">Resources and sources</a> · <a href="/mindset">Mindset</a></p>
+          <p class="small muted m0">Escape Velocity: {plan.config.tagline} Open it in any browser; it keeps a copy of your data on each device. <a href="/guide">How this works</a> · <a href="/library?tab=resources">Resources and sources</a> · <a href="/mindset">Mindset</a></p>
         </section>
       </div>
     </div>

@@ -1,7 +1,7 @@
 ---
 title: Escape Velocity
 subtitle: From "I feel mediocre" to SDE-2 interviews at Indian fintech
-tagline: 13 weeks. 46 designs. One jump.
+tagline: 13 weeks. 50 designs. One jump.
 owner: Arindam
 start_date: 2026-12-27
 end_date: 2027-03-27
@@ -27,7 +27,7 @@ This part is written so the site can be built from it without guessing. Read sec
 
 ## 1. What you're building
 
-**Escape Velocity** is a private study app for this plan: the steady push it takes to break out of orbit and into the next role. Tagline: "13 weeks. 42 designs. One jump." Three principles decide every trade-off:
+**Escape Velocity** is a private study app for this plan: the steady push it takes to break out of orbit and into the next role. Tagline: "13 weeks. 50 designs. One jump." Three principles decide every trade-off:
 
 1. **Instant.** It opens faster than you can think "I'll do it later". A repeat open shows real content in under 150 ms, even offline.
 2. **One next action.** It never shows 200 tasks at once. It shows the next thing to do, a big button to start it, and a timer.
@@ -50,7 +50,7 @@ Constraints:
 | **Today** (home, `/`) | "What do I do right now?" | Next-up card, today's tasks, timer, evidence strip, equation of the week, constellation |
 | **Weeks** (`/weeks`) | "Where am I in the plan?" | 13-week timeline; week detail; tabs for DSA track, Capstone, Interview prep |
 | **Study** (`/study`) | "Which tool do I need?" | Learning loop, redraw queue, flashcards, focus timer, mock mode, envelope calculator, formula sheet, notes |
-| **Library** (`/library`) | "What should I design next, and what do companies ask?" | 42 designs, machine coding list, papers, what companies ask, gap check, real systems, resources |
+| **Library** (`/library`) | "What should I design next, and what do companies ask?" | 50 designs, machine coding list, papers, what companies ask, gap check, real systems, resources |
 | **Progress** (`/progress`) | "Am I actually getting better?" | Scorecard, charts, readiness ring, Sunday review |
 | **Growth** (`/growth`) | "Who am I becoming?" | Today's Growth session, the books as paths (the 48 laws by theme), scenarios, habits and anchors, Growth progress |
 
@@ -589,7 +589,7 @@ What 2026–2027 interview loops actually test:
 - **Probabilistic engineering sits beside deterministic systems.** Top teams expect you to build around unreliable LLMs: hybrid RAG with citations, context engineering, MCP tool protocols, automated golden evals, and inference cost math.
 - **AI rules differ by round.** Meta and others run AI-enabled coding rounds that grade how you verify AI output, while Amazon prohibits AI. Train both: solving without AI, and checking AI code critically like an editor-in-chief.
 - **Indian product companies still run machine coding.** Flipkart's 90-minute round is eliminative and rewards working code over polished patterns.
-- **Your edge is rare:** payments + commerce + agentic AI (UCP, MCP, A2A). Weeks 2, 5, 6–9 and 10 lean into it on purpose.
+- **Your edge is rare:** payments + distributed commerce + production AI systems (MCP, RAG, evals, probabilistic guardrails). Weeks 2, 5, 6–9 and 10 lean into it on purpose.
 
 ## Reality check: what these companies actually ask
 <!-- surface: library.companies -->
@@ -608,7 +608,7 @@ What the reports teach, and what changed:
 1. **Machine coding is the most common elimination round.** Every Saturday LLD from week 4 is now a problem one of these companies actually asked, timed, with unit tests.
 2. **Extensibility is graded.** A Groww candidate was rejected because a FIFO-only cache couldn't swap eviction policies, and his stock system didn't extend to multiple exchanges. Design for change from the start; the "Break it" step trains this for HLD.
 3. **Fintech questions are specific.** Payouts, fraud detection, reconciliation and settlement, UPI flows and order matching are Thursday options and in the Design library.
-4. **Hiring managers dig into your current work.** Week 10 includes a 10-minute architecture walkthrough of your Tapestry cart and checkout work.
+4. **Hiring managers dig into a system you built.** Week 10 includes a 10-minute architecture walkthrough of your Capstone checkout system (diagram, k6 bottleneck, failure-injection findings, and 10x redesign).
 5. **Online assessments come first.** From week 6, alternate LeetCode contests with a 75-minute mock assessment (2 to 3 medium-hard problems).
 6. **AI shows up in two ways:** as permitted tools in some assessments, and as interview content (LLM basics). Weeks 9 and 11 cover both.
 7. **Two offers in these reports fell through on compensation.** Know your number and research the band before the hiring manager round.
@@ -671,7 +671,7 @@ Self-determination theory separates **controlled motivation** (studying to avoid
 | --- | --- | --- |
 | Autonomy | Acting from your own reasons | Week 1: write your own "why". Each week you pick the second design from two options. You make the capstone's choices |
 | Competence | Feeling yourself get better at something hard | A weekly boss problem, a maths derivation, redraws that prove what stuck, a scorecard with points |
-| Relatedness | Being connected to people doing the same | A mock partner from week 8, explaining designs out loud, publishing your capstone and a blog post |
+| Relatedness | Being connected to people doing the same | A mock partner from week 3, explaining designs out loud, publishing your capstone and a blog post |
 
 **Escaping the AI rat race: five mental shifts.** AI is rapidly commoditizing syntax generation. Competing on typing speed or framework trivia is a losing game; compete on judgment, context and ownership:
 
@@ -710,7 +710,7 @@ This draws on motivation research; it isn't therapy. If the low feeling stays mo
 | Wed, night | Infra track: Docker, then AWS, then Kubernetes | 45 min |
 | Fri, night | Off, or one optional paper from week 3: 45 minutes, hard stop, no make-up | 0 to 45 min |
 | Saturday | Design through steps 1 to 5 of the learning loop (about 2 h). LLD or machine coding: 90 min, then review | 3.5 h |
-| Sunday | Boss problem (about 1 h), capstone build (2 h), redraw 2 old designs from memory (30 min), weekly review (30 min), mock interview from week 8 | about 4 h |
+| Sunday | Boss problem (about 1 h), capstone build (2 h), redraw 2 old designs from memory (30 min), weekly review (30 min), mock interview from week 3 (W3, W5, W8, W10, then 2/wk) | about 4 h |
 
 ### Rules
 <!-- surface: today.rules -->
@@ -754,7 +754,7 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 
 | Week | Dates | Theme | Saturday design |
 | --- | --- | --- | --- |
-| 1 | 27 Dec to 2 Jan | Baseline and your own "why" (New Year Fri) | Bitly |
+| 1 | 27 Dec to 2 Jan | Baseline and your own "why" | Bitly |
 | 2 | 3 to 9 Jan | Data foundations | None |
 | 3 | 10 to 16 Jan | Partitioning | Rate Limiter |
 | 4 | 17 to 23 Jan | Caching and contention | Ticketmaster |
@@ -771,11 +771,11 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 ## Weekly tasks
 <!-- surface: weeks.tasks -->
 
-### Week 01 · 27 Dec to 2 Jan · Baseline and your own "why" (New Year Fri)
+### Week 01 · 27 Dec to 2 Jan · Baseline and your own "why"
 
 - [ ] `w01-01` `dsa` `+4` Mon · Morning: 2 timed LeetCode mediums, no AI. Note your times; this is your baseline
 - [ ] `w01-02` `mindset` `+2` Mon · Night (10 min): write your "why" in 5 lines, in your own words: what kind of engineer you want to be in 2 years, and what you'll be able to do then that you can't today. Not your parents' reasons, not LinkedIn's
-- [ ] `w01-03` `concept` `+2` Mon · Night: read Hello Interview's [Introduction](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction) and [Delivery Framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery)
+- [ ] `w01-03` `concept` `+2` Mon · Night: read Hello Interview's [Introduction](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction) and [Delivery Framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Write down the 5-phase time split on one index card: requirements & constraints (5 min), entities & API (5 min), high-level design (15 min), deep dives & trade-offs (15 min), wrap-up & failure modes (5 min). Why: why do senior candidates fail when they start drawing boxes before locking down functional boundaries and scale numbers?
 - [ ] `w01-04` `dsa` `+2` Tue · Morning: 1 to 2 mediums
 - [ ] `w01-05` `concept` `+2` Tue · Night: [Numbers to Know](https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know). Why: how many requests per second can one well-tuned server and one Postgres box really handle, and why does that change when you'd shard?
 - [ ] `w01-06` `dsa` `+2` Wed · Morning: 1 to 2 mediums
@@ -785,17 +785,17 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 - [ ] `w01-10` `dsa` `+2` Fri · Morning: 1 medium. Night off ‖ light: 1 easy or medium warm-up, untimed
 - [ ] `w01-11` `design` `+10` Sat · Design #1 through the full loop: [Bitly](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly). Attempt cold for 45 min before opening the breakdown ‖ light: Just the 45-minute cold attempt, no breakdown. Finish steps 2 to 5 next Saturday
 - [ ] `w01-12` `maths` `+3` Sat · How many base62 characters cover 1 billion URLs? With random codes, roughly when do collisions start? What does that tell you about generating codes? ‖ check: 62^5 is about 916 million (too few) and 62^6 about 56.8 billion, so 6 characters. The birthday bound is about the square root of 62^7, around 1.9 million codes, so random codes need a collision check ‖ light: The first question only; the collision part can wait
-- [ ] `w01-13` `lld` `+8` Sat · SOLID refresh, then a parking lot in Java. Untimed; clean classes and a working main ‖ light: Sketch the classes on paper (20 minutes); write the code another day
+- [ ] `w01-13` `lld` `+8` Sat · SOLID refresh, then a Parking Lot in Java (untimed): multi-floor spots (small/medium/large/EV), pluggable spot-allocation Strategy, entry Ticket + exit Fee calculator, and a thread-safe `ConcurrentHashMap` / lock guard on spot assignment with a working `main` demo and 3 unit tests ‖ light: Sketch the classes and Strategy interface on paper (20 minutes); write the code another day
 - [ ] `w01-14` `boss` `+5` Sun · Boss problem: one LeetCode hard you pick yourself. No hints for the first hour ‖ light: Pick the problem and read it; give it 30 minutes with no pressure
-- [ ] `w01-15` `story` `+8` Sun · Design doc for your UCP middleware (2 h): the six forces, the request flow from the Gemini agent through your middleware to SFCC and Adyen, failure modes (Adyen timeout, duplicate webhook, SFCC down), and decision cards for 3 decisions you actually made ‖ light: Write only the request flow and the three failure modes (45 minutes); the decision cards can wait
+- [ ] `w01-15` `story` `+8` Sun · Architecture RFC for an independent Payments & Checkout Gateway (2 h): the six forces, end-to-end checkout request flow, three failure modes (payment provider timeout, duplicate webhook, concurrent inventory race), and decision cards for 3 key trade-offs ‖ light: Write only the request flow and the three failure modes (45 minutes); the decision cards can wait
 - [ ] `w01-16` `review` `+0` Sun · Weekly review (30 min): fill in row 1 of the scorecard ‖ light: Fill in the scorecard row (10 minutes)
 
 ### Week 02 · 3 to 9 Jan · Data foundations
 
-DSA focus: arrays, two pointers, sliding window, prefix sums.
+DSA focus: arrays, two pointers, sliding window, prefix sums. DDIA pairing: Ch 3 (Storage & Retrieval) and Ch 7 (Transactions & Isolation).
 
 - [ ] `w02-01` `dsa` `+8` Week · Morning DSA, Mon to Thu (log each problem in the scorecard)
-- [ ] `w02-02` `concept` `+2` Mon · [Data Modeling](https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling). Why: when does denormalizing pay off, and what does it cost on every write? ‖ light: Read it and write your why-note in three lines
+- [ ] `w02-02` `concept` `+2` Mon · [Data Modeling](https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling): normalization (3NF) vs denormalization, access-pattern-driven schemas, and soft-delete / audit columns. Why: when does denormalizing pay off, and what does it cost on every write? ‖ light: Read it and write your why-note in three lines
 - [ ] `w02-03` `concept` `+2` Tue · [Database Indexing](https://www.hellointerview.com/learn/system-design/core-concepts/db-indexing). Why: why does an index speed reads but slow writes, and why does an LSM tree favour writes? ‖ light: Watch the first video and answer the why-question in two lines
 - [ ] `w02-04` `infra` `+2` Wed · Docker basics (images, layers, containers, volumes). Build and run a small Go container. Why: why does layer order in a Dockerfile change build time? ‖ light: Watch the first video; build the container on Thursday night
 - [ ] `w02-05` `concept` `+2` Thu · [PostgreSQL deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/postgres). Why: two transfers debit the same account at once under READ COMMITTED. What goes wrong, and would you fix it with SELECT FOR UPDATE, an atomic UPDATE, or SERIALIZABLE?
@@ -803,32 +803,35 @@ DSA focus: arrays, two pointers, sliding window, prefix sums.
 - [ ] `w02-07` `rest` `+0` Fri · Fri to Sun: catch-up days, after New Year week. Anything still waiting goes here; if nothing is, rest
 - [ ] `w02-08` `concept` `+3` Thu · Isolation levels in full: name the anomaly each level allows (dirty read, non-repeatable read, phantom, lost update, write skew), then build a write skew that SERIALIZABLE stops and snapshot isolation does not, on a wallet with a minimum balance. Read [Decoding isolation, the I in ACID](https://arpitbhayani.me/blogs/isolation) and [Why databases deadlock](https://arpitbhayani.me/blogs/database-deadlocks) only after your own answer. Why: which anomaly does each isolation level still allow, and how can two correct transactions on a wallet with a minimum balance both commit and still break the rule?
 - [ ] `w02-09` `concept` `+2` Fri · Raw LLM SDKs, structured outputs and tool calling (OpenAI, Anthropic or Gemini SDK — no heavy framework yet). Build one typed extraction and one function-calling loop from scratch. Why: why should you master raw SDK structured outputs and tool calling before reaching for an agent framework?
+- [ ] `w02-10` `lld` `+8` Sat · Timed 90 min (or untimed warm-up); asked at Atlassian / Razorpay: a thread-safe Rate Limiter in Java with pluggable Token Bucket and Sliding Window Log/Counter strategies (Strategy pattern), per-client `ConcurrentHashMap` state, injected `Clock` for deterministic unit tests, and a multithreaded burst test
 
 ### Week 03 · 10 to 16 Jan · Partitioning
 
-DSA focus: binary search (including on the answer), heaps, intervals.
+DSA focus: binary search (including on the answer), heaps, intervals. DDIA pairing: Ch 6 (Partitioning & Sharding).
 
 - [ ] `w03-01` `rest` `+0` Mon · Mon to Wed: a lighter start. Use the evenings for anything still waiting from the first two weeks, or rest
 - [ ] `w03-02` `dsa` `+4` Week · Morning DSA, Thu and Fri
-- [ ] `w03-03` `concept` `+2` Thu · [Sharding](https://www.hellointerview.com/learn/system-design/core-concepts/sharding) and [Consistent Hashing](https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing). Why: why does hash(key) mod N break when you add a server?
+- [ ] `w03-03` `concept` `+2` Thu · [Sharding](https://www.hellointerview.com/learn/system-design/core-concepts/sharding) and [Consistent Hashing](https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing): range vs hash sharding, shard-key selection, hot-key skew, and virtual nodes. Why: why does hash(key) mod N break when you add a server?
 - [ ] `w03-04` `maths` `+3` Thu · You add the (N+1)th node to a consistent-hash ring. What fraction of the keys move? Why do virtual nodes even out the load? ‖ check: about 1/(N+1) of the keys; virtual nodes make each server own many small arcs, so its load averages out
 - [ ] `w03-05` `design` `+10` Sat · [Rate Limiter](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter), full loop
-- [ ] `w03-06` `lld` `+8` Sat · Splitwise (untimed)
+- [ ] `w03-06` `lld` `+8` Sat · Splitwise in Java (untimed): groups, equal/exact/percentage expense splits (Strategy pattern), net balance ledger with validation, debt-simplification greedy heap algorithm, and unit tests covering rounding remainders and settled balances
 - [ ] `w03-07` `boss` `+5` Sun · Boss problem
 - [ ] `w03-08` `capstone` `+8` Sun · Write the capstone design doc: the checkout flow, the order and stock states, the six forces and decision cards; scaffold the Go service and Postgres with Docker Compose
 - [ ] `w03-09` `redraw` `+3` Sun · Redraw: Bitly
 - [ ] `w03-10` `review` `+0` Sun · Weekly review
 - [ ] `w03-11` `paper` `+2` Fri · Paper: [Designing Access Methods, the RUM Conjecture](https://openproceedings.org/2016/conf/edbt/paper-12.pdf). Before reading, write your own answer to why an index speeds reads and slows writes; then check it against where the paper puts the B-tree, the LSM tree and the Bloom filter
 - [ ] `w03-12` `maths` `+1` Week · Bonus equation: how many virtual nodes give a 5% load spread
+- [ ] `w03-13` `concept` `+3` Wed · Zero-downtime database migrations (Expand-Contract): you have 500M rows in Postgres at 10k writes/s and must split a column and move a table without downtime. Derive the 4 phases (expand schema, dual-write, throttled backfill + parity check, cutover + contract) before reading Stripe's [Online migrations at scale](https://stripe.com/blog/online-migrations), Martin Fowler's [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), Prisma's [Expand and contract guide](https://www.prisma.io/dataguide/types/relational/expand-and-contract-pattern), and GitHub's [gh-ost](https://github.com/github/gh-ost). Why: why do online migrations require expand, dual-write, throttled backfill, shadow-read verification and contract instead of one ALTER TABLE?
+- [ ] `w03-14` `mock` `+10` Sun · Mock #0 (Warm-up, 45 min): deliver Bitly or Rate Limiter out loud on Excalidraw with a peer or timed voice recording — enforce 5m scoping, 15m HLD, 20m deep dives, 5m wrap-up, then critique where you ran long
 
 ### Week 04 · 17 to 23 Jan · Caching and contention
 
-DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find).
+DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find). DDIA pairing: Ch 7 (Transactions & Concurrency Control).
 
 - [ ] `w04-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w04-02` `concept` `+2` Mon · [Caching](https://www.hellointerview.com/learn/system-design/core-concepts/caching). Why: cache-aside vs write-through: what goes stale in each, and for how long?
+- [ ] `w04-02` `concept` `+2` Mon · [Caching](https://www.hellointerview.com/learn/system-design/core-concepts/caching): cache-aside, write-through, write-behind, eviction policies (LRU/LFU/FIFO), TTL jitter, and cache stampede prevention. Why: cache-aside vs write-through: what goes stale in each, and for how long?
 - [ ] `w04-03` `concept` `+2` Tue · [Redis deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/redis). Why: why is single-threaded Redis so fast, and when does that become a weakness?
-- [ ] `w04-04` `infra` `+2` Wed · Compose, multi-stage builds, small images. Containerise the capstone
+- [ ] `w04-04` `infra` `+2` Wed · Docker Compose, multi-stage builds, small images and container healthchecks. Containerise the capstone Go binary into a minimal runtime image with a non-root user and Postgres healthcheck. Why: why does a multi-stage build shrink image size and attack surface compared to shipping the build toolchain?
 - [ ] `w04-05` `concept` `+2` Thu · [Dealing with Contention](https://www.hellointerview.com/learn/system-design/patterns/dealing-with-contention). Why: optimistic or pessimistic locking: which fits a seat booking, and which fits a wallet debit?
 - [ ] `w04-06` `maths` `+3` Thu · Little's law, L = λW. At 2,000 requests per second and 50 ms each, how many requests are in flight? How many database connections do you need? ‖ check: 100 in flight. Connections are λ times the time each request actually spends in the database, not 50 ms, so far fewer
 - [ ] `w04-07` `design` `+10` Sat · [Ticketmaster](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster), full loop
@@ -843,31 +846,32 @@ DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find).
 
 ### Week 05 · 24 to 30 Jan · Events, async, checkpoint
 
-DSA focus: DP (1D and 2D, knapsack, LIS, interval DP).
+DSA focus: DP (1D and 2D, knapsack, LIS, interval DP). DDIA pairing: Ch 11 (Stream Processing & Outbox/CDC).
 
 - [ ] `w05-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w05-02` `concept` `+2` Mon · [Kafka deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/kafka). Why: why is order guaranteed only within a partition, and what partition key would you pick for payments?
 - [ ] `w05-03` `concept` `+2` Tue · [Multi-step Processes](https://www.hellointerview.com/learn/system-design/patterns/multi-step-processes) and [Change Data Capture](https://www.hellointerview.com/learn/system-design/deep-dives/change-data-capture). Why: why can't you write to Postgres and publish to Kafka as one step, and how does the outbox fix it?
-- [ ] `w05-04` `infra` `+2` Wed · AWS IAM, regions and AZs, VPC basics. Set a billing alarm before anything else
-- [ ] `w05-05` `concept` `+2` Thu · [Handling Large Blobs](https://www.hellointerview.com/learn/system-design/patterns/large-blobs). Why: what load do presigned URLs take off your servers?
+- [ ] `w05-04` `infra` `+2` Wed · AWS IAM least-privilege roles & policies, regions and AZs, VPC public vs private subnets, Internet Gateway vs NAT Gateway, and security groups. Set a billing alarm before anything else. Why: why should databases and worker services sit in private subnets instead of public subnets even when protected by security groups?
+- [ ] `w05-05` `concept` `+2` Thu · [Handling Large Blobs](https://www.hellointerview.com/learn/system-design/patterns/large-blobs): presigned URLs, multipart uploads, chunk deduplication, CDN signed URLs, and separating metadata from bytes. Why: what load do presigned URLs take off your servers?
 - [ ] `w05-06` `maths` `+3` Thu · How much downtime a year do 99.9% and 99.99% availability allow? What do two dependencies in series at 99.9% each give? Why does every extra dependency cost you? ‖ check: about 8.8 hours and 53 minutes; about 99.8% in series, because availabilities multiply
 - [ ] `w05-07` `design` `+10` Sat · [Dropbox](https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox), full loop
 - [ ] `w05-08` `lld` `+8` Sat · Timed 90 min; asked at PhonePe: a to-do manager with add, update, remove, and analytics on completed and overdue tasks, with unit tests
-- [ ] `w05-09` `capstone` `+4` Sun · Add Kafka and Redis to Compose (1 hour)
+- [ ] `w05-09` `capstone` `+4` Sun · Add Kafka (topics `orders.created`, `payments.results`, `orders.dlq`) and Redis (with AOF persistence) to Docker Compose, plus a smoke test verifying produce/consume and cache round-trip (1 hour)
 - [ ] `w05-10` `redraw` `+3` Sun · Redraw: Ticketmaster
 - [ ] `w05-11` `review` `+0` Sun · Checkpoint: look at five weeks of scorecard rows. Is the loop working? Decide on Hello Interview Premium
 - [ ] `w05-12` `paper` `+2` Fri · Paper: [Kora, Kafka as a multi-tenant cloud service](https://vldb.org/pvldb/vol16/p3822-povzner.pdf). One decision card on why cells cut the load from 73% to 53%, and what a tenant loses by living in one
 - [ ] `w05-13` `maths` `+1` Week · Bonus equation: how many Kafka partitions
-- [ ] `w05-14` `concept` `+2` Thu · Hybrid RAG and reranking: chunking strategies, BM25 keyword search plus dense vectors, Reciprocal Rank Fusion, cross-encoder reranking and citation grounding. Why: why does pure vector similarity fail on exact IDs, error codes and domain jargon, and how do hybrid search plus reranking fix it?
+- [ ] `w05-14` `concept` `+2` Thu · Hybrid RAG and reranking: chunking strategies, BM25 keyword search plus dense vectors, Reciprocal Rank Fusion, cross-encoder reranking, citation grounding, and multi-tenant ACL **pre-filtering vs post-filtering** (never leak unauthorized chunks). Read Anthropic's [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval). Why: why does pure vector similarity fail on exact IDs, error codes and domain jargon, and why must ACL permission filtering run before top-k truncation or reranking?
+- [ ] `w05-15` `mock` `+10` Sun · Mock #1 (Checkpoint, 45 min): deliver Ticketmaster or Dropbox out loud with a peer on Aced, Codemia or Practick, including one mid-interview constraint shift
 
 ### Week 06 · 31 Jan to 6 Feb · Payments, your home turf
 
-DSA focus: trees, tries, monotonic stack and queue. From this week, alternate contests with a 75-minute mock online assessment.
+DSA focus: trees, tries, monotonic stack and queue. DDIA pairing: Ch 7 (Transactions) and Ch 9 (Consistency & Consensus). From this week, alternate contests with a 75-minute mock online assessment.
 
 - [ ] `w06-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w06-02` `concept` `+2` Mon · [CAP Theorem](https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem), then PACELC. Why: during a network partition, what does a payment system give up, and why?
 - [ ] `w06-03` `concept` `+2` Tue · [Temporal deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/temporal). Why: what does a workflow engine give you that a hand-written saga over Kafka doesn't?
-- [ ] `w06-04` `infra` `+2` Wed · EC2, ECR, ECS/Fargate, ALB
+- [ ] `w06-04` `infra` `+2` Wed · EC2, ECR (immutable image tags & vulnerability scans), ECS/Fargate task definitions & autoscaling, and ALB target groups, healthchecks & SIGTERM connection draining. Why: why does graceful connection draining on SIGTERM prevent 502 errors during rolling ECS/Fargate deploys?
 - [ ] `w06-05` `design2` `+4` Thu · Second design (pick one; 20 min cold, then read, then 1 decision card): a UPI payment flow you derive yourself (state machine, bank callbacks, timeouts), or [Local Delivery Service](https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff)
 - [ ] `w06-06` `maths` `+3` Thu · 5 layers of services each make up to 3 attempts. In the worst case, how many calls reach the bottom service from one user request? Why do retry budgets and jitter exist? ‖ check: 3^5 = 243. Budgets cap retries as a fraction of traffic; jitter stops clients retrying in lockstep
 - [ ] `w06-07` `design` `+10` Sat · [Payment System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/payment-system) (Premium), or derive a payment gateway like Razorpay yourself
@@ -881,15 +885,16 @@ DSA focus: trees, tries, monotonic stack and queue. From this week, alternate co
 - [ ] `w06-15` `concept` `+3` Mon · Circuit breakers and bulkheads: your payment provider starts taking 30 s instead of 200 ms. Trace exactly how your service dies, then show what a timeout, a retry cap, a circuit breaker and a bulkhead would each save, and what each costs you. Then read [Martin Fowler on circuit breakers](https://martinfowler.com/bliki/CircuitBreaker.html) and AWS on [timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/). Why: when a payment provider slows from 200 ms to 30 s, how does your own service die, and which of a timeout, a retry cap, a circuit breaker and a bulkhead stops it?
 - [ ] `w06-16` `paper` `+4` Fri · ★ Paper: [Spanner](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf). All three passes. Redraw TrueTime from memory and explain external consistency out loud in 5 minutes. Note what two-phase commit costs as participants grow
 - [ ] `w06-17` `maths` `+1` Week · Bonus equation: Spanner's commit wait and the hot-row ceiling (check the lock claim in the paper)
+- [ ] `w06-18` `concept` `+3` Wed · AuthN/AuthZ and Fintech PCI-DSS security: design OAuth2 Authorization Code + PKCE, short-lived JWT access tokens + rotating refresh tokens with revocation, RBAC vs ReBAC (Google Zanzibar), and a PCI-DSS card vault using tokenization + KMS envelope encryption so your app servers stay out of CDE scope. Read [OAuth 2.0](https://oauth.net/2/), [RFC 9700](https://datatracker.ietf.org/doc/html/rfc9700), [OpenFGA concepts](https://www.openfga.dev/docs/concepts), [Stripe PCI Compliance](https://stripe.com/guides/pci-compliance) and [AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html). Why: why can't stateless JWTs alone handle instant session revocation, and how does card tokenization keep your checkout backend out of full PCI-DSS scope?
 
 ### Week 07 · 7 to 13 Feb · Scaling reads and writes
 
-DSA focus: mixed timed sets, 1 hard.
+DSA focus: mixed timed sets, 1 hard. DDIA pairing: Ch 5 (Replication) and Ch 6 (Partitioning & Hot Keys).
 
 - [ ] `w07-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w07-02` `concept` `+2` Mon · [Scaling Reads](https://www.hellointerview.com/learn/system-design/patterns/scaling-reads). Why: why do read replicas break "read your own writes", and how do you fix it?
+- [ ] `w07-02` `concept` `+2` Mon · [Scaling Reads](https://www.hellointerview.com/learn/system-design/patterns/scaling-reads): read replicas, replication lag, session/sticky-primary routing, covering indexes, and materialized views. Why: why do read replicas break "read your own writes", and how do you fix it?
 - [ ] `w07-03` `concept` `+2` Tue · [Scaling Writes](https://www.hellointerview.com/learn/system-design/patterns/scaling-writes). Why: what makes a partition key bad, and what does a hot partition look like in production?
-- [ ] `w07-04` `infra` `+2` Wed · RDS, S3, SQS and SNS, CloudWatch
+- [ ] `w07-04` `infra` `+2` Wed · RDS Multi-AZ standby vs read replicas, S3 storage classes & lifecycle policies, SQS (visibility timeout, long polling, DLQ) vs SNS fan-out, and CloudWatch metrics, structured logs & alarms. Why: why does SQS need a visibility timeout longer than your consumer's worst-case processing time, and when should a message move to a DLQ?
 - [ ] `w07-05` `design2` `+4` Thu · Second design: [Online Auction](https://www.hellointerview.com/learn/system-design/problem-breakdowns/online-auction) or [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler), or an S3-like blob store you derive (multipart upload, a metadata service, erasure coding)
 - [ ] `w07-06` `maths` `+3` Thu · With N = 3 replicas, why does R + W > N guarantee a read sees the latest write? ‖ check: any read set of R and write set of W must overlap in at least R + W − N replicas, and that is at least one when R + W > N
 - [ ] `w07-07` `design` `+10` Sat · [Flash Sale](https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale) (Premium) or derive it yourself; then read [Shopify inventory reservations](https://www.hellointerview.com/learn/system-design/in-the-wild/shopify-inventory-reservations)
@@ -903,21 +908,22 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w07-15` `concept` `+3` Wed · Hot shards, three ways: one merchant is 40% of your writes. Fix it by splitting the key, by isolating the tenant and by shuffle sharding, and cost each in query complexity. Then read AWS on [shuffle sharding](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding). Why: if one merchant is 40% of your writes, what do key splitting, tenant isolation and shuffle sharding each fix, and what does each cost your queries?
 - [ ] `w07-16` `paper` `+4` Fri · ★ Paper: [Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). All three passes. Then one page: where Dynamo and Spanner disagree, and which one a wallet balance needs
 - [ ] `w07-17` `maths` `+1` Week · Bonus equation: shuffle-sharding combinations and blast radius
+- [ ] `w07-18` `concept` `+3` Thu · Multi-region active-active, data residency (RBI/GDPR) and conflict resolution: compare active-passive vs active-active failover, pin regional writes for residency laws, and decide where Last-Write-Wins, CRDTs or multi-region consensus (Spanner/DSQL) fit. Read [CRDT.tech](https://crdt.tech/), AWS Builders' Library on [static stability](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) and [avoiding fallback](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/), and Martin Fowler's [Patterns of Distributed Systems](https://martinfowler.com/articles/patterns-of-distributed-systems/). Why: why can a collaborative counter or shopping cart use CRDTs across active-active regions while a wallet ledger cannot?
 
 ### Week 08 · 14 to 20 Feb · Real-time
 
-DSA focus: mixed timed sets, 1 hard.
+DSA focus: mixed timed sets, 1 hard. DDIA pairing: Ch 8 (The Trouble with Distributed Systems) and Ch 9 (Consensus & Fencing).
 
 - [ ] `w08-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w08-02` `concept` `+2` Mon · [Real-time Updates](https://www.hellointerview.com/learn/system-design/patterns/realtime-updates). Why: polling, server-sent events or WebSockets: what does each cost the server per connected user?
 - [ ] `w08-03` `concept` `+2` Tue · [API Gateway deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/api-gateway). Why: what belongs in the gateway (auth, rate limits), and what must stay inside services?
-- [ ] `w08-04` `infra` `+2` Wed · Kubernetes architecture: pods, deployments, services. Run kind locally
+- [ ] `w08-04` `infra` `+2` Wed · Kubernetes architecture: control plane (`apiserver`, `etcd`, `scheduler`, controller manager), nodes, Pods, Deployments and Services (ClusterIP/NodePort/LoadBalancer). Run `kind` locally. Why: why does Kubernetes store all cluster state in `etcd` and make every controller reconcile desired vs actual state asynchronously?
 - [ ] `w08-05` `design2` `+4` Thu · Second design: [FB Live Comments](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-live-comments) or [LeetCode](https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode), or an online/offline indicator you derive (heartbeats, TTLs, and a million writes a second you must find a way not to make)
 - [ ] `w08-06` `maths` `+3` Thu · A Bloom filter holds 1 million items at a 1% false-positive rate. Derive the bits per item and the total size from the false-positive formula ‖ check: about 9.6 bits per item, so about 1.2 MB; the best number of hash functions, (m/n) ln 2, is about 7
 - [ ] `w08-07` `design` `+10` Sat · [WhatsApp](https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp), full loop
-- [ ] `w08-08` `lld` `+8` Sat · Timed 90 min; asked at Flipkart: an in-memory task scheduler
+- [ ] `w08-08` `lld` `+8` Sat · Timed 90 min; asked at Flipkart: an in-memory Task Scheduler in Java supporting one-time and recurring jobs (fixed-delay/cron), a `PriorityBlockingQueue` + worker thread pool, task cancellation, retry with backoff, and multithreaded unit tests
 - [ ] `w08-09` `capstone` `+8` Sun · Handle the provider's webhooks (signature check, dedupe, out-of-order events) and send your own signed, retried webhooks to the store; add the reconciliation job for orders, payments and stock
-- [ ] `w08-10` `mock` `+10` Sun · Mock #1 with a peer
+- [ ] `w08-10` `mock` `+10` Sun · Mock #2 with a peer
 - [ ] `w08-11` `redraw` `+6` Sun · Redraw: your week 7 design, Dropbox
 - [ ] `w08-12` `ai` `+2` Week · AI-fluency rep (Taste & Simplification): let AI propose a solution, then delete every unnecessary abstraction or dependency until only the simplest maintainable design survives
 - [ ] `w08-13` `review` `+0` Sun · Weekly review
@@ -934,12 +940,12 @@ DSA focus: mixed timed sets, 1 hard.
 
 - [ ] `w09-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w09-02` `concept` `+2` Mon · [Vector Databases](https://www.hellointerview.com/learn/system-design/deep-dives/vector-databases). Why: why can't a B-tree do similarity search, and what does approximate nearest-neighbour search trade away?
-- [ ] `w09-03` `concept` `+2` Tue · LLM systems — workflows versus agents, ReAct and the Model Context Protocol (MCP) (plus RAG and agent tool calls): read Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and the [MCP introduction](https://modelcontextprotocol.io/introduction). Write decision cards for where your UCP middleware draws the line on what an agent may do, plus a 15-minute drill on LLM basics (tokens, temperature, top-p, top-k). Why: when should you build a deterministic workflow instead of an autonomous agent loop, and what problem does MCP solve for tool integrations?
-- [ ] `w09-04` `infra` `+2` Wed · Ingress, ConfigMaps and Secrets, probes, HPA
+- [ ] `w09-03` `concept` `+2` Tue · LLM systems — workflows versus agents, ReAct and the Model Context Protocol (MCP) (plus RAG and agent tool calls): read Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and the [MCP introduction](https://modelcontextprotocol.io/introduction). Write decision cards for where an agentic checkout service draws the hard deterministic boundary on what an AI agent may never execute autonomously (pricing, charging, refunds), plus a 15-minute drill on LLM basics (tokens, temperature, top-p, top-k). Why: when should you build a deterministic workflow instead of an autonomous agent loop, and what problem does MCP solve for tool integrations?
+- [ ] `w09-04` `infra` `+2` Wed · Kubernetes Ingress (TLS termination & path routing), ConfigMaps vs Secrets, liveness vs readiness vs startup probes, and Horizontal Pod Autoscaler (HPA). Why: why can a misconfigured liveness probe that checks a downstream database trigger a cascading restart outage while a readiness probe only stops routing traffic?
 - [ ] `w09-05` `design2` `+4` Thu · Second design: [Notification System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system) or [Job Scheduler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler) (both Premium; otherwise [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler), a deep research agent at scale, an Enterprise Hybrid RAG Assistant, or an LLM Gateway and Semantic Cache you derive)
 - [ ] `w09-06` `maths` `+3` Thu · A request fans out to 100 servers, each slow 1% of the time. What is the chance at least one is slow? Why does p99 matter more than the average? ‖ check: 1 − 0.99^100, about 63%
-- [ ] `w09-07` `design` `+10` Sat · [ChatGPT](https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt) (Premium), or derive an agentic checkout gateway from your UCP work
-- [ ] `w09-08` `lld` `+8` Sat · Timed 90 min: movie ticket booking with seat locking
+- [ ] `w09-07` `design` `+10` Sat · [ChatGPT](https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt) (Premium), or derive an Agentic checkout gateway yourself (MCP tool permissions, human-in-the-loop approval thresholds, idempotent payment intents)
+- [ ] `w09-08` `lld` `+8` Sat · Timed 90 min: Movie Ticket Booking (BookMyShow) in Java with seat-map layout, a 5-minute TTL `SeatLockProvider`, booking state machine, and a concurrent `ExecutorService` test proving two users cannot book the same seat
 - [ ] `w09-09` `boss` `+5` Sun · Boss problem
 - [ ] `w09-10` `capstone` `+8` Sun · OpenTelemetry traces across deterministic and LLM steps, Prometheus and Grafana; expose a read-only MCP tool server for order/quote status; deploy on kind, then a short cloud session; tear it down afterwards
 - [ ] `w09-11` `redraw` `+6` Sun · Redraw: WhatsApp, your week 6 design
@@ -948,40 +954,40 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w09-14` `infra` `+3` Wed · Load balancers that are not a single point of failure: your ALB is the single point of failure; remove it. Derive the layers from DNS down (anycast, a virtual IP with failover, health checks, then the balancing algorithm) and justify least-connections over round-robin for a payment API with variable latency. It pairs with tonight's Ingress task. Why: what balances the load balancer, and why does least-connections beat round-robin when request times vary?
 - [ ] `w09-15` `paper` `+2` Fri · Paper: [vLLM and PagedAttention](https://arxiv.org/abs/2309.06180). One decision card: which operating-system idea did they borrow, and what does it save? Then use it to answer why one LLM request can cost 100 times another
 - [ ] `w09-16` `maths` `+1` Week · Bonus equation: hedged requests and the tail
-- [ ] `w09-17` `concept` `+2` Mon · Probabilistic engineering — evals and LLMOps observability: deterministic assertions versus LLM-as-a-Judge, golden datasets, RAGAS/DeepEval faithfulness and recall, and tracing latency and token cost in Langfuse or LangSmith. Why: why do manual "vibe checks" fail in production AI systems, and how do offline golden evals plus online tracing catch silent drift?
+- [ ] `w09-17` `concept` `+2` Mon · Probabilistic engineering — evals, guardrails and LLMOps observability: deterministic assertions versus LLM-as-a-Judge, golden datasets, parallel input/output guardrails & prompt-injection defense ([OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/)), faithfulness and recall metrics ([RAGAS](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) / [DeepEval](https://docs.confident-ai.com/docs/getting-started)), and tracing latency and token cost in [Langfuse](https://langfuse.com/docs/evaluation/overview). Why: why do manual "vibe checks" fail in production AI systems, and how do offline golden evals plus parallel guardrails and online tracing catch silent drift and prompt injection?
 
 ### Week 10 · 28 Feb to 6 Mar · Feeds, search, first applications
 
-DSA focus: interview format, 2 problems in 45 min, out loud.
+DSA focus: interview format, 2 problems in 45 min, out loud. DDIA pairing: Ch 10 (Batch Processing) and Ch 3 (Inverted Indexes).
 
 - [ ] `w10-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w10-02` `concept` `+2` Mon · [Elasticsearch deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/elasticsearch). Why: why is search a separate system from your main database, and how do the two stay in sync?
 - [ ] `w10-03` `concept` `+2` Tue · [Managing Long Running Tasks](https://www.hellointerview.com/learn/system-design/patterns/long-running-tasks). Why: why return 202 Accepted with a job ID instead of holding the connection open?
-- [ ] `w10-04` `infra` `+2` Wed · Helm, rolling deploys, debugging pods (logs, describe, events)
+- [ ] `w10-04` `infra` `+2` Wed · Helm charts (`values.yaml`, templating, `helm rollback`), rolling update strategies (`maxSurge` / `maxUnavailable`), and debugging `CrashLoopBackOff` / `OOMKilled` via `kubectl logs`, `describe` and `events`. Why: why do `maxSurge` and `maxUnavailable` let a rolling deploy keep serving traffic while replacing pods, and when must a rollback be immediate?
 - [ ] `w10-05` `design2` `+4` Thu · Second design: [FB Post Search](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search) or a payout system you derive (merchant payouts, bank failures, retries), or a recommendation engine you derive (candidates first, then ranking)
 - [ ] `w10-06` `maths` `+3` Thu · In a simple queue, how does time in the system grow with utilisation? What is the multiplier going from 80% to 95% busy? Why do you never run a payment service near 100%? ‖ check: it grows like 1/(1 − utilisation), so from 5 times to 20 times the service time, a multiplier of 4
 - [ ] `w10-07` `design` `+10` Sat · [FB News Feed](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed), full loop
 - [ ] `w10-08` `lld` `+8` Sat · Timed 90 min; asked at Razorpay: an in-memory relational database with tables, insert, update, delete, primary keys, indexes and column constraints
 - [ ] `w10-09` `capstone` `+8` Sun · k6 load test, including a flash sale where many buyers chase the last items; write up the bottleneck you found, how you fixed it, and that nothing oversold
-- [ ] `w10-10` `mock` `+10` Sun · Mock #2
+- [ ] `w10-10` `mock` `+10` Sun · Mock #3
 - [ ] `w10-11` `career` `+4` Week · Apply to 3 to 5 practice companies; ask each recruiter for the AI policy per round
-- [ ] `w10-12` `story` `+4` Week · Prepare a 10-minute architecture walkthrough of your Tapestry cart and checkout work (diagram, traffic, failures, what you'd change)
+- [ ] `w10-12` `story` `+4` Week · Prepare a 10-minute whiteboard architecture walkthrough of your Capstone checkout system (diagram, k6 load-test bottleneck found and fixed, failure-injection results, and what you'd redesign at 10x traffic)
 - [ ] `w10-13` `redraw` `+6` Sun · Redraw: your week 9 design, your week 7 design
-- [ ] `w10-14` `ai` `+2` Week · AI-fluency rep (Workplace Leverage): pick one repetitive bottleneck in your day job and prototype a guardrailed MCP tool or automated eval check for it
+- [ ] `w10-14` `ai` `+2` Week · AI-fluency rep (Guardrailed Tooling): add a read-only MCP diagnostic tool (order trace and payment-state inspector) with strict schema validation and an automated eval check to your Capstone
 - [ ] `w10-15` `review` `+0` Sun · Weekly review
 - [ ] `w10-16` `boss` `+5` Sun · Boss problem
 - [ ] `w10-17` `paper` `+2` Fri · Paper: [Understanding Inverse Document Frequency](https://www.staff.city.ac.uk/~sbrp622/idfpapers/Robertson_idf_JDoc.pdf). Before reading, derive why a rare term should weigh more; then see which of the paper's arguments Robertson accepts and which he rejects
 - [ ] `w10-18` `maths` `+1` Week · Bonus equation: Kingman's formula, and why service-time variance matters
-- [ ] `w10-19` `concept` `+2` Wed · Inference economics: prefill versus decode (TTFT vs TPOT), KV-cache memory growth, continuous batching, quantization, semantic caching and model routing. Why: why is LLM prefill compute-bound while decode is memory-bandwidth-bound, and how does KV-cache size cap concurrent requests?
+- [ ] `w10-19` `concept` `+2` Wed · Inference economics: prefill versus decode (TTFT vs TPOT), KV-cache memory growth & roofline ridge point, continuous batching, quantization (FP8/INT4), **speculative decoding** ([Hugging Face Assisted Generation](https://huggingface.co/blog/assisted-generation)), semantic caching, and **model routing/cascading** (cheap classifier → frontier fallback via [LiteLLM](https://docs.litellm.ai/docs/)). Why: why is LLM prefill compute-bound while decode is memory-bandwidth-bound, and how do speculative decoding and model cascading cut both latency and cost per request?
 
 ### Week 11 · 7 to 13 Mar · Streams and counting
 
-DSA focus: interview format.
+DSA focus: interview format. DDIA pairing: Ch 11 (Stream Processing, Event Time & Watermarks).
 
 - [ ] `w11-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w11-02` `concept` `+2` Mon · [Flink deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/flink). Why: why does stream processing need watermarks, and what happens to late events?
 - [ ] `w11-03` `concept` `+2` Tue · [Data Structures for Big Data](https://www.hellointerview.com/learn/system-design/deep-dives/data-structures-for-big-data). Why: what do HyperLogLog and count-min sketch give up, and why is it worth it?
-- [ ] `w11-04` `infra` `+2` Wed · CI/CD with GitHub Actions (build, test, push the image, deploy)
+- [ ] `w11-04` `infra` `+2` Wed · CI/CD with GitHub Actions: lint, `go test -race`, Docker Buildx layer caching, push immutable SHA tags, and gated deploy with rollback. Why: why should CI run race detection and pin immutable image SHA tags instead of overwriting `:latest`?
 - [ ] `w11-05` `design2` `+4` Thu · Second design: [YouTube Top K](https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k), a real-time fraud detection system you derive (rules plus model scoring inside the payment's latency budget), or an Autonomous Code and PR Reviewer you derive
 - [ ] `w11-06` `maths` `+3` Thu · A count-min sketch with width e/ε and depth ln(1/δ) overestimates by at most εN with probability 1 − δ. Size one for ε = 0.1% and δ = 1% ‖ check: width about 2,718, depth about 4.6 so 5, so about 13,600 counters
 - [ ] `w11-07` `design` `+10` Sat · [Ad Click Aggregator](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator), then read [Razorpay's anomaly detection on Amazon MSK](https://aws.amazon.com/blogs/big-data/how-razorpay-built-real-time-anomaly-detection-with-amazon-msk/)
@@ -998,7 +1004,7 @@ DSA focus: interview format.
 
 ### Week 12 · 14 to 20 Mar · Geo and wrap-up
 
-DSA focus: interview format.
+DSA focus: interview format. DDIA pairing: Ch 3 (Storage Engine Internals — LSM Trees & B+ Trees).
 
 - [ ] `w12-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w12-02` `concept` `+2` Mon · [Proximity Search](https://www.hellointerview.com/learn/system-design/deep-dives/proximity-search). Why: geohash or quadtree: which adapts better to a dense city next to empty countryside?
@@ -1007,8 +1013,8 @@ DSA focus: interview format.
 - [ ] `w12-05` `design2` `+4` Thu · Second design: a stock order system with a 10 ms budget (asked at Groww), a reconciliation and merchant settlement engine, or [Robinhood](https://www.hellointerview.com/learn/system-design/problem-breakdowns/robinhood)
 - [ ] `w12-06` `maths` `+3` Thu · How much does each extra geohash character shrink a cell? Roughly how big is a 6-character cell? Why pick the precision from the search radius? ‖ check: each character divides a cell by 32; 6 characters is roughly 1.2 km by 0.6 km
 - [ ] `w12-07` `design` `+10` Sat · [Uber](https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber), full loop
-- [ ] `w12-08` `lld` `+8` Sat · Redo your weakest machine-coding problem, timed
-- [ ] `w12-09` `capstone` `+8` Sun · README, architecture diagram, failure-injection results, and a blog post on your site
+- [ ] `w12-08` `lld` `+8` Sat · Redo your weakest machine-coding problem timed (90 min): clean model/service/repository separation, thread-safety proof, extensible Strategy/Decorator hook, and unit tests passing on the first run
+- [ ] `w12-09` `capstone` `+8` Sun · Capstone README, architecture diagram, k6 latency & oversell numbers, failure-injection results table, and a published engineering blog post covering the 3 hardest trade-offs
 - [ ] `w12-10` `read` `+2` Week · Build a one-page cheat sheet of every concept, from your own notes
 - [ ] `w12-11` `mock` `+20` Week · Two mocks this week
 - [ ] `w12-12` `career` `+2` Week · Build your target list of Indian fintech companies
@@ -1024,7 +1030,7 @@ DSA focus: interview format.
 - [ ] `w13-02` `mock` `+10` Sat · Derive a wallet with a double-entry ledger as a full 45-minute mock with a partner
 - [ ] `w13-03` `mock` `+20` Week · Redo your 2 weakest designs from the scorecard as mocks
 - [ ] `w13-04` `redraw` `+6` Sun · Redraw: Uber, FB News Feed
-- [ ] `w13-05` `career` `+2` Week · Resume: lead with the UCP story and the capstone
+- [ ] `w13-05` `career` `+2` Week · Resume: lead with your Capstone checkout system (k6 latency/oversell metrics, failure-injection CI, OTel + MCP) and quantified engineering outcomes
 - [ ] `w13-06` `career` `+2` Week · Ask for referrals at your target companies; research pay bands and know your number
 - [ ] `w13-07` `review` `+0` Sun · Go through the readiness checklist
 - [ ] `w13-08` `career` `+0` Sun · Target applications go out from Sun 28 Mar
@@ -1086,7 +1092,7 @@ Flow: Client → Order API (Go) → Inventory service (reserves stock with a TTL
 ## Mocks, stories and applying
 <!-- surface: weeks.interview -->
 
-Mocks: 1 in week 8, 1 in week 10, then 2 a week until the applications go out.
+Mocks: 1 in week 3 (warm-up), 1 in week 5 (checkpoint), 1 in week 8, 1 in week 10, then 2 a week until the applications go out.
 
 - Peer mocks on [Aced, formerly Exponent](https://www.tryexponent.com/practice) (hosts Pramp; free monthly credits)
 - Peer matching on [Codemia](https://codemia.io/) and [Practick](https://practick.io/) (free)
@@ -1095,12 +1101,12 @@ Mocks: 1 in week 8, 1 in week 10, then 2 a week until the applications go out.
 
 STAR stories (week 11):
 
-1. The Adyen payment integration
-2. A cart or checkout bug or performance issue you fixed
-3. The UCP middleware design (from your week 1 doc)
-4. A production incident and what you changed afterwards
-5. A trade-off or disagreement you handled
-6. Something you learned fast and shipped
+1. An end-to-end payment/idempotency reliability problem you designed and verified
+2. A concurrency or latency bottleneck you diagnosed with measurements and fixed
+3. The Architecture RFC & Capstone checkout design trade-offs (from Week 1 & Week 10)
+4. A failure-injection or production incident postmortem and the permanent guardrail you added
+5. A technical trade-off or disagreement resolved with data, benchmarks, or a prototype
+6. An ambiguous problem you framed, scoped cleanly, and shipped end-to-end
 
 Applying: practice companies in week 10 (ask for the AI policy per round). Target list in week 12 from Indian fintech: payments infrastructure such as Razorpay, PhonePe, Juspay and BillDesk, and consumer finance such as Groww, Zerodha, Upstox and CRED. Ask NIT Durgapur batchmates and former colleagues for referrals. Target applications go out from Sun 28 Mar. Research pay bands and know your number before the hiring manager round.
 
@@ -1138,7 +1144,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 # Part 5 · Design library
 <!-- surface: library.designs -->
 
-46 designs grouped by the lesson they teach. Never open a breakdown before your 45-minute cold attempt. Access: `free` and `premium` are Hello Interview breakdowns; `derive` means no breakdown exists.
+50 designs grouped by the lesson they teach. Never open a breakdown before your 45-minute cold attempt. Access: `free` and `premium` are Hello Interview breakdowns; `derive` means no breakdown exists.
 
 ### Foundations: read scaling, IDs, blobs, geo
 
@@ -1160,6 +1166,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 | flash-sale | Flash Sale | premium | Inventory contention under extreme spikes | How do you sell 10,000 units to a million people in one minute without overselling? | 7 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale |
 | online-auction | Online Auction | premium | Ordering concurrent bids | Two bids arrive at the same moment on different servers. Who wins, and how do you know? | Thu option 7 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/online-auction |
 | robinhood | Robinhood | premium | Orders against an external exchange | How do you show order status when the exchange, not you, is the source of truth? | Thu option 12 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/robinhood |
+| distributed-auth-zanzibar | Distributed Auth & Permissions (OAuth2 + Zanzibar) | derive | OAuth2 PKCE, short-lived JWT + rotating refresh revocation, ReBAC graph ACLs, Zookie freshness | How do you guarantee a revoked group permission takes effect immediately at millions of checks per second? | Extra | |
 
 ### Real-time and messaging
 
@@ -1169,6 +1176,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 | fb-live-comments | FB Live Comments | free | Real-time fan-out, server-sent events, pub/sub | When are server-sent events enough, and when do you need WebSockets? | Thu option 8 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-live-comments |
 | notification-system | Notification System | premium | Multi-channel delivery, retries, preferences | What happens to millions of queued messages when your SMS provider goes down? | Thu option 9 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system |
 | online-offline-indicator | Online/offline indicator | derive | Heartbeats, TTLs, read amplification, and the cost of a cheap-looking feature | A heartbeat every 10 s from 10 million users is a million writes a second. How do you avoid writing at all? | Thu option 8 | |
+| collaborative-editor-crdt | Collaborative Document Editor (OT vs. CRDTs) | derive | Operational Transformation vs CRDTs (Yjs/Automerge), WebSocket sync, cursor presence, offline merge | Two users edit the same paragraph offline and reconnect an hour later. How do both screens converge to the exact same document without losing keystrokes? | Extra | |
 
 ### Feeds and scaling reads
 
@@ -1185,6 +1193,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 | ad-click-aggregator | Ad Click Aggregator | free | Stream processing, dedupe, reconciliation | How do you count billions of clicks without double counting, and prove the totals to an advertiser? | 11 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator |
 | youtube-top-k | YouTube Top K | free | Streaming top-K, approximate counting | When is an approximate answer better than an exact one? | Thu option 11 | https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k |
 | metrics-monitoring | Metrics Monitoring | premium | Time series at very high write volume | Why don't metrics live in the same database as orders? | Extra | https://www.hellointerview.com/learn/system-design/problem-breakdowns/metrics-monitoring |
+| observability-silent-failure-triage | Observability, Tracing & Silent-Failure Triage | derive | SLI/SLO error budgets, distributed tracing (OpenTelemetry), tail-based sampling, isolating silent drops without 5xx alerts | Payment success rate silently drops 3% with zero HTTP 5xx spikes. How does your telemetry pipeline isolate the culprit in under 5 minutes? | Extra | |
 
 ### Async work and pipelines
 
@@ -1222,7 +1231,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 | --- | --- | --- | --- | --- | --- | --- |
 | payment-gateway-like-razorpay | Payment gateway like Razorpay | derive | Merchant API, routing to banks and UPI, callbacks, retries | Why does a gateway need its own payment state machine when the bank already has one? | 6 (if you skip Premium) | |
 | upi-payment-flow | UPI payment flow | derive | State machines, bank callbacks, timeouts, pending states | A UPI payment has been "pending" for 3 minutes. What do you show the user, and when do you decide? | Thu option 6 | |
-| agentic-checkout-gateway-your-ucp-work | Agentic checkout gateway (your UCP work) | derive | AI agents calling commerce and payment APIs safely | Which decisions must never be left to the AI agent? | 9 (if you skip Premium) | |
+| agentic-checkout-gateway | Agentic checkout gateway | derive | AI agents calling commerce and payment APIs safely | Which decisions must never be left to the AI agent? | 9 (if you skip Premium) | |
 | payout-system | Payout system | derive | Sending money to merchants, partial failures, retries | A bank accepted the payout but never confirmed it. Do you retry? | Thu option 10 | |
 | real-time-fraud-detection | Real-time fraud detection | derive | Rules plus model scoring inside a latency budget | How do you score a payment in 50 ms when the model needs data from three systems? | Thu option 11 | |
 | stock-order-system | Stock order system | derive | Low-latency queues, order matching, multiple exchanges | How do you keep a 10 ms budget, and what changes when you add a second exchange? | Thu option 12 | |
@@ -1230,6 +1239,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 | wallet-with-a-double-entry-ledger | Wallet with a double-entry ledger | derive | Balances, immutability, audit trails | Why do ledgers never update a balance in place? | 13 | |
 | subscription-billing-and-dunning | Subscription billing and dunning | derive | Scheduled charges, failed-payment retries, customer state | A card fails on renewal day. What happens over the next 14 days? | Extra | |
 | payment-router-or-switch | Payment router or switch | derive | Choosing a provider per transaction | How do you route each payment to maximise the success rate? | Extra | |
+| multi-region-active-active-ledger | Multi-Region Active-Active & Residency | derive | Active-passive vs active-active, RBI/GDPR write pinning, CRDTs vs consensus, regional failover | How do you survive an entire region loss while keeping financial data resident and consistent? | Extra | |
 
 ## Machine coding problems actually asked
 <!-- surface: library.machine-coding -->
@@ -1238,6 +1248,7 @@ Design every one for change: a new eviction policy should be a new class, not a 
 
 | Problem | Company | Week |
 | --- | --- | --- |
+| Thread-safe rate limiter with pluggable algorithms (Token Bucket, Sliding Window) | Atlassian / Razorpay | 2 |
 | Thread-safe cache with pluggable eviction (LRU, LFU, FIFO) | Groww | 4 |
 | To-do manager with analytics | PhonePe | 5 |
 | Payment processing package from a long problem statement, with tests | CRED | 6 |
@@ -1246,6 +1257,8 @@ Design every one for change: a new eviction policy should be a new class, not a 
 | In-memory relational database with indexes and constraints | Razorpay | 10 |
 | Git-like version control system, with an AI assistant allowed | Razorpay | 11 |
 | Music player with playlists and no-repeat shuffle | Groww | Extra |
+| In-memory Pub-Sub / Message Broker (topics, consumer groups, async dispatch, DLQ) | PhonePe / Flipkart | Extra |
+| Pluggable Discount & Coupon Rule Engine (Decorator / Chain of Responsibility) | Razorpay / Flipkart | Extra |
 
 ## Real systems to read after designing the related problem
 <!-- surface: library.reading -->
@@ -1259,6 +1272,10 @@ Design every one for change: a new eviction policy should be a new class, not a 
 - After Ad Click Aggregator: [How Razorpay built real-time anomaly detection with Amazon MSK](https://aws.amazon.com/blogs/big-data/how-razorpay-built-real-time-anomaly-detection-with-amazon-msk/)
 - After Payment System or the payment router: [Juspay Hyperswitch](https://github.com/juspay/hyperswitch)
 - After Job Scheduler and WhatsApp: [Slack job queue](https://www.hellointerview.com/learn/system-design/in-the-wild/slack-job-queue) and [Discord message storage](https://www.hellointerview.com/learn/system-design/in-the-wild/discord-messages-scylladb)
+- After WhatsApp and Cassandra: [Discord, how Discord stores trillions of messages](https://discord.com/blog/how-discord-stores-trillions-of-messages)
+- After Rate Limiter and Sharding: [Stripe, online migrations at scale](https://stripe.com/blog/online-migrations)
+- After FB News Feed: [Meta Engineering, TAO: the power of the graph](https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/)
+- After Wallet with a double-entry ledger: [TigerBeetle architecture](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/ARCHITECTURE.md)
 
 **About Premium.** Start with the free designs. At the week 5 checkpoint, if the loop is working, buy Hello Interview Premium (one-time payment; check the current price) mainly for Payment System, Flash Sale, Notification System, Robinhood, Job Scheduler and ChatGPT. Without it, the derive-yourself designs and real-system readings cover the same lessons.
 
@@ -1303,6 +1320,7 @@ If pass 2 loses you, abandon the paper. A paper you quit is a correctly priced d
 | — | 4 | Scaling Memcache at Facebook | https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala | 14 pages (USENIX NSDI 2013) | Pairs with Caching (w04-02) and Redis (w04-03): production leases, thundering-herd mitigation, regional pools and stale-set protection at billions of RPS | Leases bound stale sets and cut thundering-herd DB queries by orders of magnitude across regional pools | |
 | — | 5 | Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | https://arxiv.org/abs/2005.11401 | 19 pages (Lewis et al., NeurIPS 2020) | The original RAG paper pairing parametric model memory with non-parametric dense retrieval (pairs with w05-14 Hybrid RAG) | RAG-Sequence and RAG-Token match or beat parametric-only models on open-domain QA while letting knowledge update by swapping the index without retraining | |
 | — | 6 | Making Retries Safe with Idempotent APIs | https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ | 12-min engineering paper (AWS Builders' Library) | Pairs with Payment System (w06-07): the production blueprint for idempotency tokens, payload fingerprinting, atomic state transitions and expiry windows so retries never double-charge | Store the idempotency key and request hash in the same database transaction as the state mutation, returning the cached response on replay and rejecting mismatched payloads | |
+| — | 6 | Zanzibar: Google's Consistent, Global Authorization System | https://www.usenix.org/conference/atc19/presentation/pang | 14 pages (Pang et al., USENIX ATC 2019) | Pairs with AuthN/AuthZ (w06-18) and Enterprise Hybrid RAG: how Google unifies ReBAC permissions across Drive, YouTube and Cloud with bounded staleness via Zookies | Trillions of ACLs, millions of QPS, under 10 ms p95 latency and 99.999% availability using Zookies backed by Spanner TrueTime | |
 | — | 7 | Timeouts, Retries, and Backoff with Jitter | https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ | 15-min engineering paper (Marc Brooker, AWS Builders' Library) | Pairs with Flash Sale (w07-07) and Circuit Breakers (w07-14): the concrete decision rules for timeout budgets, jittered backoff and retry-budget caps across microservices and LLM calls | Unjittered retries synchronize into metastable overload; full jitter spreads load evenly and capping retries at ~10% of steady traffic stops retry amplification | |
 | — | 9 | The Tail at Scale | https://research.google/pubs/the-tail-at-scale/ | 8 pages (Jeff Dean & Luiz Barroso, CACM 2013) | The primary source behind week 9's fan-out tail-latency maths (w09-06) and hedged-request equation (eq-09), directly governing multi-step AI agent SLOs | With 1% slow sub-requests across 100 servers, 63% of user requests are slow; hedged requests after the 95th percentile cut 99.9th latency from 1,800 ms to 74 ms for ~2% extra load | |
 | — | 10 | Simple Testing Can Prevent Most Critical Failures | https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan | 16 pages (Yuan et al., OSDI 2014) | A Staff engineer and manager's decision anchor for where to invest reliability effort: empirical study of 198 catastrophic failures across Cassandra, HBase, HDFS and Redis | 92% of catastrophic distributed-system failures came from incorrect handling of non-fatal errors (empty catch blocks, stale error paths), and 77% were reproducible with a 3-node test | |
@@ -1325,9 +1343,9 @@ Quit and switch: do not push through. These are on Arpit Bhayani's list, but his
 | Spanner | Epoxy: ACID Transactions Across Diverse Data Stores | Your actual problem: one transaction across Postgres, Kafka and a provider |
 | Dynamo | Millions of Tiny Databases | The best paper on blast radius, and it pairs with the hot-shard task |
 | Chubby | Firecracker, or The Bloom Paradox | Firecracker is how you would run untrusted code, that week's LeetCode option |
-| IDF | Zanzibar | Permissions at commerce scale: the closest to your day job on the list |
+| IDF | Zanzibar | Permissions at commerce scale: the core ReBAC blueprint behind modern multi-tenant ACLs |
 | Flajolet and Martin | Isolation Forest, or Gorilla | Isolation Forest is the algorithm behind the fraud-detection design you derive |
-| vLLM | Lost in the Middle (TACL 2023) | About your UCP agent: models do worst when the relevant fact sits in the middle of a long context |
+| vLLM | Lost in the Middle (TACL 2023) | About long-context agents: models do worst when the relevant fact sits in the middle of a long context |
 
 ### One honest warning
 <!-- surface: library.papers -->
@@ -1340,7 +1358,7 @@ Arpit reads a paper a week because it is his craft and he has done it for years.
 The Thursday equation is the part of this plan that fits how you learn best, so there are more of them, every one tied to a design, task or paper you are already doing that week. **Every derivation hides its answer** until you have tried. The routine is the same each time: write down the shape you expect before you calculate, derive it on paper, reveal the check value, and if you are off by more than 5%, find the error. That last step is the learning; do not skip it by copying the answer.
 
 - **Bonus equation** (+1, 15 minutes, any day, skippable): one in most weeks, always tied to what you are reading or designing. There are none in the first two weeks.
-- **The shelf** (optional, unscored): 11 more, each with its best week. Use one on a day you want a win. Tick it when you have done it.
+- **The shelf** (optional, unscored): 25 more, each with its best week. Use one on a day you want a win. Tick it when you have done it.
 - **These are models, not measurements.** Three are simplified on purpose (balls in bins, two followers, independent failures). Say which assumption you are making out loud, because that is exactly what a good interviewer probes.
 
 ### Bonus equations
@@ -1378,6 +1396,18 @@ The Thursday equation is the part of this plan that fits how you learn best, so 
 | eq-22 | 13 | Loan EMI | $\text{EMI} = \dfrac{P\, r\,(1+r)^{n}}{(1+r)^{n} - 1}$ | A ₹1,00,000 loan at 12% a year, reducing balance, over 12 months (r = 1% a month). The EMI, the total paid and the interest. Why should money never be held in floating point? | ₹8,884.88 a month; ₹1,06,618.55 in total; ₹6,618.55 interest. Hold money as integer paise or fixed-point decimals, never floats | The lending side of Indian fintech, and the wallet ledger mock (w13-02) |
 | eq-23 | 9 | KV-cache memory per request | $\text{KV bytes} = 2 \cdot L \cdot n_{\text{kv}} \cdot d_{\text{head}} \cdot S \cdot b$ | A 70B-class GQA model has L = 80 layers, n_kv = 8 KV heads, d_head = 128, FP16 (b = 2 bytes). Compute KV-cache size for one request at S = 32,768 tokens. How many concurrent requests fit in 40 GB of free GPU VRAM? | 2 × 80 × 8 × 128 × 32,768 × 2 ≈ 10.7 GB per request, so at most 3 concurrent 32k-token requests fit in 40 GB VRAM. That is why PagedAttention and GQA exist | vLLM (w09-15) and inference economics (w10-19) |
 | eq-24 | 9 | Prompt-cache cost saving | $\text{cost} = \dfrac{T_{\text{in}}(1 - h + h c) p_{\text{in}} + T_{\text{out}} p_{\text{out}}}{10^{6}}$ | An agent handles 100,000 turns a day with T_in = 8,000 input tokens ($3/M) and T_out = 500 output tokens ($15/M). Compare daily cost with no caching (h = 0) against an 80% prefix-cache hit rate (h = 0.8) priced at c = 0.1× | No cache: $2,400 input + $750 output = $3,150/day. With 80% cache hit: $672 input + $750 output = $1,422/day — a 55% daily bill drop | Context engineering (w08-19) and LLM gateway |
+| eq-25 | 1 | Birthday paradox for distributed IDs | $P(\text{collision}) \approx 1 - e^{-k^{2}/(2N)}$ | Compare 64-bit random IDs ($N = 2^{64}$) against UUIDv4 ($N = 2^{122}$). Roughly how many IDs k produce a 1% chance of collision? A 50% chance? | Using $k \approx \sqrt{2N \ln(1/(1-p))}$: 64-bit hits 1% at ~610M IDs and 50% at ~5.1B IDs; UUIDv4 needs ~10^17 IDs for 1%. That is why random 64-bit IDs are unsafe without coordination | Distributed IDs (w01-12) and Bitly (w01-11) |
+| eq-26 | 2 | B-tree vs LSM write amplification | $\text{WA}_{\text{B-tree}} = \dfrac{P_{\text{page}}}{S_{\text{row}}}, \quad \text{WA}_{\text{LSM}} \approx T \cdot L$ | Updating a single 100 B row in a 4 KB B-tree page vs a leveled LSM tree with size ratio T = 10 and L = 4 levels (ignoring WAL). Compare byte amplification per logical write | B-tree: 4,096 / 100 ≈ 41× (random page rewrite, or 100% if full-page image logged). Leveled LSM: ~T × L / 2 to T × L ≈ 20× to 40× sequential across compactions — sequential I/O makes LSM win writes | Database indexing (w02-03) and storage engines (w12-04) |
+| eq-27 | 3 | Online migration backfill window | $t_{\text{backfill}} = \dfrac{N_{\text{rows}}}{R_{\text{backfill}}}$ | A Postgres primary handles 15k writes/s peak, serves 10k live writes/s, and you cap total load at 80% (12k/s). How long to backfill 500M rows? What happens if live traffic rises to 14k/s? | Budget = 2,000 rows/s → 500M / 2,000 = 250,000 s ≈ 69.4 hours (~2.9 days). At 14k/s live, throttled backfill pauses entirely so migrations must be resumable and checkpointed | Zero-downtime migrations (w03-13) |
+| eq-28 | 4 | Cache stampede & XFetch early refresh | $t_{\text{now}} - \Delta \beta \ln(\text{rand}) \ge t_{\text{expiry}}$ | A hot key gets 5,000 RPS and takes Δ = 200 ms to recompute from Postgres. How many redundant DB queries fire if TTL expires cold? With XFetch (β = 1), why does only one caller typically recompute early? | Cold expiry: 5,000 × 0.2 = 1,000 simultaneous DB queries! With XFetch, $-\Delta \beta \ln(\text{rand})$ grows exponentially near expiry so the earliest unlucky request refreshes the cache while others keep reading the live value | Caching (w04-02) and Scaling Memcache |
+| eq-29 | 5 | TCP Bandwidth-Delay Product | $\text{BDP} = B \times \text{RTT}$ | Compute BDP for a 10 Gbps cross-continent link with 120 ms RTT. If the sender only uses a 64 KB TCP receive window, what is the maximum achievable throughput regardless of link speed? | BDP = (10 × 10⁹ / 8) × 0.12 = 150 MB in flight. With a 64 KB window: 65,536 × 8 / 0.12 ≈ 4.37 Mbps — just 0.04% of the 10 Gbps pipe! That is why TCP window scaling and regional replication matter | Networking (w01-07) and Kafka replication (w05-02) |
+| eq-30 | 6 | Full-jitter exponential backoff spread | $E[\text{wait}_k] = \dfrac{\min(C,\, b \cdot 2^{k})}{2}$ | 10,000 clients fail simultaneously with base b = 100 ms and cap C = 6.4 s. Compare arrival rate on retry k = 4 with plain exponential backoff versus full jitter. When does wait saturate? | Plain backoff: all 10,000 hit in one spike at t = 1.6 s. Full jitter: uniform over [0, 1.6 s] → ~6,250 req/s smoothed with mean 0.8 s. Cap C hits at k = 6 (100 × 64 = 6,400 ms) | Circuit breakers and retries (w06-15) |
+| eq-31 | 7 | Raft quorum availability: 3 vs 5 nodes | $A_{q\text{ of }N} = \sum_{k=q}^{N} \dbinom{N}{k} a^{k}(1-a)^{N-k}$ | Each node has availability a = 0.99 independently. Compute majority quorum availability for N = 3 (q = 2) and N = 5 (q = 3). What write-latency price do you pay for 5 nodes? | N = 3: 3(0.99²)(0.01) + 0.99³ ≈ 99.97% (~2.6 h/yr down). N = 5: 10(0.99³)(0.01²) + 5(0.99⁴)(0.01) + 0.99⁵ ≈ 99.999% (~5.2 min/yr down). Writes wait for the 3rd-fastest node instead of 2nd-fastest | Leader election (w08-15) and multi-region consensus (w07-18) |
+| eq-32 | 8 | Bloom filter optimal hash count proof | $k^{*} = \dfrac{m}{n}\ln 2, \quad p \approx (0.6185)^{m/n}$ | Starting from $p \approx (1 - e^{-kn/m})^k$, differentiate $\ln p$ with respect to k to derive $k^*$. How many extra bits per item cut the false-positive rate by 10×? | Setting $d(\ln p)/dk = 0$ gives $e^{-kn/m} = 1/2$, so $k^* = (m/n)\ln 2$. Each 10× reduction costs $\log_{1/0.6185}(10) \approx 4.78$ extra bits per item | Bloom filter (w08-06) |
+| eq-33 | 9 | LLM decode Roofline & batch ridge point | $\text{AI}_{\text{decode}} \approx B\text{ FLOPs/byte}, \quad B^{*} = \dfrac{\text{FLOPS}_{\max}}{\text{BW}_{\text{HBM}}}$ | For an H100 GPU (989 TFLOPS FP16, 3.35 TB/s HBM3), find the batch-size ridge point B* where decode shifts from memory-bandwidth-bound to compute-bound. What is compute utilization at batch B = 1? | B* = 989 / 3.35 ≈ 295 (ignoring KV-cache reads). At B = 1, arithmetic intensity is ~1 FLOP/byte, so GPU compute utilization is ~0.34% — that is why continuous batching dramatically lowers cost per token | Inference economics (w10-19) and vLLM (w09-15) |
+| eq-34 | 9 | Speculative decoding speedup | $E[\text{tokens}] = \dfrac{1 - \alpha^{\gamma+1}}{1 - \alpha}$ | A small draft model proposes γ = 5 tokens per step at cost c = 0.1× of one target forward pass, with per-token acceptance α = 0.8. Find expected accepted tokens per verify and net speedup | $E[\text{tokens}] = (1 - 0.8^6) / 0.2 \approx 3.69$ tokens. Step cost = 1 + 5 × 0.1 = 1.5 target passes → speedup ≈ 3.69 / 1.5 ≈ 2.46× with mathematically identical output distribution | Inference economics (w10-19) |
+| eq-35 | 10 | Vector HNSW RAM & quantization scaling | $\text{RAM} \approx N \cdot (d \cdot b + 8 M)$ | Size RAM for N = 10M vectors of dimension d = 1,536 with HNSW degree M = 16 (ignoring OS overhead) under FP32 (b = 4), INT8 (b = 1) and binary quantization (b = 1/8) | Graph links = 10M × 128 B = 1.28 GB. Vectors: FP32 = 61.44 GB (~62.7 GB total), INT8 = 15.36 GB (~16.6 GB total), binary = 1.92 GB (~3.2 GB total). Quantization buys a 19× RAM drop | Vector databases (w09-02) and Hybrid RAG (w05-14) |
+| eq-36 | 11 | Poisson 99.9th-percentile burst headroom | $C_{99.9} \approx \lambda + 3.09\sqrt{\lambda}$ | Under Poisson arrivals (mean = variance = λ), compare the 99.9th-percentile 1-second burst ratio $C_{99.9}/\lambda$ for a small service (λ = 100 RPS) against a large one (λ = 10,000 RPS) | Small: 100 + 30.9 = 131 RPS (1.31× average). Large: 10,000 + 309 = 10,309 RPS (1.03× average). Small microservices and per-tenant shards need much higher percentage headroom | Load balancing (w09-14) and hot shards (w07-15) |
 
 ## Gap check: what the plan was missing
 <!-- surface: library.gaps -->
@@ -1391,7 +1421,7 @@ Each has a derive-it question in your usual style. Answer it before you read.
 
 | ID | Gap | Task | Sketch | Why it matters | Derive it | Free sources |
 | --- | --- | --- | --- | --- | --- | --- |
-| G1 | Circuit breakers and failure isolation | w06-15 | circuit-breaker | When Adyen slows down, your checkout must fail fast instead of holding every thread | Your payment provider starts taking 30 s instead of 200 ms. Trace exactly how your service dies, then show which of a timeout, a retry cap, a circuit breaker and a bulkhead would have saved it, and what each costs you | [Martin Fowler, Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html); AWS, [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) |
+| G1 | Circuit breakers and failure isolation | w06-15 | circuit-breaker | When a payment provider slows down, your checkout must fail fast instead of holding every thread | Your payment provider starts taking 30 s instead of 200 ms. Trace exactly how your service dies, then show which of a timeout, a retry cap, a circuit breaker and a bulkhead would have saved it, and what each costs you | [Martin Fowler, Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html); AWS, [Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) |
 | G2 | Leader election, consensus and fencing | w08-15 | leader-fencing | Whoever runs the settlement job must be exactly one node, and a paused node must not keep acting as leader | Your reconciliation cron runs on 3 nodes and must run once. Design the election. Now your leader pauses for 40 s in GC, the others elect a new one, and the old leader wakes up and writes. What stops the double write? | [Raft visualised](https://thesecretlivesofdata.com/raft/); his [Why consensus](https://arpitbhayani.me/blogs/why-consensus) and [Heartbeats](https://arpitbhayani.me/blogs/heartbeats-in-distributed-systems); Kleppmann on [distributed locking and fencing tokens](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html); Hello Interview's [ZooKeeper deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/zookeeper) (Premium) |
 | G3 | Replication, redundancy and recovery | w07-14 | replication-rpo-rto | An interviewer will ask what happens when your primary database dies mid-settlement | Define your RPO and RTO for an order table and for an audit ledger. They differ. Pick the replication mode and backup strategy each needs, and say what you lose in a failover | His [master-replica](https://arpitbhayani.me/blogs/master-replica-replication), [MySQL replication internals](https://arpitbhayani.me/blogs/mysql-replication-internals), [multi-master](https://arpitbhayani.me/blogs/multi-master-replication) and [leaderless](https://arpitbhayani.me/blogs/leaderless-replication) posts |
 | G4 | Isolation levels, properly | w02-08 | write-skew | This is the single most common deep dive in Indian fintech interviews, and the Postgres task only grazes it | Name the anomaly each level allows: dirty read, non-repeatable read, phantom, write skew, lost update. Then build a write skew that SERIALIZABLE stops and snapshot isolation does not, using a wallet with a minimum-balance rule | His [Decoding isolation, the I in ACID](https://arpitbhayani.me/blogs/isolation) and [Why databases deadlock](https://arpitbhayani.me/blogs/database-deadlocks) |
@@ -1427,7 +1457,7 @@ Each has a derive-it question in your usual style. Answer it before you read.
 | Communication protocols | w01-07, w08-02 | Covered |
 | Blob storage and S3 | w05-05 and Dropbox | Covered (S3 internals → `s3-like-blob-store`) |
 | Introduction to big data | w11-03 | Covered |
-| E-commerce product listing | Your day job plus the capstone | Covered |
+| E-commerce product listing | Your Capstone checkout system | Covered |
 | Tinder feed | `tinder` | Covered |
 | Notifications | `notification-system` | Covered |
 | Twitter trends | `youtube-top-k` | Covered |
@@ -1479,9 +1509,9 @@ Each has a derive-it question in your usual style. Answer it before you read.
 
 His courses are high-level design only. Three things matter more for your March target than any topic above:
 
-1. **Machine coding is the eliminator.** Your plan already has 8 real problems from Groww, PhonePe, CRED, Flipkart and Razorpay. No course teaches that. Do not trade a Saturday machine-coding slot for a concept task.
-2. **Mocks out loud.** You have 7 scheduled. They are the thinnest-looking and highest-yield part of the plan. Protect them.
-3. **Your own two systems.** The UCP middleware and the capstone are the only things on your CV that nobody else has. One hour spent making the UCP design doc sharper beats one hour on a 23rd design.
+1. **Machine coding is the eliminator.** Your plan already has 11 real problems from Atlassian, Groww, PhonePe, CRED, Flipkart and Razorpay. No course teaches that. Do not trade a Saturday machine-coding slot for a concept task.
+2. **Mocks out loud.** You have 9 scheduled, starting in Week 3 (warm-up) and Week 5 (checkpoint). They are the thinnest-looking and highest-yield part of the plan. Protect them.
+3. **Your own Capstone & RFC.** Your independent Payments & Checkout Gateway RFC and full Capstone (with k6 load tests, failure injection, OTel and MCP) are the only things on your CV nobody else has. One hour making them sharper beats one hour on another textbook design.
 
 If a week overflows because of the extra tasks, cut that week's second design, never the Saturday design or the DSA.
 
@@ -1571,6 +1601,7 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 1 | Sat | LLD: parking lot | — | video | free | Design a Parking Garage (full mock) | Aced (formerly Exponent) | https://www.youtube.com/watch?v=NtMvNh0WFVM | 30 |
 | 1 | Sat | LLD: how the round runs | — | video | free | Low-Level Design Interview: Design an Elevator | Hello Interview | https://www.youtube.com/watch?v=fODT0ldeBiU | 61 |
 | 1 | Sat | Maths: base62 and collisions | — | video | free | Hash Collisions and the Birthday Paradox | Computerphile | https://www.youtube.com/watch?v=jsraR-el8_o | 14 |
+| 1 | Sat | Maths: base62 and collisions | — | doc | free | Birthday problem (collision probability derivation) | Wikipedia | https://en.wikipedia.org/wiki/Birthday_problem | — |
 | 1 | Sun | Story: design doc | — | video | free | What Is a Design Doc in Software Engineering? (full example) | Clément Mihailescu | https://www.youtube.com/watch?v=bgHL41e7vgI | 16 |
 | 2 | Mon | Data modeling | — | doc | free | Data Modeling | Hello Interview | https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling | — |
 | 2 | Mon | Data modeling | — | video | free | Data Modeling in System Design Interviews | Hello Interview | https://www.youtube.com/watch?v=TUcPS6dsWx4 | 31 |
@@ -1585,6 +1616,10 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 2 | Thu | PostgreSQL | — | doc | free | Transaction isolation | PostgreSQL docs | https://www.postgresql.org/docs/current/transaction-iso.html | — |
 | 2 | Thu | PostgreSQL | — | video | free | you won't forget how postgres works after this | Hussein Nasser | https://www.youtube.com/watch?v=q9jixKv4h2I | 27 |
 | 2 | Thu | Maths: B-tree height | — | video | free | Understanding B-Trees | Spanning Tree | https://www.youtube.com/watch?v=K1a2Bk8NrYQ | 13 |
+| 2 | Thu | Maths: B-tree height | — | doc | free | Use The Index, Luke (B-tree anatomy and height) | Markus Winand | https://use-the-index-luke.com/ | — |
+| 2 | Sat | LLD: thread-safe rate limiter | — | repo | free | LLD problems with Java solutions (Strategy pattern) | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/tree/main/problems | — |
+| 2 | Sat | LLD: thread-safe rate limiter | — | doc | free | Rate limiting algorithms explained | SystemDesign.one | https://systemdesign.one/system-design-interview-cheatsheet/ | — |
+| 2 | Sat | LLD: thread-safe rate limiter | — | video | free | How rate limiting and throttling protect your API server | ByteMonk | https://www.youtube.com/watch?v=_qNHROq0pGk | 7 |
 | 2 | Thu | Isolation levels and write skew | — | video | free | Transaction Isolation Levels | Bharath Thippireddy | https://www.youtube.com/watch?v=CTCAo89fcQw | 5 |
 | 2 | Thu | Isolation levels and write skew | — | video | free | Snapshot Isolation | Jordan has no life | https://www.youtube.com/watch?v=Tgpa9TrxsfU | 7 |
 | 2 | Thu | Isolation levels and write skew | — | video | free | Serializable Snapshot Isolation | Jordan has no life | https://www.youtube.com/watch?v=4TAKYRzm_dA | 8 |
@@ -1600,12 +1635,22 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 3 | Thu | Consistent hashing | — | video | free | What is Consistent Hashing and Where is it used? | Gaurav Sen | https://www.youtube.com/watch?v=zaRkONvyGr8 | 11 |
 | 3 | Thu | Consistent hashing | — | video | free | Consistent Hashing: Easy Explanation | Hello Interview | https://www.youtube.com/watch?v=vccwdhfqIrI | 7 |
 | 3 | Thu | Maths: consistent-hash ring | — | video | free | Consistent Hashing (the ring and virtual nodes) | ByteByteGo | https://www.youtube.com/watch?v=UF9Iqmg94tk | 8 |
+| 3 | Thu | Maths: consistent-hash ring | — | doc | free | Consistent hashing explained | SystemDesign.one | https://systemdesign.one/consistent-hashing-explained/ | — |
+| 3 | Wed | Zero-downtime database migrations (expand-contract backfill) | — | video | free | How GitHub sharded their databases without downtime | Arpit Bhayani | https://www.youtube.com/watch?v=Tq1fif3rcnQ | 20 |
+| 3 | Wed | Zero-downtime database migrations (expand-contract backfill) | — | video | free | How Shopify avoids hot shards by moving data across databases without any downtime | Arpit Bhayani | https://www.youtube.com/watch?v=7v-wrJjcg4k | 21 |
+| 3 | Wed | Zero-downtime database migrations (expand-contract backfill) | — | doc | free | Online migrations at scale | Stripe Engineering | https://stripe.com/blog/online-migrations | — |
+| 3 | Wed | Zero-downtime database migrations (expand-contract backfill) | — | doc | free | Parallel Change (Expand and Contract) | Martin Fowler | https://martinfowler.com/bliki/ParallelChange.html | — |
+| 3 | Wed | Zero-downtime database migrations (expand-contract backfill) | — | doc | free | Expand and contract pattern for schema changes | Prisma Data Guide | https://www.prisma.io/dataguide/types/relational/expand-and-contract-pattern | — |
+| 3 | Wed | Zero-downtime database migrations (expand-contract backfill) | — | repo | free | gh-ost: triggerless online schema migration for MySQL | GitHub | https://github.com/github/gh-ost | — |
 | 3 | Sat | Rate Limiter | rate-limiter | video | free | How rate limiting and throttling protect your API server | ByteMonk | https://www.youtube.com/watch?v=_qNHROq0pGk | 7 |
 | 3 | Sat | Rate Limiter | rate-limiter | doc | free | Design a distributed rate limiter | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter | — |
 | 3 | Sat | Rate Limiter | rate-limiter | video | free | Design a Distributed Rate Limiter | Hello Interview | https://www.youtube.com/watch?v=MIJFyUPG4Z4 | 56 |
-| 3 | Sat | LLD: Splitwise | — | repo | free | LLD problems with Java solutions | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design | — |
+| 3 | Sat | LLD: Splitwise | — | repo | free | Splitwise LLD problem and Java solution | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md | — |
 | 3 | Sat | LLD: Splitwise | — | video | free | L15: Splitwise LLD | CodeNCode | https://www.youtube.com/watch?v=DtCkzn9JiFY | 60 |
 | 3 | Sat | LLD: Splitwise | — | video | free | Splitwise Low Level Design in Java | Shubh Patel | https://www.youtube.com/watch?v=2QvlBrhLLHc | 47 |
+| 3 | Sun | Mock: warm-up delivery | — | video | free | How to Answer System Design Interview Questions (Complete Guide) | Aced (formerly Exponent) | https://www.youtube.com/watch?v=L9TfZdODuFQ | 7 |
+| 3 | Sun | Mock: warm-up delivery | — | doc | free | Delivery Framework | Hello Interview | https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery | — |
+| 3 | Sun | Capstone: design doc and scaffold | — | doc | free | Docker Compose overview | Docker docs | https://docs.docker.com/compose/ | — |
 | 3 | Sun | Capstone: design doc and scaffold | — | video | free | What Is a Design Doc in Software Engineering? (full example) | Clément Mihailescu | https://www.youtube.com/watch?v=bgHL41e7vgI | 16 |
 | 3 | Sun | Capstone: design doc and scaffold | — | video | free | Build a CRUD REST API in Go with Postgres, Docker and Docker Compose | Francesco Ciulla | https://www.youtube.com/watch?v=aLVJY-1dKz8 | 52 |
 | 3 | Week | DSA: binary search, heaps, intervals | — | video | free | Binary Search introduction | take U forward (Striver) | https://www.youtube.com/watch?v=MHf6awe89xw | 33 |
@@ -1618,6 +1663,8 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 4 | Tue | Redis | — | video | free | Why is Redis insanely fast? | ByteMonk | https://www.youtube.com/watch?v=KRwpzG7l4a0 | 9 |
 | 4 | Tue | Redis | — | doc | free | Redis deep dive | Hello Interview | https://www.hellointerview.com/learn/system-design/deep-dives/redis | — |
 | 4 | Tue | Redis | — | video | free | Redis Deep Dive | Hello Interview | https://www.youtube.com/watch?v=fmT5nlEkl3U | 31 |
+| 4 | Wed | Docker Compose, small images | — | doc | free | Multi-stage builds | Docker docs | https://docs.docker.com/build/building/multi-stage/ | — |
+| 4 | Wed | Docker Compose, small images | — | doc | free | Docker Compose overview | Docker docs | https://docs.docker.com/compose/ | — |
 | 4 | Wed | Docker Compose, small images | — | video | free | Docker Compose: running multiple services | TechWorld with Nana | https://www.youtube.com/watch?v=3c-iBn73dDE&t=5389s | 12 |
 | 4 | Wed | Docker Compose, small images | — | video | free | Dockerfile: building your own image | TechWorld with Nana | https://www.youtube.com/watch?v=3c-iBn73dDE&t=6122s | 22 |
 | 4 | Wed | Connection pools and pgbouncer | — | video | free | Connection Pooling in PostgreSQL with NodeJS (performance numbers) | Hussein Nasser | https://www.youtube.com/watch?v=GTeCtIoV2Tw | 12 |
@@ -1632,6 +1679,7 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 4 | Thu | Dealing with contention | — | video | free | Pessimistic vs optimistic concurrency control | Hussein Nasser | https://www.youtube.com/watch?v=I8IlO0hCSgY | 16 |
 | 4 | Thu | Maths: Little's law | — | video | free | Little's Law explained | Operations & Supply Chain | https://www.youtube.com/watch?v=r_T8veWYrEA | 6 |
 | 4 | Thu | Maths: Little's law | — | video | free | Little's Law at the Ice Cream Van (from Little himself) | Gary Little | https://www.youtube.com/watch?v=raRpbsWQBCo | 2 |
+| 4 | Thu | Maths: Little's law | — | doc | free | Little's law (queueing theory) | Wikipedia | https://en.wikipedia.org/wiki/Little%27s_law | — |
 | 4 | Fri | Paper: SIEVE | — | video | free | SIEVE is Simpler than LRU (the authors' talk) | USENIX NSDI 2024 | https://www.youtube.com/watch?v=IcnBckIhJnM | 18 |
 | 4 | Sat | Ticketmaster | ticketmaster | doc | free | Design a ticket booking site like Ticketmaster | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster | — |
 | 4 | Sat | Ticketmaster | ticketmaster | video | free | Design Ticketmaster | Hello Interview | https://www.youtube.com/watch?v=fhdPyoO6aXI | 59 |
@@ -1660,6 +1708,8 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 5 | Tue | Change data capture | — | doc | free | Debezium documentation | Debezium | https://debezium.io/documentation/ | — |
 | 5 | Tue | Change data capture | — | video | free | What is the Transactional Outbox Pattern? | Confluent | https://www.youtube.com/watch?v=5YLpjPmsPCA | 6 |
 | 5 | Tue | Change data capture | — | video | free | What is the Dual Write Problem? | Confluent | https://www.youtube.com/watch?v=FpLXCBr7ucA | 6 |
+| 5 | Wed | AWS basics | — | doc | free | What is IAM? | AWS docs | https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html | — |
+| 5 | Wed | AWS basics | — | doc | free | What is Amazon VPC? | AWS docs | https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html | — |
 | 5 | Wed | AWS basics | — | video | free | AWS Cloud Practitioner course: Identity (IAM) | freeCodeCamp | https://www.youtube.com/watch?v=NhDYbskXRgc&t=31378s | 46 |
 | 5 | Wed | AWS basics | — | video | free | AWS Cloud Practitioner course: Global infrastructure (regions and AZs) | freeCodeCamp | https://www.youtube.com/watch?v=NhDYbskXRgc&t=7592s | 42 |
 | 5 | Wed | AWS basics | — | video | free | AWS Cloud Practitioner course: Networking (VPC) | freeCodeCamp | https://www.youtube.com/watch?v=NhDYbskXRgc&t=25828s | 22 |
@@ -1668,9 +1718,15 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 5 | Thu | Large blobs | — | video | free | Why should you use S3 presigned URLs? | Enlear Academy | https://www.youtube.com/watch?v=ctnD5Uzx65w | 18 |
 | 5 | Thu | Large blobs | — | video | free | Object Storage in System Design Interviews | Hello Interview | https://www.youtube.com/watch?v=RvaMHMxHjp4 | 13 |
 | 5 | Thu | Maths: availability nines | — | video | free | Design Patterns for High Availability: what gets you 99.999% uptime? | Gaurav Sen | https://www.youtube.com/watch?v=LdvduBxZRLs | 13 |
+| 5 | Thu | Maths: availability nines | — | doc | free | AWS Well-Architected Reliability Pillar | AWS docs | https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html | — |
 | 5 | Sat | Dropbox | dropbox | doc | free | Design Dropbox | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox | — |
 | 5 | Sat | Dropbox | dropbox | video | free | Design Dropbox or Google Drive | Hello Interview | https://www.youtube.com/watch?v=_UZ1ngy-kOI | 58 |
+| 5 | Sat | LLD: to-do manager | — | repo | free | Task management system LLD (Java) | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/task-management-system.md | — |
+| 5 | Sat | LLD: to-do manager | — | video | free | Low-Level Design Interview: design Amazon Locker | Hello Interview | https://www.youtube.com/watch?v=s6nGkoGJhXk | 51 |
+| 5 | Sun | Capstone: Kafka and Redis in Compose | — | doc | free | Docker Compose overview | Docker docs | https://docs.docker.com/compose/ | — |
 | 5 | Sun | Capstone: Kafka and Redis in Compose | — | video | free | Kafka Crash Course: hands-on project | TechWorld with Nana | https://www.youtube.com/watch?v=B7CwU_tNYIE | 68 |
+| 5 | Sun | Mock: checkpoint mock | — | video | free | How to Prepare for System Design Interviews | Hello Interview | https://www.youtube.com/watch?v=Ru54dxzCyD0 | 18 |
+| 5 | Sun | Mock: checkpoint mock | — | doc | free | System Design Primer (review checklist) | GitHub | https://github.com/donnemartin/system-design-primer | — |
 | 5 | Sun | Capstone: Kafka and Redis in Compose | — | video | free | Complete local setup to learn Redis (Hindi) | Chai aur Code | https://www.youtube.com/watch?v=UEm0mHeXdxk | 19 |
 | 5 | Week | DSA: dynamic programming | — | video | free | Introduction to Dynamic Programming | take U forward (Striver) | https://www.youtube.com/watch?v=tyB0ztf0DNY | 34 |
 | 5 | Week | DSA: dynamic programming | — | video | free | 0/1 Knapsack | take U forward (Striver) | https://www.youtube.com/watch?v=GqOmJHQZivw | 41 |
@@ -1686,7 +1742,16 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 6 | Tue | Temporal | — | doc | free | Temporal deep dive | Hello Interview | https://www.hellointerview.com/learn/system-design/deep-dives/temporal | — |
 | 6 | Tue | Temporal | — | video | free | Temporal in 7 minutes | Temporal | https://www.youtube.com/watch?v=2HjnQlnA5eY | 7 |
 | 6 | Tue | Temporal | — | video | free | Maxim Fateev on Durable Execution with Temporal (SE Radio 596) | IEEE Computer Society | https://www.youtube.com/watch?v=fMh2ZYJST0E | 69 |
+| 6 | Wed | AWS compute | — | doc | free | What is Amazon ECS? (Fargate and task definitions) | AWS docs | https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html | — |
 | 6 | Wed | AWS compute | — | video | free | AWS Cloud Practitioner course: EC2 | freeCodeCamp | https://www.youtube.com/watch?v=NhDYbskXRgc&t=27136s | 52 |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | video | free | OAuth 2 Explained In Simple Terms | ByteByteGo | https://www.youtube.com/watch?v=ZV5yTm4pT8g | 5 |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | video | free | OAuth is Broken Without This — Meet PKCE | ByteMonk | https://www.youtube.com/watch?v=5FrA0UzV1Aw | 10 |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | doc | free | OAuth 2.0 overview | oauth.net | https://oauth.net/2/ | — |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | doc | free | RFC 9700: OAuth 2.0 Security Best Current Practice | IETF | https://datatracker.ietf.org/doc/html/rfc9700 | — |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | doc | free | OpenFGA concepts (Zanzibar-style ReBAC) | OpenFGA | https://www.openfga.dev/docs/concepts | — |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | doc | free | Authorization Code Flow with PKCE | Auth0 docs | https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce | — |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | doc | free | PCI compliance guide (tokenization and scope) | Stripe | https://stripe.com/guides/pci-compliance | — |
+| 6 | Wed | AuthN/AuthZ and fintech PCI-DSS security (OAuth2, PKCE, Zanzibar, KMS tokenization) | distributed-auth-zanzibar | doc | free | AWS KMS concepts (envelope encryption) | AWS docs | https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html | — |
 | 6 | Wed | AWS compute | — | video | free | AWS Cloud Practitioner course: Containers (ECS, ECR) | freeCodeCamp | https://www.youtube.com/watch?v=NhDYbskXRgc&t=34811s | 11 |
 | 6 | Thu | UPI flow (option) | upi-payment-flow | doc | free | Unified Payments Interface (UPI) | ByteByteGo | https://bytebytego.com/guides/unified-payments-interface-upi-in-india/ | — |
 | 6 | Thu | UPI flow (option) | upi-payment-flow | video | free | System Design of UPI Payments | Piyush Garg | https://www.youtube.com/watch?v=fqySz1Me2pI | 25 |
@@ -1710,6 +1775,7 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 6 | Sun | Payments reading | payment-system | video | free | Designing idempotent API endpoints for payments at Stripe | Arpit Bhayani | https://www.youtube.com/watch?v=J2IcD9FZvZU | 14 |
 | 6 | Sun | Payments reading | payment-system | video | free | What is payment orchestration? (what Hyperswitch is for) | Juspay Hyperswitch | https://www.youtube.com/watch?v=soGqIo9KxsM | 5 |
 | 6 | Sun | Payments reading | payment-system | video | free | Idempotency and intelligent retry (PayPal) | ByteMonk | https://www.youtube.com/watch?v=S3nq_Iq4eMI | 10 |
+| 6 | Sun | Capstone: inventory reservations | — | doc | free | PostgreSQL MVCC (row locking and concurrency) | PostgreSQL docs | https://www.postgresql.org/docs/current/mvcc.html | — |
 | 6 | Sun | Capstone: inventory reservations | — | video | free | How a distributed lock works, with Redis | ByteMonk | https://www.youtube.com/watch?v=qY4MfWv01pI | 10 |
 | 6 | Sun | Capstone: inventory reservations | — | video | free | Design Ticketmaster (seat reservations with a TTL) | Hello Interview | https://www.youtube.com/watch?v=fhdPyoO6aXI | 59 |
 | 6 | Week | DSA: trees, tries, monotonic stack | — | video | free | Introduction to Trees | take U forward (Striver) | https://www.youtube.com/watch?v=_ANrF3FJm7I | 10 |
@@ -1729,6 +1795,8 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 7 | Tue | Replication, RPO and RTO | — | doc | free | Leaderless replication | Arpit Bhayani | https://arpitbhayani.me/blogs/leaderless-replication | — |
 | 7 | Tue | Replication, RPO and RTO | — | video | free | How Bitbucket reduced master database load by 50% and solved read-your-write consistency | Arpit Bhayani | https://www.youtube.com/watch?v=sbDVs71wIVk | 19 |
 | 7 | Tue | Replication, RPO and RTO | — | video | free | GitHub outage: how databases are managed in production | Arpit Bhayani | https://www.youtube.com/watch?v=4mVJQJbw6Vw | 24 |
+| 7 | Wed | AWS: RDS, S3, SQS, SNS, CloudWatch | — | doc | free | What is Amazon RDS? | AWS docs | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html | — |
+| 7 | Wed | AWS: RDS, S3, SQS, SNS, CloudWatch | — | doc | free | What is Amazon SQS? | AWS docs | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html | — |
 | 7 | Wed | AWS: RDS, S3, SQS, SNS, CloudWatch | — | video | free | AWS Cloud Practitioner course: Storage services (S3) | freeCodeCamp | https://www.youtube.com/watch?v=NhDYbskXRgc&t=21757s | 38 |
 | 7 | Wed | AWS: RDS, S3, SQS, SNS, CloudWatch | — | video | free | AWS Cloud Practitioner course: Databases (RDS) | freeCodeCamp | https://www.youtube.com/watch?v=NhDYbskXRgc&t=24015s | 30 |
 | 7 | Wed | AWS: RDS, S3, SQS, SNS, CloudWatch | — | video | free | AWS SQS vs SNS vs EventBridge: when to use what | Be A Better Dev | https://www.youtube.com/watch?v=RoKAEzdcr7k | 23 |
@@ -1737,12 +1805,20 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 7 | Wed | Hot shards and shuffle sharding | — | video | free | Fault isolation using shuffle sharding | Conf42 SRE 2021 (Andrew Robinson) | https://www.youtube.com/watch?v=Ag0Yn7CzYSY | 15 |
 | 7 | Wed | Hot shards and shuffle sharding | — | doc | free | Workload isolation using shuffle sharding | AWS | https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding | — |
 | 7 | Wed | Hot shards and shuffle sharding | — | video | free | How GitHub sharded their databases without downtime | Arpit Bhayani | https://www.youtube.com/watch?v=Tq1fif3rcnQ | 20 |
+| 7 | Thu | Online Auction (option) | online-auction | doc | free | Online auction system LLD & design | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-auction-system.md | — |
 | 7 | Thu | Online Auction (option) | online-auction | doc | premium | Online Auction | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/online-auction | — |
 | 7 | Thu | Online Auction (option) | online-auction | video | free | Senior/Staff Mock Interview: Design Online Auction | Hello Interview | https://www.youtube.com/watch?v=o8nSXW-B7Rw | 63 |
 | 7 | Thu | Online Auction (option) | online-auction | video | free | Online Auction & Bidding Service | System Design Fight Club | https://www.youtube.com/watch?v=g8XqFuDkga0 | 29 |
+| 7 | Thu | Multi-region active-active, data residency and CRDTs conflict resolution | multi-region-active-active-ledger | video | free | CRDTs - Stop Worrying About Write Conflicts | Jordan has no life | https://www.youtube.com/watch?v=FG5Varj1Ows | 16 |
+| 7 | Thu | Multi-region active-active, data residency and CRDTs conflict resolution | multi-region-active-active-ledger | video | free | Should Both Regions Handle Traffic? (Active-Active vs Active-Passive) | Engineering Systems | https://www.youtube.com/watch?v=tfxp6eqyR80 | 7 |
+| 7 | Thu | Multi-region active-active, data residency and CRDTs conflict resolution | multi-region-active-active-ledger | doc | free | CRDT.tech (conflict-free replicated data types) | CRDT.tech | https://crdt.tech/ | — |
+| 7 | Thu | Multi-region active-active, data residency and CRDTs conflict resolution | multi-region-active-active-ledger | doc | free | Static stability using Availability Zones | AWS Builders' Library | https://aws.amazon.com/builders-library/static-stability-using-availability-zones/ | — |
+| 7 | Thu | Multi-region active-active, data residency and CRDTs conflict resolution | multi-region-active-active-ledger | doc | free | Avoiding fallback in distributed systems | AWS Builders' Library | https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/ | — |
+| 7 | Thu | Multi-region active-active, data residency and CRDTs conflict resolution | multi-region-active-active-ledger | doc | free | Patterns of Distributed Systems | Martin Fowler | https://martinfowler.com/articles/patterns-of-distributed-systems/ | — |
 | 7 | Thu | Web Crawler (option) | web-crawler | doc | free | Design a web crawler | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler | — |
 | 7 | Thu | Web Crawler (option) | web-crawler | video | free | Design a Web Crawler | Hello Interview | https://www.youtube.com/watch?v=krsuaUp__pM | 65 |
 | 7 | Thu | Maths: quorum | — | video | free | Distributed Systems 5.2: Quorums | Martin Kleppmann | https://www.youtube.com/watch?v=uNxl3BFcKSA | 10 |
+| 7 | Thu | Maths: quorum | — | doc | free | Patterns of Distributed Systems (Quorum & Replication) | Martin Fowler | https://martinfowler.com/articles/patterns-of-distributed-systems/ | — |
 | 7 | Fri | Paper: Dynamo | — | video | free | Dynamo: Why Amazon Ditched SQL | Jordan has no life | https://www.youtube.com/watch?v=TtrmHQCGbb0 | 49 |
 | 7 | Fri | Paper: Dynamo | — | video | free | Amazon DynamoDB: paper explained | Arpit Bhayani | https://www.youtube.com/watch?v=LnqKfLcszEg | 93 |
 | 7 | Sat | Flash Sale | flash-sale | doc | premium | Flash Sale | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale | — |
@@ -1785,6 +1861,7 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 8 | Thu | LeetCode (option) | leetcode | doc | free | Design LeetCode | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode | — |
 | 8 | Thu | LeetCode (option) | leetcode | video | free | Design LeetCode (Online Judge) | Hello Interview | https://www.youtube.com/watch?v=1xHADtekTNg | 64 |
 | 8 | Thu | Maths: Bloom filter | — | video | free | Bloom Filters | ByteByteGo | https://www.youtube.com/watch?v=V3pzxngeLqw | 6 |
+| 8 | Thu | Maths: Bloom filter | — | doc | free | Bloom filter (derivation and optimal hash count) | Wikipedia | https://en.wikipedia.org/wiki/Bloom_filter | — |
 | 8 | Thu | Maths: Bloom filter | — | video | free | Bloom Filters explained by example | Hussein Nasser | https://www.youtube.com/watch?v=gBygn3cVP80 | 9 |
 | 8 | Thu | Maths: Bloom filter | — | video | free | How big tech checks your username in milliseconds (Bloom filters, tries and Redis in one design) | ByteMonk | https://www.youtube.com/watch?v=_l5Q5kKHtR8 | 11 |
 | 8 | Fri | Paper: Chubby | — | video | free | Camille Fournier on the Chubby lock service | PapersWeLove | https://www.youtube.com/watch?v=kX9Z0F-eTt4 | 45 |
@@ -1805,19 +1882,26 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 2 | Fri | Raw LLM SDKs and tool calling | — | video | free | Embeddings, vector databases, agents, RAG and MCP: how modern AI systems work | ByteMonk | https://www.youtube.com/watch?v=PByDzuOrkek | 10 |
 | 2 | Fri | Raw LLM SDKs and tool calling | — | doc | free | OpenAI Cookbook (raw SDK structured outputs and tool calling) | OpenAI | https://cookbook.openai.com/ | — |
 | 2 | Fri | Raw LLM SDKs and tool calling | — | doc | free | AI Engineer Roadmap | roadmap.sh | https://roadmap.sh/ai-engineer | — |
-| 5 | Thu | Hybrid RAG and reranking | — | video | free | How to build a scalable RAG system for AI apps (full architecture) | ByteMonk | https://www.youtube.com/watch?v=4KiiKQ9RVvA | 16 |
-| 5 | Thu | Hybrid RAG and reranking | — | doc | free | AI Engineering book resources (RAG and retrieval) | Chip Huyen | https://github.com/chiphuyen/aie-book | — |
-| 5 | Thu | Hybrid RAG and reranking | — | doc | free | Interactive RAG chunking and retrieval lab | Fanout.sh | https://fanout.sh | — |
+| 5 | Thu | Hybrid RAG and reranking | enterprise-hybrid-rag | video | free | How to build a scalable RAG system for AI apps (full architecture) | ByteMonk | https://www.youtube.com/watch?v=4KiiKQ9RVvA | 16 |
+| 5 | Thu | Hybrid RAG and reranking | enterprise-hybrid-rag | doc | free | Contextual Retrieval (BM25 + dense + reranking) | Anthropic Engineering | https://www.anthropic.com/engineering/contextual-retrieval | — |
+| 5 | Thu | Hybrid RAG and reranking | enterprise-hybrid-rag | doc | free | AI Engineering book resources (RAG and retrieval) | Chip Huyen | https://github.com/chiphuyen/aie-book | — |
+| 5 | Thu | Hybrid RAG and reranking | enterprise-hybrid-rag | doc | free | Interactive RAG chunking and retrieval lab | Fanout.sh | https://fanout.sh | — |
 | 8 | Thu | Context engineering and agent memory | — | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
 | 8 | Thu | Context engineering and agent memory | — | doc | free | Effective context engineering for AI agents | Anthropic Engineering | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | — |
 | 8 | Thu | Context engineering and agent memory | — | doc | free | AI Agents Roadmap | roadmap.sh | https://roadmap.sh/ai-agents | — |
-| 9 | Mon | Probabilistic engineering: evals and LLMOps | — | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
-| 9 | Mon | Probabilistic engineering: evals and LLMOps | — | doc | free | AI Engineering book resources (evaluation methodology) | Chip Huyen | https://github.com/chiphuyen/aie-book | — |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | ai-eval-observability-pipeline | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | ai-eval-observability-pipeline | doc | free | OWASP Top 10 for LLM Applications | OWASP | https://genai.owasp.org/llm-top-10/ | — |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | ai-eval-observability-pipeline | doc | free | RAGAS available metrics (faithfulness and recall) | RAGAS docs | https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/ | — |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | ai-eval-observability-pipeline | doc | free | DeepEval getting started (LLM unit tests & CI) | DeepEval docs | https://docs.confident-ai.com/docs/getting-started | — |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | ai-eval-observability-pipeline | doc | free | Langfuse evaluation overview | Langfuse docs | https://langfuse.com/docs/evaluation/overview | — |
+| 9 | Mon | Probabilistic engineering: evals and LLMOps | ai-eval-observability-pipeline | doc | free | AI Engineering book resources (evaluation methodology) | Chip Huyen | https://github.com/chiphuyen/aie-book | — |
 | 9 | Tue | LLM systems | — | doc | free | Building effective agents | Anthropic Engineering | https://www.anthropic.com/engineering/building-effective-agents | — |
 | 9 | Tue | LLM systems | — | doc | free | Model Context Protocol (MCP) introduction | MCP | https://modelcontextprotocol.io/introduction | — |
 | 9 | Tue | LLM systems | — | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
 | 9 | Tue | LLM systems | — | video | free | Embeddings, vector databases, agents, RAG and MCP: how modern AI systems work | ByteMonk | https://www.youtube.com/watch?v=PByDzuOrkek | 10 |
 | 9 | Tue | LLM systems | — | video | free | How to build a scalable RAG system for AI apps (full architecture) | ByteMonk | https://www.youtube.com/watch?v=4KiiKQ9RVvA | 16 |
+| 9 | Wed | Ingress, config, probes, HPA | — | doc | free | Kubernetes Ingress concepts | Kubernetes docs | https://kubernetes.io/docs/concepts/services-networking/ingress/ | — |
+| 9 | Wed | Ingress, config, probes, HPA | — | doc | free | Horizontal Pod Autoscaling (HPA) | Kubernetes docs | https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/ | — |
 | 9 | Wed | Ingress, config, probes, HPA | — | video | free | Kubernetes course: ConfigMap and Secret in the MongoDB demo | TechWorld with Nana | https://www.youtube.com/watch?v=X48VuDVv0do&t=4576s | 30 |
 | 9 | Wed | Ingress, config, probes, HPA | — | video | free | Kubernetes course: Ingress explained | TechWorld with Nana | https://www.youtube.com/watch?v=X48VuDVv0do&t=7312s | 22 |
 | 9 | Wed | Load balancers and single points of failure | — | video | free | How to avoid a single point of failure in distributed systems | Gaurav Sen | https://www.youtube.com/watch?v=-BOysyYErLY | 7 |
@@ -1837,13 +1921,16 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 9 | Thu | Job Scheduler (option) | job-scheduler | doc | free | Slack job queue | Hello Interview | https://www.hellointerview.com/learn/system-design/in-the-wild/slack-job-queue | — |
 | 9 | Thu | Job Scheduler (option) | job-scheduler | video | free | Job Scheduler: System Design Interview | interviewing.io | https://www.youtube.com/watch?v=Bt6mVg5ivyQ | 64 |
 | 9 | Thu | Maths: tail latency | — | video | free | Percentile tail latency explained (95%, 99%) | Hussein Nasser | https://www.youtube.com/watch?v=3JdQOExKtUY | 6 |
+| 9 | Thu | Maths: tail latency | — | doc | free | The Tail at Scale (Dean & Barroso) | Google Research | https://research.google/pubs/the-tail-at-scale/ | — |
 | 9 | Thu | Maths: tail latency | — | video | free | Achieving rapid response times in large online services (Jeff Dean) | O'Reilly | https://www.youtube.com/watch?v=1-3Ahy7Fxsc | 28 |
 | 9 | Fri | Paper: vLLM and PagedAttention | — | video | free | What is vLLM? Efficient AI inference for large language models | IBM Technology | https://www.youtube.com/watch?v=McLdlg5Gc9s | 5 |
 | 9 | Fri | Paper: vLLM and PagedAttention | — | video | free | Fast LLM Serving with vLLM and PagedAttention | Anyscale | https://www.youtube.com/watch?v=5ZlavKF_98U | 32 |
 | 9 | Sat | ChatGPT | chatgpt | doc | premium | ChatGPT | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt | — |
 | 9 | Sat | ChatGPT | chatgpt | doc | free | Anatomy of a high-throughput LLM inference system | vLLM | https://vllm.ai/blog/2025-09-05-anatomy-of-vllm | — |
 | 9 | Sat | ChatGPT | chatgpt | video | free | Design ChatGPT, mock interview | Aced (formerly Exponent) | https://www.youtube.com/watch?v=I9-PUPYZyiw | 35 |
+| 9 | Sat | LLD: movie ticket booking | — | repo | free | Movie ticket booking LLD and Java solution | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md | — |
 | 9 | Sat | LLD: movie ticket booking | — | video | free | LLD of BookMyShow (Hindi) | Concept && Coding | https://www.youtube.com/watch?v=wCyzvDn3Pp8 | 36 |
+| 9 | Sun | Capstone: observability | — | doc | free | OpenTelemetry Go getting started | OpenTelemetry docs | https://opentelemetry.io/docs/languages/go/getting-started/ | — |
 | 9 | Sun | Capstone: observability | — | video | free | Distributed tracing in microservices | ByteMonk | https://www.youtube.com/watch?v=XYvQHjWJJTE | 7 |
 | 9 | Sun | Capstone: observability | — | video | free | OpenTelemetry Go tutorial: tracing with Grafana and Tempo | Anton Putra | https://www.youtube.com/watch?v=ZIN7H00ulQw | 13 |
 | 9 | Week | DSA: timed mixed sets | — | video | free | Mock Google coding interview with a Meta intern | NeetCode | https://www.youtube.com/watch?v=46dZH7LDbf8 | 47 |
@@ -1855,7 +1942,9 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 10 | Tue | Long-running tasks | — | doc | free | Slack job queue | Hello Interview | https://www.hellointerview.com/learn/system-design/in-the-wild/slack-job-queue | — |
 | 10 | Tue | Long-running tasks | — | video | free | System Design Interview: Distributed Message Queue | System Design Interview | https://www.youtube.com/watch?v=iJLL-KPqBpM | 26 |
 | 10 | Tue | Long-running tasks | — | video | free | Message Queues in System Design Interviews | Hello Interview | https://www.youtube.com/watch?v=1ISRd0bS714 | 27 |
-| 10 | Wed | Inference economics | — | video | free | What is vLLM? Efficient AI inference for large language models | IBM Technology | https://www.youtube.com/watch?v=McLdlg5Gc9s | 5 |
+| 10 | Wed | Inference economics | llm-gateway-semantic-cache | doc | free | Assisted generation & speculative decoding | Hugging Face | https://huggingface.co/blog/assisted-generation | — |
+| 10 | Wed | Inference economics | llm-gateway-semantic-cache | doc | free | LiteLLM proxy & model routing docs | LiteLLM | https://docs.litellm.ai/docs/ | — |
+| 10 | Wed | Inference economics | llm-gateway-semantic-cache | video | free | What is vLLM? Efficient AI inference for large language models | IBM Technology | https://www.youtube.com/watch?v=McLdlg5Gc9s | 5 |
 | 10 | Wed | Inference economics | — | video | free | Fast LLM Serving with vLLM and PagedAttention | Anyscale | https://www.youtube.com/watch?v=5ZlavKF_98U | 32 |
 | 10 | Wed | Inference economics | — | doc | free | Anatomy of a high-throughput LLM inference system | vLLM | https://vllm.ai/blog/2025-09-05-anatomy-of-vllm | — |
 | 10 | Wed | Inference economics | — | doc | free | Inference memory and KV-cache lab | Fanout.sh | https://fanout.sh | — |
@@ -1864,6 +1953,7 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 10 | Thu | FB Post Search (option) | fb-post-search | doc | free | Design FB Post Search | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search | — |
 | 10 | Thu | FB Post Search (option) | fb-post-search | video | free | Design FB Post Search | Hello Interview | https://www.youtube.com/watch?v=l38XL9914fs | 68 |
 | 10 | Thu | Maths: queues and utilisation | — | video | free | Queueing theory (simple) | Liz Thompson | https://www.youtube.com/watch?v=ch0MRQcZSUE | 9 |
+| 10 | Thu | Maths: queues and utilisation | — | doc | free | Kingman's formula (queue wait and variance) | Wikipedia | https://en.wikipedia.org/wiki/Kingman%27s_formula | — |
 | 10 | Thu | Maths: queues and utilisation | — | doc | free | Using load shedding to avoid overload | Amazon Builders' Library | https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/ | — |
 | 10 | Fri | Paper: Understanding Inverse Document Frequency | — | video | free | Term Frequency Inverse Document Frequency (TF-IDF) explained | DataMListic | https://www.youtube.com/watch?v=zLMEnNbdh4Q | 9 |
 | 10 | Fri | Paper: Understanding Inverse Document Frequency | — | video | free | Inverted index: the data structure behind search engines | Arpit Bhayani | https://www.youtube.com/watch?v=iHHqnyThrqE | 15 |
@@ -1871,12 +1961,13 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 10 | Sat | FB News Feed | fb-news-feed | doc | free | Design FB News Feed | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed | — |
 | 10 | Sat | FB News Feed | fb-news-feed | video | free | Design FB News Feed | Hello Interview | https://www.youtube.com/watch?v=Qj4-GruzyDU | 26 |
 | 10 | Sat | LLD: in-memory database | — | repo | free | LLD problems with Java solutions | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design | — |
+| 10 | Sun | Capstone: load test | — | doc | free | Grafana k6 load testing docs | Grafana k6 | https://grafana.com/docs/k6/latest/ | — |
 | 10 | Sun | Capstone: load test | — | video | free | How to do performance testing with k6 | Alex Hyett | https://www.youtube.com/watch?v=ghuo8m7AXEM | 10 |
 | 10 | Sun | Mock: watch one first | — | video | free | Senior mock interview: design an e-commerce platform | Hello Interview | https://www.youtube.com/watch?v=RuGY_1pap74 | 72 |
 | 10 | Week | Story: architecture walkthrough | — | video | free | System Design Interview: a step-by-step guide | ByteByteGo | https://www.youtube.com/watch?v=i7twT3x5yv8 | 10 |
 | 10 | Week | DSA: interview format | — | video | free | Mock Google coding interview with a Meta intern | NeetCode | https://www.youtube.com/watch?v=46dZH7LDbf8 | 47 |
 | 11 | Mon | Flink and stream processing | — | doc | partial | Flink deep dive | Hello Interview | https://www.hellointerview.com/learn/system-design/deep-dives/flink | — |
-| 11 | Mon | Flink and stream processing | — | doc | free | Timely stream processing (event time, watermarks) | Apache Flink docs | https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/ | — |
+| 11 | Mon | Flink and stream processing | — | doc | free | Event time, watermarks and streams concepts | Confluent docs | https://docs.confluent.io/platform/current/streams/concepts.html | — |
 | 11 | Mon | Flink and stream processing | — | video | free | Event Time and Watermarks | Ververica | https://www.youtube.com/watch?v=QVDJFZVHZ3c | 12 |
 | 11 | Tue | Big-data data structures | — | doc | premium | Data Structures for Big Data | Hello Interview | https://www.hellointerview.com/learn/system-design/deep-dives/data-structures-for-big-data | — |
 | 11 | Tue | Big-data data structures | — | doc | free | Probabilistic data types (Bloom, HyperLogLog, count-min, top-k) | Redis docs | https://redis.io/docs/latest/develop/data-types/probabilistic/ | — |
@@ -1894,12 +1985,15 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 11 | Thu | YouTube Top K (option) | youtube-top-k | video | free | Top-K System Design Interview Breakdown | Hello Interview | https://www.youtube.com/watch?v=y-tA2NW4LNY | 92 |
 | 11 | Thu | YouTube Top K (option) | youtube-top-k | video | free | Top K Problem (Heavy Hitters) | System Design Interview | https://www.youtube.com/watch?v=kx-XDoPjoHw | 36 |
 | 11 | Thu | Maths: count-min sketch | — | video | free | Count-min sketch: counting a stream of data | Tech Dummies | https://www.youtube.com/watch?v=ibxXO-b14j4 | 20 |
+| 11 | Thu | Maths: count-min sketch | — | doc | free | Count–min sketch (error bounds derivation) | Wikipedia | https://en.wikipedia.org/wiki/Count%E2%80%93min_sketch | — |
 | 11 | Fri | Paper: Probabilistic Counting (Flajolet and Martin) | — | video | free | Hyperloglog and Cardinality Estimation | Arpit Bhayani | https://www.youtube.com/watch?v=tOsb-tFoPCg | 13 |
 | 11 | Fri | Paper: Probabilistic Counting (Flajolet and Martin) | — | video | free | HyperLogLog: Facebook's algorithm to count distinct elements | Gaurav Sen | https://www.youtube.com/watch?v=eV1haPUt0NU | 11 |
 | 11 | Sat | Ad Click Aggregator | ad-click-aggregator | doc | free | Design an ad click aggregator | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator | — |
 | 11 | Sat | Ad Click Aggregator | ad-click-aggregator | video | free | Design an Ad Click Aggregator | Hello Interview | https://www.youtube.com/watch?v=Zcv_899yqhI | 62 |
 | 11 | Sat | Ad Click Aggregator | ad-click-aggregator | doc | free | How Razorpay built real-time anomaly detection with Amazon MSK | AWS Big Data Blog | https://aws.amazon.com/blogs/big-data/how-razorpay-built-real-time-anomaly-detection-with-amazon-msk/ | — |
 | 11 | Sat | LLD: Git-like version control | — | repo | free | LLD problems with Java solutions | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design | — |
+| 11 | Sun | Capstone: failure injection in CI | — | repo | free | Toxiproxy (TCP fault injection proxy) | Shopify | https://github.com/Shopify/toxiproxy | — |
+| 11 | Sun | Capstone: failure injection in CI | — | doc | free | DeepEval getting started (golden eval gate in CI) | DeepEval docs | https://docs.confident-ai.com/docs/getting-started | — |
 | 11 | Sun | Capstone: failure injection in CI | — | video | free | Chaos engineering with Toxiproxy | Diego Pacheco | https://www.youtube.com/watch?v=GVLQPE11Re0 | 14 |
 | 11 | Sun | Capstone: failure injection in CI | — | video | free | GitHub Actions: basic concepts and a CI/CD pipeline with Docker | TechWorld with Nana | https://www.youtube.com/watch?v=R8_veQiYBjI | 32 |
 | 11 | Week | Story: your six STAR stories | — | video | free | Behavioral interview: common questions broken down | Hello Interview | https://www.youtube.com/watch?v=CAda15Tawlg | 67 |
@@ -1928,10 +2022,14 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 12 | Thu | Robinhood (option) | robinhood | video | free | Design Robinhood: System Design Interview | interviewing.io | https://www.youtube.com/watch?v=q3H4pHuMBBM | 65 |
 | 12 | Thu | Robinhood (option) | robinhood | video | free | Inside a real high-frequency trading system | ByteMonk | https://www.youtube.com/watch?v=iwRaNYa8yTw | 11 |
 | 12 | Thu | Maths: geohash precision | — | video | free | Geohash: deep intuitive understanding in under 7 minutes | Jim O'Flaherty | https://www.youtube.com/watch?v=UaMzra18TD8 | 7 |
+| 12 | Thu | Maths: geohash precision | — | doc | free | Geohash (grid subdivision and precision table) | Wikipedia | https://en.wikipedia.org/wiki/Geohash | — |
+| 12 | Thu | Maths: geohash precision | — | doc | free | H3 hexagonal hierarchical spatial index docs | Uber H3 | https://h3geo.org/docs/ | — |
 | 12 | Fri | Paper: MyRocks | — | video | free | MyRocks at Facebook and a Roadmap | Percona | https://www.youtube.com/watch?v=Hd-sT7DmzKM | 12 |
 | 12 | Sat | Uber | uber | doc | free | Design a ride-sharing service like Uber | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber | — |
 | 12 | Sat | Uber | uber | video | free | Design Uber | Hello Interview | https://www.youtube.com/watch?v=lsKU38RKQSo | 63 |
 | 12 | Sat | Uber | uber | video | free | Uber system design: WebSockets and event-driven architecture | ByteMonk | https://www.youtube.com/watch?v=2WYjtfRyHzQ | 19 |
+| 12 | Sun | Capstone: README, diagram and blog post | — | doc | free | Architecture patterns & RFC guide | Martin Fowler | https://martinfowler.com/articles/patterns-of-distributed-systems/ | — |
+| 12 | Sun | Capstone: README, diagram and blog post | — | video | free | What Is a Design Doc in Software Engineering? (full example) | Clément Mihailescu | https://www.youtube.com/watch?v=bgHL41e7vgI | 16 |
 | 12 | Week | Mocks: watch a full one first | — | video | free | Design Robinhood, mock interview | interviewing.io | https://www.youtube.com/watch?v=q3H4pHuMBBM | 65 |
 | 12 | Week | DSA: interview format | — | video | free | Google coding interview with a Google software engineer | Sajjaad Khader | https://www.youtube.com/watch?v=Ebyesd3mPAA | 27 |
 | 13 | Sat | Mock: wallet and double-entry ledger | — | video | free | Double-entry accounting in 2 minutes | Accounting Stuff | https://www.youtube.com/watch?v=cjO8qHM5Wjg | 4 |
@@ -1945,6 +2043,7 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | 4–11 | Sat | LLD in Java | — | video | free | Concept && Coding LLD playlists (Hindi) | Concept && Coding | https://www.youtube.com/@ConceptAndCodingByShrayansh/playlists | — |
 | Extra | — | YouTube | youtube | doc | free | Design YouTube | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/youtube | — |
 | Extra | — | YouTube | youtube | video | free | Design YouTube | Hello Interview | https://www.youtube.com/watch?v=IUrQ5_g3XKs | 43 |
+| Extra | — | Tinder | tinder | doc | free | Design Tinder | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/tinder | — |
 | Extra | — | Tinder | tinder | video | free | Design Tinder | Hello Interview | https://www.youtube.com/watch?v=18Fg5Akhkqw | 73 |
 | Extra | — | Instagram | instagram | doc | premium | Instagram | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/instagram | — |
 | Extra | — | Instagram | instagram | doc | free | Design Instagram | AlgoMaster | https://algomaster.io/learn/system-design-interviews/design-instagram | — |
@@ -1956,6 +2055,56 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | Extra | — | Metrics Monitoring | metrics-monitoring | video | free | How do time series databases work? | Hello Interview | https://www.youtube.com/watch?v=Qd76ZmfRs_Q | 37 |
 | Extra | — | Paper: Designing Access Methods: The RUM Conjecture | — | video | free | Understanding database trade-offs: the RUM conjecture, paper explained | Arpit Bhayani | https://www.youtube.com/watch?v=ZxvulmKXIto | 8 |
 | Extra | — | Reading papers | — | video | free | My process of reading, understanding and remembering research papers | Arpit Bhayani | https://www.youtube.com/watch?v=V5-KxHdmbDo | 14 |
+| Extra | — | Yelp (geo search) | yelp | doc | free | H3 geospatial indexing docs | Uber H3 | https://h3geo.org/docs/ | — |
+| Extra | — | Yelp (geo search) | yelp | video | free | Proximity Search and Geospatial Indexes Explained | Hello Interview | https://www.youtube.com/watch?v=dQXdSxn7d1g | 17 |
+| Extra | — | S3-like blob store | s3-like-blob-store | doc | free | What is Amazon S3? (storage, durability, multipart) | AWS docs | https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html | — |
+| Extra | — | S3-like blob store | s3-like-blob-store | video | free | Object Storage in System Design Interviews | Hello Interview | https://www.youtube.com/watch?v=RvaMHMxHjp4 | 13 |
+| Extra | — | Online/offline indicator | online-offline-indicator | doc | free | Implementing health checks (heartbeats and TTLs) | AWS Builders' Library | https://aws.amazon.com/builders-library/implementing-health-checks/ | — |
+| Extra | — | Online/offline indicator | online-offline-indicator | video | free | How WebSockets work (vs polling and long polling) | ByteMonk | https://www.youtube.com/watch?v=pnj3Jbho5Ck | 5 |
+| Extra | — | Recommendation engine | recommendation-engine | doc | free | TAO: the power of the graph (offline/online serving) | Meta Engineering | https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/ | — |
+| Extra | — | Recommendation engine | recommendation-engine | video | free | Design FB News Feed | Hello Interview | https://www.youtube.com/watch?v=Qj4-GruzyDU | 26 |
+| Extra | — | Price tracking service | price-tracking-service | doc | free | System Design Primer (async scrapers and queues) | GitHub | https://github.com/donnemartin/system-design-primer | — |
+| Extra | — | Price tracking service | price-tracking-service | video | free | Design a Web Crawler | Hello Interview | https://www.youtube.com/watch?v=krsuaUp__pM | 65 |
+| Extra | — | Live stream with a CDN | live-stream-with-cdn | doc | free | Design YouTube (video segments and CDN fan-out) | Hello Interview | https://www.hellointerview.com/learn/system-design/problem-breakdowns/youtube | — |
+| Extra | — | Live stream with a CDN | live-stream-with-cdn | video | free | Design YouTube | Hello Interview | https://www.youtube.com/watch?v=IUrQ5_g3XKs | 43 |
+| Extra | — | Deep research agent | deep-research-agent | doc | free | How we built our multi-agent research system | Anthropic Engineering | https://www.anthropic.com/engineering/multi-agent-research-system | — |
+| Extra | — | Deep research agent | deep-research-agent | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
+| Extra | — | Autonomous PR reviewer | autonomous-pr-reviewer | doc | free | Building effective agents (evaluator-optimizer loops) | Anthropic Engineering | https://www.anthropic.com/research/building-effective-agents | — |
+| Extra | — | Autonomous PR reviewer | autonomous-pr-reviewer | video | free | AI agent system design explained | Aishwarya Srinivasan | https://www.youtube.com/watch?v=mwN75EiGfCE | 27 |
+| Extra | — | Payment gateway | payment-gateway-like-razorpay | doc | free | PaymentIntents lifecycle and state machine | Stripe docs | https://docs.stripe.com/payments/paymentintents/lifecycle | — |
+| Extra | — | Payment gateway | payment-gateway-like-razorpay | doc | free | How to avoid double payments | Airbnb Engineering | https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb | — |
+| Extra | — | Payment gateway | payment-gateway-like-razorpay | video | free | Payment gateway, payment processor and payment security explained | ByteMonk | https://www.youtube.com/watch?v=hWQCiO04CXk | 7 |
+| Extra | — | Agentic checkout gateway | agentic-checkout-gateway | doc | free | Model Context Protocol (MCP) introduction | MCP | https://modelcontextprotocol.io/introduction | — |
+| Extra | — | Agentic checkout gateway | agentic-checkout-gateway | doc | free | OWASP Top 10 for LLM Applications | OWASP | https://genai.owasp.org/llm-top-10/ | — |
+| Extra | — | Agentic checkout gateway | agentic-checkout-gateway | video | free | Embeddings, vector databases, agents, RAG and MCP | ByteMonk | https://www.youtube.com/watch?v=PByDzuOrkek | 10 |
+| Extra | — | Payout system | payout-system | doc | free | Payouts overview (async settlement and failures) | Stripe docs | https://docs.stripe.com/payouts | — |
+| Extra | — | Payout system | payout-system | video | free | System design: global payment processing (PayPal) | ByteMonk | https://www.youtube.com/watch?v=7MXV7RfNtv0 | 22 |
+| Extra | — | Real-time fraud detection | real-time-fraud-detection | doc | free | Stripe Radar overview (rules + ML scoring budget) | Stripe docs | https://docs.stripe.com/radar | — |
+| Extra | — | Real-time fraud detection | real-time-fraud-detection | doc | free | How Razorpay built real-time anomaly detection with Amazon MSK | AWS Big Data Blog | https://aws.amazon.com/blogs/big-data/how-razorpay-built-real-time-anomaly-detection-with-amazon-msk/ | — |
+| Extra | — | Real-time fraud detection | real-time-fraud-detection | video | free | How Razorpay and streaming pipelines detect anomalies | ByteMonk | https://www.youtube.com/watch?v=hrvx8Nv9eQA | 9 |
+| Extra | — | Stock order system | stock-order-system | doc | free | The LMAX Architecture | Martin Fowler | https://martinfowler.com/articles/lmax.html | — |
+| Extra | — | Stock order system | stock-order-system | video | free | Inside a real high-frequency trading system | ByteMonk | https://www.youtube.com/watch?v=iwRaNYa8yTw | 11 |
+| Extra | — | Reconciliation and settlement | reconciliation-and-merchant-settlement | doc | free | Reconciliation in Payment | ByteByteGo | https://bytebytego.com/guides/reconciliation-in-payment/ | — |
+| Extra | — | Reconciliation and settlement | reconciliation-and-merchant-settlement | video | free | Design a Payment System | Code with Lucian | https://www.youtube.com/watch?v=olfaBgJrUBI | 32 |
+| Extra | — | Double-entry wallet ledger | wallet-with-a-double-entry-ledger | doc | free | Accounting Patterns (double-entry narrative) | Martin Fowler | https://martinfowler.com/eaaDev/AccountingNarrative.html | — |
+| Extra | — | Double-entry wallet ledger | wallet-with-a-double-entry-ledger | doc | free | TigerBeetle architecture (immutable ledger engine) | TigerBeetle | https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/ARCHITECTURE.md | — |
+| Extra | — | Double-entry wallet ledger | wallet-with-a-double-entry-ledger | video | free | Banking Ledger: system design interview | interviewing.io | https://www.youtube.com/watch?v=AfkWaDALUsM | 63 |
+| Extra | — | Subscription billing and dunning | subscription-billing-and-dunning | doc | free | Subscriptions billing overview and retries | Stripe docs | https://docs.stripe.com/billing/subscriptions/overview | — |
+| Extra | — | Subscription billing and dunning | subscription-billing-and-dunning | video | free | Idempotency and intelligent retry (PayPal) | ByteMonk | https://www.youtube.com/watch?v=S3nq_Iq4eMI | 10 |
+| Extra | — | Payment router or switch | payment-router-or-switch | repo | free | Hyperswitch, open-source payments switch | Juspay | https://github.com/juspay/hyperswitch | — |
+| Extra | — | Payment router or switch | payment-router-or-switch | video | free | What is payment orchestration? (what Hyperswitch is for) | Juspay Hyperswitch | https://www.youtube.com/watch?v=soGqIo9KxsM | 5 |
+| Extra | — | LLD: Pub-Sub / Message Broker | — | repo | free | In-memory Pub-Sub system LLD (Java) | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/pub-sub-system.md | — |
+| Extra | — | LLD: Digital Wallet | — | repo | free | Digital wallet service LLD (Java) | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/digital-wallet-service.md | — |
+| Extra | — | LLD: Music Player | — | repo | free | Music streaming service LLD (Java) | awesome-low-level-design | https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/music-streaming-service.md | — |
+| Extra | — | URL Shortener guide | bitly | doc | free | URL shortening system design | SystemDesign.one | https://systemdesign.one/url-shortening-system-design/ | — |
+| Extra | — | WhatsApp storage at scale | whatsapp | doc | free | How Discord stores trillions of messages | Discord Engineering | https://discord.com/blog/how-discord-stores-trillions-of-messages | — |
+| Extra | — | Queue backlogs resilience | — | doc | free | Avoiding insurmountable queue backlogs | AWS Builders' Library | https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/ | — |
+| Extra | — | Collaborative editor (CRDTs) | collaborative-editor-crdt | doc | free | CRDT.tech: Conflict-free Replicated Data Types overview | CRDT.tech | https://crdt.tech/ | — |
+| Extra | — | Collaborative editor (CRDTs) | collaborative-editor-crdt | doc | free | Operational Transformation vs CRDTs explained | Martin Kleppmann | https://martin.kleppmann.com/2020/07/06/crdt-hard-parts-hydra.html | — |
+| Extra | — | Collaborative editor (CRDTs) | collaborative-editor-crdt | video | free | CRDTs: The Hard Parts | Martin Kleppmann | https://www.youtube.com/watch?v=x7drE24geUw | 48 |
+| Extra | — | Observability and tracing | observability-silent-failure-triage | doc | free | OpenTelemetry observability primer (traces, metrics, logs) | OpenTelemetry | https://opentelemetry.io/docs/concepts/observability-primer/ | — |
+| Extra | — | Observability and tracing | observability-silent-failure-triage | doc | free | Service Level Objectives and Error Budgets (Google SRE Book) | Google SRE | https://sre.google/sre-book/service-level-objectives/ | — |
+| Extra | — | Observability and tracing | observability-silent-failure-triage | video | free | Event-Driven Architecture: How Netflix and Uber Handle Billions of Events | ByteMonk | https://www.youtube.com/watch?v=hrvx8Nv9eQA | 9 |
 
 ### Free channels, and when to use each
 
@@ -1975,5 +2124,9 @@ Use them in this order: watch the video for the idea, answer the why-question yo
 | Fanout.sh | Interactive labs: capacity, RAG chunking, KV-cache, tokenizer, agent control room | 2, 5, 8–10 | https://fanout.sh |
 | roadmap.sh | Free AI Engineer, AI Agents and System Design skill trees | All | https://roadmap.sh/ai-engineer |
 | Anthropic Engineering | Production blueprints for workflows, agents and context engineering | 8–9 | https://www.anthropic.com/engineering/building-effective-agents |
+| SystemDesign.one | Free visual system design case studies and cheat sheets | All | https://systemdesign.one/ |
+| Jordan has no life | DDIA deep dives, isolation levels, Dynamo, CRDTs | 2, 7 | https://www.youtube.com/@jordanhasnolife5163 |
+| AWS Builders' Library | Production resilience: idempotency, retries, backoff, static stability, backlogs | 4–10 | https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ |
+| Stripe Engineering | Idempotency, webhooks, online migrations, PCI compliance, payouts | 1, 3, 6, 8 | https://stripe.com/blog/online-migrations |
 
 Rule: start with one resource per topic (the first video), add the others only if it did not click, and always after your own attempt.

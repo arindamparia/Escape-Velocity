@@ -4,6 +4,7 @@ import { today } from '../lib/clock'
 import { MAX_CARDS_PER_DAY, dueCards, planCardRows, reviewedOnDay } from '../lib/srs'
 import { plan } from '../lib/plan'
 import { TextBlock } from '../ui/Html'
+import { InfoTip } from '../ui/InfoTip'
 import { usePage } from '../ui/hooks'
 
 /** Why-question flashcards: the front is the question from a concept or infra task, the back is your own note. */
@@ -32,7 +33,17 @@ export function FlashcardTool() {
   return (
     <div class="stack">
       <p class="muted">Every concept or infra night’s “Why:” question becomes a card once you’ve written your note. At most {MAX_CARDS_PER_DAY} a day, so it never piles up.</p>
-      <div class="row"><span class="chip">{reviewedToday} of {MAX_CARDS_PER_DAY} reviewed today</span><span class="chip">{eligible.length} in your deck</span><span class="chip">{queue.length} due now</span></div>
+      <div class="row" style="align-items:center">
+        <span class="chip">{reviewedToday} of {MAX_CARDS_PER_DAY} reviewed today</span>
+        <span class="chip">{eligible.length} in your deck</span>
+        <span class="chip">{queue.length} due now</span>
+        <InfoTip
+          title="Leitner intervals"
+          summary="Every card you answer moves up or down a box. Good advances it; Again drops it back to Box 1 so weak concepts return tomorrow."
+          formula="Box 1: 1d · Box 2: 3d · Box 3: 7d · Box 4: 14d · Box 5: 30d"
+          rule={`Capped at ${MAX_CARDS_PER_DAY} reviews/day so missed days never turn into a backlog.`}
+        />
+      </div>
       {!study ? <div class="skeleton" /> : !card ? (
         <div class="empty">{eligible.length === 0 ? 'No cards yet. Write a why-note on a concept or infra night and its card appears here.' : reviewedToday >= MAX_CARDS_PER_DAY ? 'That’s ten for today. The rest will keep.' : 'Nothing due. Come back tomorrow.'}</div>
       ) : (

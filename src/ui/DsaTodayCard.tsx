@@ -1,13 +1,17 @@
-// Calm **one-question-at-a-time** Daily 3 coding card and IST LeetCode contest strip.
+// Calm **one-question-at-a-time** Daily 3 coding card, LeetCode Daily bonus strip, and day-aware IST contest strip.
 // By default hides the other 2 questions so you focus completely on the current one;
 // once solved, it automatically moves you to Question 2, then Question 3, then Done.
 import { useMemo, useState } from 'preact/hooks'
+import { leetcodeUrl, slugFromProblemUrl } from '../../shared/constants'
+import type { LeetCodeDaily } from '../../shared/state'
 import { engine, openOverlay } from '../lib/app'
+import { formatShort, kolkataToday } from '../lib/dates'
 import { buildRunIndex, buildSolvedIndex, dailyTriadProgress, pickTodayDsa, type DailyTriadItem } from '../lib/dsaEngine'
 import { DSA_PATTERN_BY_ID, problemUrl, type DsaProblem } from '../lib/dsaSheet'
-import { formatContestIst, leetcodeContests, leetcodeProfile, loadLeetCode } from '../lib/leetcode'
-import { algotracker, algoTrackerProblemUrl, algotrackerSyncMap, loadSolved } from '../lib/solved'
+import { formatContestIst, leetcodeContests, leetcodeProfile, selectContestsForDay } from '../lib/leetcode'
+import { algotracker, algoTrackerProblemUrl, algotrackerSyncMap } from '../lib/solved'
 import { startTimer } from '../tools/timer'
+import { Stamp } from './Doodles'
 import { Icon } from './Icon'
 
 function sourceLabel(src: 'manual' | 'algotracker' | 'leetcode'): string {
@@ -20,6 +24,68 @@ function guideText(item: DailyTriadItem): string {
   if (item.role === 'Boss hard') return 'Sunday boss problem — spend 40 minutes thinking before taking any hint.'
   if (item.role === 'Speed redo') return 'Quick redo from two weeks ago — aim to solve it cleanly in under 25 minutes.'
   return 'Last one today — a different pattern to keep your range sharp.'
+}
+
+function dailyTimerMin(diff: LeetCodeDaily['difficulty']): number {
+  return diff === 'Easy' ? 15 : diff === 'Hard' ? 40 : 25
+}
+
+export function isDailySolvedToday(daily: LeetCodeDaily | null, todayYmd: string): boolean {
+  if (!daily) return false
+  const slug = daily.titleSlug.toLowerCase()
+  const inLog = engine.state.value.problemLog.some((p) => p.loggedOn === todayYmd && slugFromProblemUrl(p.url) === slug)
+  if (inLog) return true
+  const inLc = (leetcodeProfile.value.profile?.recentSubmissions ?? []).some(
+    (s) => s.titleSlug.toLowerCase() === slug && kolkataToday(s.timestamp * 1000) === todayYmd,
+  )
+  return inLc
+}
+
+function DailyChallengeBar({ daily, todayYmd, compact = true }: { daily: LeetCodeDaily; todayYmd: string; compact?: boolean }) {
+  const done = isDailySolvedToday(daily, todayYmd)
+  const diffLower = daily.difficulty.toLowerCase() as 'easy' | 'medium' | 'hard'
+  const timerMin = dailyTimerMin(daily.difficulty)
+  const numId = /^\d+$/.test(daily.frontendId) ? Number(daily.frontendId) : null
+  const url = leetcodeUrl(daily.titleSlug)
+  const tags = (daily.topicTags ?? []).slice(0, compact ? 2 : 3)
+  const dateLabel = /^\d{4}-\d{2}-\d{2}$/.test(daily.date) ? formatShort(daily.date) : daily.date
+
+  return (
+    <div class={compact ? 'lc-daily-bar' : 'contest-strip__item lc-daily-bar--standalone'} data-testid="lc-daily-bar">
+      <div class="lc-daily-bar__main">
+        <div class="row" style="gap:0.45rem;align-items:baseline;flex-wrap:wrap">
+          <span class="lc-daily-bar__kicker">{compact ? `Bonus · LeetCode Daily (${dateLabel})` : `LeetCode Daily · ${dateLabel}`}</span>
+          {done ? (
+            <span class="small dsa-card__solved"><Icon name="check" /> Done today</span>
+          ) : null}
+        </div>
+        <div class="row" style="gap:0.4rem;align-items:baseline;flex-wrap:wrap">
+          <a href={url} target="_blank" rel="noopener noreferrer" class="lc-daily-bar__title">
+            <strong>{daily.frontendId ? `#${daily.frontendId} ` : ''}{daily.title}</strong>
+          </a>
+          <span class={`chip chip--${diffLower}`}>{diffLower}</span>
+          {tags.map((tag) => <span key={tag} class="chip">{tag}</span>)}
+          {typeof daily.acRate === 'number' ? <span class="small muted mono">{daily.acRate}% AC</span> : null}
+        </div>
+      </div>
+      <div class="row lc-daily-bar__actions" style="gap:0.45rem;flex-wrap:wrap;align-items:center">
+        <a class="btn btn--small" href={url} target="_blank" rel="noopener noreferrer">Solve ↗</a>
+        <button
+          type="button"
+          class="btn btn--small btn--ghost"
+          onClick={() => startTimer('dsa', timerMin, { label: daily.title })}
+        >{timerMin}m</button>
+        <button
+          type="button"
+          class="btn btn--small btn--ghost"
+          onClick={() => openOverlay({ kind: 'log', difficulty: diffLower, title: daily.title, url })}
+        >Log</button>
+        {numId !== null ? (
+          <a class="small muted" href={algoTrackerProblemUrl(numId)} target="_blank" rel="noopener noreferrer">AlgoTracker #{numId}</a>
+        ) : null}
+      </div>
+    </div>
+  )
 }
 
 export function DsaTodayCard({
@@ -55,6 +121,7 @@ export function DsaTodayCard({
     [todayYmd, state.problemLog, pick.triad, runIndex],
   )
   const syncMap = algotrackerSyncMap.value
+  const daily = leetcodeContests.value.daily
 
   if (!pick.triad.length) return null
 
@@ -75,10 +142,6 @@ export function DsaTodayCard({
   const hintLabel = (lvl: number) =>
     lvl === 0 ? 'Hint' : lvl === 1 ? 'Hint 2/3' : lvl === 2 ? 'Hint 3/3' : 'Hide hints'
   const swap = (p: DsaProblem) => setSkipped((prev) => (prev.includes(p.slug) ? prev : [...prev, p.slug]))
-  const syncAll = () => {
-    void loadSolved(true)
-    void loadLeetCode(true)
-  }
 
   const content = (
     <>
@@ -98,18 +161,18 @@ export function DsaTodayCard({
           </span>
           <span class="small muted" data-testid="daily3-count">{progress.done} of 3 solved today</span>
         </div>
-        <div class="row" style="gap:0.35rem;flex-wrap:wrap">
-          <button type="button" class="btn btn--small btn--ghost" onClick={() => setShowAll((v) => !v)}>
-            {showAll ? 'Focus on current' : 'Show all 3'}
-          </button>
-          <button type="button" class="btn btn--small btn--ghost" onClick={syncAll}>Sync</button>
-        </div>
+        <button type="button" class="btn btn--link small muted" onClick={() => setShowAll((v) => !v)}>
+          {showAll ? 'Focus on current' : 'All 3'}
+        </button>
       </div>
 
       {allDone && !showAll ? (
-        <p class="m0 small dsa-card__solved">
-          <Icon name="check" /> All 3 coding questions done today. Rest or click “Show all 3” to review.
-        </p>
+        <div class="guided-done guided-step-anim">
+          <Stamp top="Daily 3" bottom="done" />
+          <p class="m0 small dsa-card__solved">
+            <Icon name="check" /> All 3 coding questions done today. Rest or open “All 3” to review.
+          </p>
+        </div>
       ) : (
         <div class="stack" style="gap:0.75rem">
           {pick.alreadyCleared.length > 0 ? (
@@ -132,7 +195,7 @@ export function DsaTodayCard({
             return (
               <div
                 key={`${item.slot}-${p.slug}`}
-                class={`guided-problem${solvedToday ? ' guided-problem--done' : ''}`}
+                class={`guided-problem guided-step-anim${solvedToday ? ' guided-problem--done' : ''}`}
                 data-slot={String(item.slot)}
                 data-problem={p.slug}
               >
@@ -176,10 +239,14 @@ export function DsaTodayCard({
                     class="btn btn--small btn--ghost"
                     onClick={() => openOverlay({ kind: 'log', difficulty: p.difficulty, title: p.title, url: problemUrl(p) })}
                   >I solved it</button>
-                  <button type="button" class="btn btn--small btn--ghost" aria-expanded={lvl > 0} onClick={() => cycleHint(p.slug, item.slot)}>
+                </div>
+                <div class="dsa-card__utils small muted">
+                  <button type="button" class="btn btn--link small muted" aria-expanded={lvl > 0} onClick={() => cycleHint(p.slug, item.slot)}>
                     {hintLabel(lvl)}
                   </button>
-                  <button type="button" class="btn btn--small btn--ghost" onClick={() => swap(p)}>Different question</button>
+                  <span aria-hidden="true">·</span>
+                  <button type="button" class="btn btn--link small muted" onClick={() => swap(p)}>Different question</button>
+                  <span aria-hidden="true">·</span>
                   <a class="small muted" href={algoTrackerProblemUrl(p.lcNumber)} target="_blank" rel="noopener noreferrer">AlgoTracker #{p.lcNumber}</a>
                 </div>
                 {lvl > 0 ? (
@@ -200,6 +267,8 @@ export function DsaTodayCard({
           })}
         </div>
       )}
+
+      {daily ? <DailyChallengeBar daily={daily} todayYmd={todayYmd} compact /> : null}
     </>
   )
 
@@ -214,19 +283,26 @@ export function DsaTodayCard({
   )
 }
 
-export function ContestStrip({ compact = false }: { compact?: boolean }) {
+export function ContestStrip({ compact = false, nowMs }: { compact?: boolean; nowMs?: number }) {
   const cState = leetcodeContests.value
   const pState = leetcodeProfile.value
   const profile = pState.profile
-  const shown = compact ? cState.contests.slice(0, 1) : cState.contests.slice(0, 2)
+  const refNow = nowMs ?? Date.now()
+  const todayYmd = kolkataToday(refNow)
+  const slots = useMemo(
+    () => selectContestsForDay(cState.contests, cState.pastContests, refNow),
+    [cState.contests, cState.pastContests, refNow],
+  )
   const daily = cState.daily
+
+  if (!slots.length && (!daily || compact)) return null
 
   return (
     <section class="card contest-strip stack" data-testid="contest-strip" aria-label="LeetCode contests">
       <div class="row row--between" style="gap:0.6rem;flex-wrap:wrap">
         <div>
           <p class="eyebrow m0">LeetCode contests · IST</p>
-          <p class="small muted m0">Weekly every Sun 8:00 AM IST · Biweekly alt-Sat 8:00 PM IST</p>
+          <p class="small muted m0">Weekly Sun 8:00 AM · Biweekly alt-Sat 8:00 PM IST</p>
         </div>
         {profile?.rating ? (
           <span class="chip chip--accent mono" data-testid="lc-rating">
@@ -237,33 +313,45 @@ export function ContestStrip({ compact = false }: { compact?: boolean }) {
         ) : null}
       </div>
       <div class="contest-strip__grid">
-        {shown.map((c) => {
-          const t = formatContestIst(c.startTime)
+        {slots.map(({ contest: c, mode }) => {
+          const t = formatContestIst(c.startTime, refNow)
+          const href = `https://leetcode.com/contest/${c.titleSlug}/`
           return (
-            <div key={c.titleSlug} class="contest-strip__item">
+            <div key={`${mode}-${c.titleSlug}`} class="contest-strip__item" data-mode={mode}>
               <div>
-                <a href={`https://leetcode.com/contest/${c.titleSlug}/`} target="_blank" rel="noopener noreferrer">
-                  <strong>{c.title}</strong>
-                </a>
-                <div class="small muted">{t.label} · <span class="mono">{t.countdown}</span></div>
+                <div class="row" style="gap:0.4rem;align-items:center;flex-wrap:wrap">
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    <strong>{c.title}</strong>
+                  </a>
+                  <span class={`chip${mode === 'live' ? ' chip--accent' : ''}`}>
+                    {mode === 'virtual' ? 'Virtual · 90m' : mode === 'live' ? 'Live now' : 'Upcoming'}
+                  </span>
+                </div>
+                <div class="small muted">
+                  {mode === 'virtual' ? `Ended ${t.label}` : <>{t.label} · <span class="mono">{t.countdown}</span></>}
+                </div>
               </div>
               <div class="row" style="gap:0.35rem;flex-wrap:wrap">
-                <a class="btn btn--small" href={`https://leetcode.com/contest/${c.titleSlug}/`} target="_blank" rel="noopener noreferrer">Open</a>
-                <button
-                  type="button"
-                  class="btn btn--small btn--ghost"
-                  onClick={() => startTimer('contest', 90, { label: c.title })}
-                >90m virtual</button>
+                {mode === 'virtual' ? (
+                  <>
+                    <button
+                      type="button"
+                      class="btn btn--small btn--primary"
+                      onClick={() => startTimer('contest', 90, { label: `Virtual: ${c.title}` })}
+                    >Start 90m virtual</button>
+                    <a class="btn btn--small btn--ghost" href={href} target="_blank" rel="noopener noreferrer">Open ↗</a>
+                  </>
+                ) : mode === 'live' ? (
+                  <a class="btn btn--small btn--primary" href={href} target="_blank" rel="noopener noreferrer">Join contest ↗</a>
+                ) : (
+                  <a class="btn btn--small" href={href} target="_blank" rel="noopener noreferrer">Open ↗</a>
+                )}
               </div>
             </div>
           )
         })}
       </div>
-      {!compact && daily ? (
-        <p class="small muted m0">
-          Optional daily challenge: <a href={`https://leetcode.com/problems/${daily.titleSlug}/`} target="_blank" rel="noopener noreferrer">{daily.frontendId ? `${daily.frontendId}. ` : ''}{daily.title}</a> ({daily.difficulty})
-        </p>
-      ) : null}
+      {!compact && daily ? <DailyChallengeBar daily={daily} todayYmd={todayYmd} compact={false} /> : null}
       {!compact && profile && profile.recentContests.length > 0 ? (
         <div class="small muted">
           Recent: {profile.recentContests.slice(0, 3).map((r) => `${r.title} (${r.solved}/${r.total}, #${r.ranking})`).join(' · ')}

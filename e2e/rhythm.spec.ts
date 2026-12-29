@@ -121,7 +121,7 @@ test('Library: the Core filter shows the ten designs that matter most, and each 
   await api.onboard()
   await openApp(page, '/library')
   await page.getByRole('group', { name: 'Priority' }).getByRole('button', { name: 'Core', exact: true }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'designs' })).toHaveText('10 of 42 designs')
+  await expect(page.getByRole('status').filter({ hasText: 'designs' })).toHaveText(`10 of ${plan.counts.designs} designs`)
   await expect(page.locator('.library-item').filter({ hasText: 'Core' })).toHaveCount(10)
   await expect(page.locator('.library-item', { hasText: 'Rate Limiter' })).toBeVisible()
 })

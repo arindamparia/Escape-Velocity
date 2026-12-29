@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { EMPTY_STATE, type AppState } from '../../shared/state'
 import { plan } from '../../src/lib/plan'
-import { activityDates, constellationLit, dayInfo, evidence, missedDays, pickNextUp, streakWeeks } from '../../src/lib/today'
+import { activityDates, constellationLit, dayInfo, envelopeTabForWeek, evidence, missedDays, pickNextUp, streakWeeks, weekMathItems } from '../../src/lib/today'
 
 const kolkata = (ymd: string, hh: number, mm = 0) => new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10), hh, mm) - 19_800_000)
 const none = new Set<string>()
@@ -149,5 +149,45 @@ describe('evidence and constellations', () => {
     expect(constellationLit(1, w1)).toBe(true)
     w1.delete('w01-11')
     expect(constellationLit(1, w1)).toBe(false)
+  })
+})
+
+describe('weekly math brainstorm items', () => {
+  const shelfSample = [
+    { id: 'eq-25', kind: 'shelf' as const, week: 1, name: 'Shelf W1', formulaHtml: '<math><mi>x</mi></math>', setupHtml: 'Setup 1', checkHtml: '1', tiedTo: 'W1' },
+    { id: 'eq-26', kind: 'shelf' as const, week: 3, name: 'Shelf W3', formulaHtml: '<math><mi>y</mi></math>', setupHtml: 'Setup 3', checkHtml: '3', tiedTo: 'W3' },
+    { id: 'eq-36', kind: 'shelf' as const, week: 13, name: 'Shelf W13', formulaHtml: '<math><mi>z</mi></math>', setupHtml: 'Setup 13', checkHtml: '13', tiedTo: 'W13' },
+  ]
+
+  it('orders weekly core derivation, bonus equation, then shelf equations for the given week', () => {
+    const study = { formulas: [], shelf: shelfSample }
+    const w1 = weekMathItems(1, null, study)
+    expect(w1.some((x) => x.kind === 'weekly')).toBe(true)
+    expect(w1.some((x) => x.kind === 'shelf' && x.id === 'eq-25')).toBe(true)
+    expect(w1[0].kind).toBe('weekly')
+    expect(w1[w1.length - 1].kind).toBe('shelf')
+
+    const w3 = weekMathItems(3, null, study)
+    expect(w3.some((x) => x.kind === 'weekly')).toBe(true)
+    expect(w3.some((x) => x.kind === 'bonus')).toBe(true)
+    expect(w3.some((x) => x.kind === 'shelf' && x.id === 'eq-26')).toBe(true)
+    const kinds = w3.map((x) => x.kind)
+    expect(kinds.indexOf('weekly')).toBeLessThan(kinds.indexOf('bonus'))
+    expect(kinds.indexOf('bonus')).toBeLessThan(kinds.indexOf('shelf'))
+
+    const w13 = weekMathItems(13, null, study)
+    expect(w13.some((x) => x.kind === 'shelf' && x.id === 'eq-36')).toBe(true)
+    expect(w13.every((x) => x.id !== 'eq-25' && x.id !== 'eq-26')).toBe(true)
+  })
+
+  it('maps weeks to their contextual Envelope Studio lab tab', () => {
+    expect(envelopeTabForWeek(9).href).toBe('/study/envelope?tab=ai')
+    expect(envelopeTabForWeek(4).href).toBe('/study/envelope?tab=queue')
+    expect(envelopeTabForWeek(6).href).toBe('/study/envelope?tab=queue')
+    expect(envelopeTabForWeek(10).href).toBe('/study/envelope?tab=queue')
+    expect(envelopeTabForWeek(2).href).toBe('/study/envelope?tab=storage')
+    expect(envelopeTabForWeek(12).href).toBe('/study/envelope?tab=storage')
+    expect(envelopeTabForWeek(1).href).toBe('/study/envelope')
+    expect(envelopeTabForWeek(5).href).toBe('/study/envelope')
   })
 })

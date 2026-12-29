@@ -54,6 +54,7 @@ html:not([data-still])[data-theme='paper'][data-tone='night'] {
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.92 0 0 0 0 0.84 0.9 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%2523n)'/%3E%3C/svg%3E");
   --line: color-mix(in srgb, var(--text) 22%, transparent);
   --line-strong: #c8bfa8;
+  --pencil-mark: #e8a87c;
   --shadow: 0 1px 0 rgb(255 244 220 / 0.12) inset, 0 1px 3px rgb(0 0 0 / 0.28), 0 12px 24px -14px rgb(0 0 0 / 0.48);
 }
 
@@ -98,7 +99,108 @@ html:not([data-still])[data-theme='paper'] .card {
 html:not([data-still])[data-theme='paper'] .guided-card--inline {
   background: var(--surface-2);
   border: 1.2px solid var(--line);
+  border-left: 3px solid color-mix(in srgb, var(--pencil-mark) 65%, var(--line-strong));
   border-radius: var(--radius);
+}
+
+/* ---------- Book-craft & handwritten pencil marginalia (Living Paper only; Still Paper stays pure e-ink) ---------- */
+html:not([data-still])[data-theme='paper'] .guided-step__prompt {
+  font-family: var(--font-hand);
+  font-size: 1.22em;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--text) 78%, var(--pencil-mark));
+}
+html:not([data-still])[data-theme='paper'] .dsa-card__hint strong {
+  font-family: var(--font-hand);
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--pencil-mark);
+}
+html:not([data-still])[data-theme='paper'] .lc-daily-bar__kicker {
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--pencil-mark);
+}
+html:not([data-still])[data-theme='paper'] [data-testid="pattern-triggers"] p {
+  font-family: var(--font-hand);
+  font-size: 1.25em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+/* Subtle thread-stitched book spine along the left margin of the active hero card */
+html:not([data-still])[data-theme='paper'] .hero {
+  padding-left: 2.35rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='26' viewBox='0 0 12 26'%3E%3Cline x1='6' y1='4' x2='6' y2='14' stroke='%238c321d' stroke-opacity='0.38' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='4' r='1' fill='%238c321d' fill-opacity='0.44'/%3E%3Ccircle cx='6' cy='14' r='1' fill='%238c321d' fill-opacity='0.44'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: 13px 12px;
+  background-size: 12px 26px;
+}
+html:not([data-still])[data-theme='paper'][data-tone='night'] .hero {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='26' viewBox='0 0 12 26'%3E%3Cline x1='6' y1='4' x2='6' y2='14' stroke='%23e8a87c' stroke-opacity='0.34' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='4' r='1' fill='%23e8a87c' fill-opacity='0.40'/%3E%3Ccircle cx='6' cy='14' r='1' fill='%23e8a87c' fill-opacity='0.40'/%3E%3C/svg%3E");
+}
+
+/* Bookmark ribbon tucked onto the top-right edge of the active Hero and Reading cards */
+html:not([data-still])[data-theme='paper'] .bookmark-ribbon {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 1.4rem;
+  width: 14px;
+  height: 24px;
+  z-index: 2;
+  color: var(--pencil-mark);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Hand-drawn graphite divider between Today sections */
+html:not([data-still])[data-theme='paper'] .pencil-divider {
+  display: block;
+  width: 100%;
+  height: 14px;
+  color: color-mix(in srgb, var(--text) 32%, transparent);
+  margin: 0.25rem 0;
+  pointer-events: none;
+}
+html:not([data-still])[data-theme='paper'] .pencil-margin-arrow {
+  display: inline-block;
+  width: 1.3rem;
+  height: 0.95rem;
+  color: var(--pencil-mark);
+  vertical-align: -0.15rem;
+  pointer-events: none;
+}
+
+/* Proofreader terracotta stamp ink in Living Paper */
+html:not([data-still])[data-theme='paper'] .stamp {
+  border-color: var(--pencil-mark);
+  outline-color: var(--pencil-mark);
+  color: var(--pencil-mark);
+}
+
+/* Subtle horizontal dashed-feel pencil separation above the LeetCode Daily bonus strip */
+html:not([data-still])[data-theme='paper'] .lc-daily-bar {
+  border-top: 1.2px solid color-mix(in srgb, var(--text) 20%, transparent);
+}
+html:not([data-still])[data-theme='paper'] .daily-anchor {
+  border-radius: 3px 5px 3px 4px / 4px 3px 5px 3px;
+  border: 1.2px solid color-mix(in srgb, var(--text) 24%, transparent);
+  background: var(--surface);
+  transition: transform 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+html:not([data-still])[data-theme='paper'] .daily-anchor:hover {
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
+html:not([data-still])[data-theme='paper'] .daily-anchor[data-done='1'] {
+  border-color: var(--pencil-mark);
+  color: var(--pencil-mark);
+  background: color-mix(in srgb, var(--pencil-mark) 8%, var(--surface));
 }
 html:not([data-still])[data-theme='paper'] .btn:not(.btn--link) {
   border-radius: 3px 5px 3px 4px / 4px 3px 5px 3px;
@@ -186,17 +288,19 @@ html:not([data-still])[data-theme='paper'] .bar > i {
   border-radius: 2px;
 }
 
-/* lined notebook paper for writing notes, reflections and your why */
+/* lined notebook paper with a subtle terracotta margin rule for writing notes, reflections and your why */
 html:not([data-still])[data-theme='paper'] textarea {
   background-color: var(--surface);
-  background-image: repeating-linear-gradient(
-    transparent,
-    transparent 1.65rem,
-    color-mix(in srgb, var(--text) 12%, transparent) 1.65rem,
-    color-mix(in srgb, var(--text) 12%, transparent) calc(1.65rem + 1px)
-  );
+  background-image:
+    linear-gradient(90deg, transparent 1.7rem, color-mix(in srgb, var(--pencil-mark) 28%, transparent) 1.7rem, color-mix(in srgb, var(--pencil-mark) 28%, transparent) calc(1.7rem + 1px), transparent calc(1.7rem + 1px)),
+    repeating-linear-gradient(
+      transparent,
+      transparent 1.65rem,
+      color-mix(in srgb, var(--text) 12%, transparent) 1.65rem,
+      color-mix(in srgb, var(--text) 12%, transparent) calc(1.65rem + 1px)
+    );
   line-height: 1.65rem;
-  padding: 0.6rem 0.8rem;
+  padding: 0.6rem 0.8rem 0.6rem 2.25rem;
   border: 1.2px solid color-mix(in srgb, var(--text) 26%, transparent);
   border-radius: 4px;
   font-family: inherit;
@@ -521,6 +625,54 @@ html:not([data-still])[data-theme='paper'] .tabbar a[aria-current='page'] {
   html:not([data-still]) .stamp { animation: stamp-in 560ms var(--ease-settle) 120ms both; }
   @keyframes stamp-in { from { opacity: 0; transform: rotate(-9deg) scale(1.9); } 55% { opacity: 0.95; } to { opacity: 0.9; transform: rotate(-9deg) scale(1); } }
 
+  /* guided step transition: smooth settle when moving Q1 -> Q2 -> Q3 or Reading Step 1 -> 2 -> 3 */
+  html:not([data-still]) .guided-step-anim {
+    animation: step-in 240ms var(--ease-out) both;
+  }
+  @keyframes step-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* index-card reveal for progressive hint ladder */
+  html:not([data-still]) .dsa-card__hint {
+    transform-origin: top left;
+    animation: hint-in 200ms var(--ease-out) both;
+  }
+  @keyframes hint-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* quiet breathing pulse on the current guided step dot */
+  html:not([data-still]) .guided-dot[data-state='now'] {
+    animation: dot-breathe 2.8s var(--ease-in-out) infinite;
+  }
+  @keyframes dot-breathe {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.52; transform: scale(0.92); }
+  }
+  html:not([data-still]) .guided-dot[data-state='done'] {
+    transition: background 220ms var(--ease-out), transform 220ms var(--ease-settle);
+  }
+
+  /* bookmark ribbon gentle slip on page enter */
+  html:not([data-still])[data-theme='paper'] .bookmark-ribbon {
+    animation: ribbon-slip 420ms var(--ease-out) 80ms both;
+  }
+  @keyframes ribbon-slip {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 0.82; transform: none; }
+  }
+
+  /* tactile hover lift on interactive cards */
+  html:not([data-still]) :is(.pattern-tile, .contest-strip__item, .lc-daily-bar):hover {
+    transform: translateY(-1px);
+  }
+  html:not([data-still]) :is(.pattern-tile, .contest-strip__item, .lc-daily-bar) {
+    transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  }
+
   /* the week's bar fills like ink soaking into paper */
   html:not([data-still]) .bar > i { transition: width 900ms var(--ease-out); }
 
@@ -580,5 +732,15 @@ html:not([data-still])[data-theme='paper'] .tabbar a[aria-current='page'] {
       animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 160px;
     }
     @keyframes settle { from { opacity: 0.001; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* Living Paper polish for the 4-lab envelope studio */
+  html:not([data-still])[data-theme='paper'] .env-canvas-card {
+    background-image: radial-gradient(color-mix(in srgb, var(--text) 12%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  html:not([data-still])[data-theme='paper'] .env-preset {
+    border-radius: 2px;
+    border-color: var(--line-strong);
   }
 }

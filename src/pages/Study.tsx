@@ -10,6 +10,7 @@ import { CheatsheetTool } from '../tools/CheatsheetTool'
 import { EnvelopeTool } from '../tools/EnvelopeTool'
 import { FlashcardTool } from '../tools/FlashcardTool'
 import { FormulaTool } from '../tools/FormulaTool'
+import { LldReviewTool } from '../tools/LldReviewTool'
 import { LoopTool } from '../tools/LoopTool'
 import { MockTool } from '../tools/MockTool'
 import { NotesTool } from '../tools/NotesTool'
@@ -23,8 +24,9 @@ const TOOLS = [
   { id: 'redraws', group: 'Learn a design', label: 'Redraw queue', hint: 'Draw it again from memory, a week and three weeks later' },
   { id: 'flashcards', group: 'Learn a design', label: 'Flashcards', hint: 'Your own answers to why-questions, 10 a day at most' },
   { id: 'timer', group: 'Practise', label: 'Focus timer', hint: 'DSA 25 min, hard 40, concept 45, machine coding 90' },
-  { id: 'mock', group: 'Practise', label: 'Mock interview', hint: '45 minutes with two surprise follow-ups' },
-  { id: 'envelope', group: 'Practise', label: 'Envelope calculator', hint: 'Requests per second, storage, bandwidth' },
+  { id: 'mock', group: 'Practise', label: 'Mock interview', hint: '45 minutes with two surprise follow-ups + AI Staff critique' },
+  { id: 'lld', group: 'Practise', label: 'LLD & code review', hint: '90m machine coding with minute-50 curveballs + 10m AI-era bug hunts' },
+  { id: 'envelope', group: 'Practise', label: 'Envelope calculator', hint: 'Live scale, Cloud FinOps, AI VRAM, queueing & hash-ring simulators' },
   { id: 'notes', group: 'Your notes and sheets', label: 'Notes', hint: 'Why-notes, design notes, STAR stories, free notes' },
   { id: 'formulas', group: 'Your notes and sheets', label: 'Formula sheet', hint: 'The weekly maths derivations, printable' },
   { id: 'cheatsheet', group: 'Your notes and sheets', label: 'Cheat sheet', hint: 'One printable page built from your notes' },
@@ -98,6 +100,7 @@ export default function Study({ tool }: { tool?: string }) {
         {id === 'flashcards' ? <FlashcardTool /> : null}
         {id === 'timer' ? <TimerTool /> : null}
         {id === 'mock' ? <MockTool /> : null}
+        {id === 'lld' ? <LldReviewTool query={query} /> : null}
         {id === 'envelope' ? <EnvelopeTool /> : null}
         {id === 'formulas' ? <FormulaTool /> : null}
         {id === 'notes' ? <NotesTool query={query} /> : null}

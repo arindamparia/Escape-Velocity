@@ -115,7 +115,6 @@ export default function TodayAside({ week }: { week: number; chunk?: WeekChunk |
           <MiniTimeline week={week} />
         </div>
       </Disclosure>
-      <div style="min-height:2.4rem"><Routine /></div>
     </>
   )
 }

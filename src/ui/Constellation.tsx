@@ -8,20 +8,28 @@ import { weekPoints, weekTarget } from '../lib/points'
 import { CONSTELLATION_NAMES, litEdges, starsForWeek } from '../lib/sky'
 import { constellationLit } from '../lib/today'
 
-interface Colors { text: string; muted: string; accent: string; line: string; paper: boolean; light: boolean }
+interface Colors { text: string; muted: string; accent: string; line: string; pencil: string; paper: boolean; light: boolean; still: boolean }
 
 function readColors(): Colors {
-  const cs = getComputedStyle(document.documentElement)
-  const theme = document.documentElement.getAttribute('data-theme')
+  const root = document.documentElement
+  const cs = getComputedStyle(root)
+  const theme = root.getAttribute('data-theme')
   return {
-    text: cs.getPropertyValue('--text').trim(), muted: cs.getPropertyValue('--text-muted').trim(),
-    accent: cs.getPropertyValue('--accent').trim(), line: cs.getPropertyValue('--line').trim(),
-    paper: theme === 'paper', light: theme === 'light',
+    text: cs.getPropertyValue('--text').trim(),
+    muted: cs.getPropertyValue('--text-muted').trim(),
+    accent: cs.getPropertyValue('--accent').trim(),
+    line: cs.getPropertyValue('--line').trim(),
+    pencil: cs.getPropertyValue('--pencil-mark').trim() || cs.getPropertyValue('--accent').trim(),
+    paper: theme === 'paper',
+    light: theme === 'light',
+    still: root.hasAttribute('data-still'),
   }
 }
 
 export function Constellation({ week, compact = false }: { week: number; compact?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const prevLitRef = useRef<Set<string> | null>(null)
+  const prevWeekRef = useRef<number>(week)
   const tasks = useMemo(() => plan.tasks.filter((t) => t.week === week), [week])
   const stars = useMemo(() => starsForWeek(week, tasks), [week, tasks])
   const done = engine.doneSet.value
@@ -46,6 +54,19 @@ export function Constellation({ week, compact = false }: { week: number; compact
     let h = 0
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    // Detect newly ticked stars after initial mount so Paper runs a 650ms ignition pulse and stops (0 idle rAF).
+    if (prevWeekRef.current !== week) {
+      prevWeekRef.current = week
+      prevLitRef.current = new Set(lit)
+    }
+    const newlyLit = new Set<string>()
+    if (prevLitRef.current !== null) {
+      for (const id of lit) if (!prevLitRef.current.has(id)) newlyLit.add(id)
+    }
+    prevLitRef.current = new Set(lit)
+    let pulseStart: number | null = newlyLit.size > 0 && !colors.still && !reduce ? performance.now() : null
+    const PULSE_MS = 650
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = canvas.clientWidth
@@ -55,11 +76,30 @@ export function Constellation({ week, compact = false }: { week: number; compact
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
-    const draw = () => {
+    const draw = (nowMs: number = performance.now()) => {
       ctx.clearRect(0, 0, w, h)
       const px = (x: number) => x * w
       const py = (y: number) => y * h
-      const animate = !colors.paper && !reduce
+      const animate = !colors.paper && !reduce && !colors.still
+      const pulse = pulseStart !== null ? Math.min(1, (nowMs - pulseStart) / PULSE_MS) : 1
+      const pulsing = pulseStart !== null && pulse < 1
+
+      // printed star-chart corner ticks in Paper (both Living and Still, crisp solid lines)
+      if (colors.paper && !compact) {
+        const tick = 8
+        const pad = 8
+        ctx.strokeStyle = colors.muted
+        ctx.globalAlpha = 0.55
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.moveTo(pad, pad + tick); ctx.lineTo(pad, pad); ctx.lineTo(pad + tick, pad)
+        ctx.moveTo(w - pad - tick, pad); ctx.lineTo(w - pad, pad); ctx.lineTo(w - pad, pad + tick)
+        ctx.moveTo(pad, h - pad - tick); ctx.lineTo(pad, h - pad); ctx.lineTo(pad + tick, h - pad)
+        ctx.moveTo(w - pad - tick, h - pad); ctx.lineTo(w - pad, h - pad); ctx.lineTo(w - pad, h - pad - tick)
+        ctx.stroke()
+        ctx.globalAlpha = 1
+      }
+
       // soft glow when the week's target is met (a bold outline in Paper)
       if (complete) {
         if (colors.paper) {
@@ -74,25 +114,39 @@ export function Constellation({ week, compact = false }: { week: number; compact
           ctx.fillRect(0, 0, w, h)
         }
       }
+
       // edges between lit stars (minimum spanning tree)
       ctx.strokeStyle = colors.paper ? colors.text : colors.accent
-      ctx.globalAlpha = colors.paper ? 1 : 0.55
+      ctx.globalAlpha = colors.paper ? 0.9 : 0.55
       ctx.lineWidth = colors.paper ? 1.25 : 1.5
-      ctx.beginPath()
       for (const [a, b] of edges) {
+        const isNew = pulsing && (newlyLit.has(a.id) || newlyLit.has(b.id))
+        const frac = isNew ? 1 - (1 - pulse) * (1 - pulse) : 1
+        ctx.beginPath()
         ctx.moveTo(px(a.x), py(a.y))
-        ctx.lineTo(px(b.x), py(b.y))
+        ctx.lineTo(px(a.x) + (px(b.x) - px(a.x)) * frac, py(a.y) + (py(b.y) - py(a.y)) * frac)
+        ctx.stroke()
       }
-      ctx.stroke()
       ctx.globalAlpha = 1
+
       // stars
       for (const s of stars) {
         const on = lit.has(s.id)
-        const r = (compact ? 1.6 : 2.4) + Math.min(s.points, 10) * (compact ? 0.18 : 0.3)
+        const r = (compact ? 1.6 : 2.6) + Math.min(s.points, 10) * (compact ? 0.18 : 0.3)
         const x = px(s.x)
         const y = py(s.y)
         if (on) {
           const tw = animate ? 0.85 + 0.15 * Math.sin(t / 700 + s.x * 20) : 1
+          if (colors.paper && !colors.still) {
+            // delicate warm ink halo around lit stars in Living Paper (never in Still Paper)
+            ctx.strokeStyle = colors.pencil
+            ctx.globalAlpha = 0.28
+            ctx.lineWidth = 2
+            ctx.beginPath()
+            ctx.arc(x, y, r + 4.5, 0, Math.PI * 2)
+            ctx.stroke()
+            ctx.globalAlpha = 1
+          }
           ctx.fillStyle = colors.paper ? colors.text : colors.accent
           ctx.beginPath()
           ctx.arc(x, y, r * tw, 0, Math.PI * 2)
@@ -112,13 +166,31 @@ export function Constellation({ week, compact = false }: { week: number; compact
             ctx.arc(x, y, r + 3, 0, Math.PI * 2)
             ctx.stroke()
           }
+          if (pulsing && newlyLit.has(s.id)) {
+            const ease = 1 - (1 - pulse) * (1 - pulse)
+            ctx.strokeStyle = colors.paper ? colors.pencil : colors.accent
+            ctx.globalAlpha = (1 - ease) * 0.85
+            ctx.lineWidth = 1.8
+            ctx.beginPath()
+            ctx.arc(x, y, r + 3 + ease * 18, 0, Math.PI * 2)
+            ctx.stroke()
+            ctx.globalAlpha = 1
+          }
         } else {
-          ctx.strokeStyle = colors.muted
-          ctx.globalAlpha = colors.paper ? 1 : 0.7
-          ctx.lineWidth = 1.25
+          // crisp, visible unlit star outline (fixes blank-looking 0/12 card in Paper night)
+          ctx.strokeStyle = colors.paper ? colors.text : colors.muted
+          ctx.globalAlpha = colors.paper ? 0.52 : 0.72
+          ctx.lineWidth = colors.paper ? 1.4 : 1.25
           ctx.beginPath()
-          ctx.arc(x, y, Math.max(2, r * 0.7), 0, Math.PI * 2)
+          ctx.arc(x, y, Math.max(2.6, r * 0.78), 0, Math.PI * 2)
           ctx.stroke()
+          if (colors.paper) {
+            ctx.fillStyle = colors.muted
+            ctx.globalAlpha = 0.25
+            ctx.beginPath()
+            ctx.arc(x, y, 1.1, 0, Math.PI * 2)
+            ctx.fill()
+          }
           ctx.globalAlpha = 1
         }
       }
@@ -139,19 +211,26 @@ export function Constellation({ week, compact = false }: { week: number; compact
       if (dt >= FRAME_MS - 1) {
         last = now
         t += Math.min(dt, 100)
-        draw()
+        draw(now)
       }
-      raf = requestAnimationFrame(frame)
+      const pulsing = pulseStart !== null && now - pulseStart < PULSE_MS
+      if (pulsing) {
+        raf = requestAnimationFrame(frame)
+      } else {
+        pulseStart = null
+        if (!colors.paper && !colors.still && !reduce && lit.size > 0) raf = requestAnimationFrame(frame)
+      }
     }
 
     const start = () => {
       resize()
-      draw()
-      if (!colors.paper && !reduce && lit.size > 0 && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) }
+      draw(performance.now())
+      const needsAnim = (!colors.paper && !colors.still && !reduce && lit.size > 0) || (pulseStart !== null && !colors.still && !reduce)
+      if (needsAnim && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) }
     }
     const onVisible = () => { if (!document.hidden) start() }
     const mo = new MutationObserver(() => { colors = readColors(); start() })
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-tone'] })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-tone', 'data-still'] })
     const ro = new ResizeObserver(() => start())
     ro.observe(canvas)
     document.addEventListener('visibilitychange', onVisible)
@@ -162,7 +241,7 @@ export function Constellation({ week, compact = false }: { week: number; compact
       ro.disconnect()
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [stars, lit, edges, complete, compact, name])
+  }, [stars, lit, edges, complete, compact, name, week])
 
   return <canvas ref={ref} class="sky" role="img" aria-label={label} style={compact ? 'aspect-ratio: 4 / 3' : undefined} />
 }

@@ -18,14 +18,15 @@ export function paperNoteRef(p: PaperRow): string {
 }
 
 const PAPER_EXTRA_DESIGNS: [RegExp, string[]][] = [
-  [/retrieval-augmented|lost in the middle/i, ['chatgpt', 'hybrid-rag']],
-  [/react:|building effective agents|llm-as-a-judge/i, ['chatgpt']],
+  [/retrieval-augmented|lost in the middle/i, ['chatgpt', 'enterprise-hybrid-rag']],
+  [/react:|building effective agents|llm-as-a-judge/i, ['chatgpt', 'agentic-checkout-gateway']],
   [/choose boring technology/i, ['payment-system', 'wallet-with-a-double-entry-ledger']],
   [/idempotent apis/i, ['payment-system', 'payment-gateway-like-razorpay']],
   [/timeouts, retries, and backoff/i, ['flash-sale']],
   [/how complex systems fail/i, ['payment-system']],
   [/ansi sql isolation/i, ['wallet-with-a-double-entry-ledger', 'payment-system']],
   [/tail at scale/i, ['chatgpt', 'fb-news-feed']],
+  [/zanzibar/i, ['distributed-auth-zanzibar', 'enterprise-hybrid-rag']],
 ]
 
 export function papersForDesign(design: { id: string; name: string; week: string } | undefined, papers: PaperRow[]): PaperRow[] {

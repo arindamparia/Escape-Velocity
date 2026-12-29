@@ -9,15 +9,51 @@ async function mockLeetCode(request: import('@playwright/test').APIRequestContex
 }
 
 test.describe('LeetCode + Striver Daily 3 DSA integration', () => {
-  test('Today shows one coding question at a time with Show all 3, hint, swap, and pre-filled log modal', async ({ page, api, request }) => {
+  test('Today shows one coding question at a time with All 3, hint, bonus daily challenge, and no Sync clutter', async ({ page, api, request }) => {
     await api.onboard()
-    await mockLeetCode(request, { profile: null })
+    await mockLeetCode(request, {
+      profile: null,
+      contests: {
+        ok: true,
+        live: true,
+        contests: [
+          { title: 'Biweekly Contest 199', titleSlug: 'biweekly-contest-199', startTime: 1798900200, duration: 5400, kind: 'biweekly' },
+          { title: 'Weekly Contest 535', titleSlug: 'weekly-contest-535', startTime: 1798943400, duration: 5400, kind: 'weekly' },
+        ],
+        pastContests: [
+          { title: 'Weekly Contest 534', titleSlug: 'weekly-contest-534', startTime: 1798338600, duration: 5400, kind: 'weekly' },
+        ],
+        daily: {
+          date: '2026-12-27',
+          frontendId: '3894',
+          title: 'Traffic Signal Color',
+          titleSlug: 'traffic-signal-color',
+          difficulty: 'Easy',
+          acRate: 87,
+          topicTags: ['Math', 'String', 'Simulation'],
+        },
+        fetchedAt: '2026-12-27T04:30:00.000Z',
+      },
+    })
     await openApp(page, '/', { at: DAY1 })
 
     const card = page.getByTestId('dsa-today-card')
     await expect(card).toContainText('Question 1 of 3')
     await expect(card.getByTestId('daily3-count')).toHaveText('0 of 3 solved today')
+    await expect(card.getByRole('button', { name: 'Sync' })).toHaveCount(0)
     await expect(card.locator('[data-slot]')).toHaveCount(1)
+
+    // Bonus LeetCode Daily strip renders cleanly with AC% and topic tags
+    const dailyBar = card.getByTestId('lc-daily-bar')
+    await expect(dailyBar).toContainText('#3894 Traffic Signal Color')
+    await expect(dailyBar).toContainText('87% AC')
+    await expect(dailyBar).toContainText('Math')
+
+    // Daily Anchor strip at top of Today
+    await expect(page.getByTestId('daily-anchors')).toContainText('DSA 0/3')
+
+    // Sunday after Weekly Contest 534 ends -> shows Virtual badge
+    await expect(page.getByTestId('contest-strip')).toContainText('Virtual · 90m')
 
     const slot1 = card.locator('[data-slot="1"]')
     await expect(slot1).toContainText('Subarray Sum Equals K')
@@ -47,7 +83,7 @@ test.describe('LeetCode + Striver Daily 3 DSA integration', () => {
     await openApp(page, '/', { at: DAY1 })
     await expect(card.locator('[data-slot="2"]')).toBeVisible()
 
-    await card.getByRole('button', { name: 'Show all 3' }).click()
+    await card.getByRole('button', { name: 'All 3' }).click()
     await expect(card.locator('[data-slot]')).toHaveCount(3)
     // DAY1 is real calendar Sunday 27 Dec 2026 → Slot 3 is the Boss hard!
     await expect(card.locator('[data-slot="3"]')).toContainText('Median of Two Sorted Arrays')
@@ -86,6 +122,7 @@ test.describe('LeetCode + Striver Daily 3 DSA integration', () => {
     await expect(page.getByTestId('contest-strip')).toContainText('Weekly')
     await expect(page.getByTestId('lc-rating')).toContainText('1742')
     const mastery = page.getByTestId('dsa-mastery')
+    await expect(mastery.getByRole('button', { name: 'Refresh' })).toHaveCount(0)
     await expect(mastery).toContainText('2 of')
     await mastery.locator('[data-pattern="graphs-traversal"]').click()
     await expect(page.getByTestId('pattern-detail')).toContainText('Rotting Oranges')

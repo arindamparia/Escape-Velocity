@@ -91,3 +91,40 @@ export function PencilArrow({ class: cls = '' }: { class?: string }) {
     </svg>
   )
 }
+
+/** Subtle hand-drawn horizontal graphite rule with a tiny center diamond between Today sections. */
+export function PencilDivider({ class: cls = '' }: { class?: string }) {
+  return (
+    <svg class={`pencil-divider noprint ${cls}`} viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M4 7 C 75 5.2, 130 8.5, 198 7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" pathLength="1" />
+      <path d="M210 2.5 L215 7 L210 11.5 L205 7 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M222 7 C 290 5.5, 345 8.4, 416 6.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" pathLength="1" />
+    </svg>
+  )
+}
+
+/** Tiny curved graphite arrow for handwritten marginalia notes. */
+export function PencilMarginArrow({ class: cls = '' }: { class?: string }) {
+  return (
+    <svg class={`pencil-margin-arrow noprint ${cls}`} viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+      <path
+        d="M3 4 C 8 12, 15 15, 24 12 M19 8 L24 12 L19.5 16.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        pathLength="1"
+      />
+    </svg>
+  )
+}
+
+/** Minimal bookmark ribbon notch pinned to the top-right edge of active focus cards in Living Paper. */
+export function BookmarkRibbon({ class: cls = '' }: { class?: string }) {
+  return (
+    <svg class={`bookmark-ribbon noprint ${cls}`} viewBox="0 0 18 30" aria-hidden="true" focusable="false">
+      <path d="M1 0 H17 V28 L9 22 L1 28 Z" fill="currentColor" />
+    </svg>
+  )
+}

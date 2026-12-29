@@ -7,7 +7,7 @@ test.describe('first run', () => {
     await openApp(page, '/')
     const welcome = page.getByRole('dialog', { name: 'Escape Velocity' })
     await expect(welcome).toBeVisible()
-    await expect(welcome.getByText('13 weeks. 42 designs. One jump.')).toBeVisible()
+    await expect(welcome.getByText(plan.config.tagline)).toBeVisible()
     await expect(welcome.getByText('Step 1 of 3')).toBeVisible()
     await welcome.getByRole('button', { name: 'Next' }).click()
     await expect(welcome.getByLabel('Your why')).toBeVisible()

@@ -86,9 +86,16 @@ export async function markAlgoTrackerSolved(lcNumber: number, problem?: { title?
   }
 }
 
-/** Read once when the app opens. After that only a Refresh button reads again: nothing polls AlgoTracker. */
+let solvedPollStarted = false
+/** Read once when the app opens, then quietly refresh every 15 min only while the tab is visible. */
 export function readSolvedOnOpen(): void {
   void loadSolved()
+  if (solvedPollStarted || typeof window === 'undefined') return
+  solvedPollStarted = true
+  window.setInterval(() => {
+    if (document.visibilityState !== 'visible') return
+    void loadSolved(true)
+  }, 15 * 60_000)
 }
 
 /** The state with AlgoTracker's solved problems and LeetCode recent ACs added to the ones logged here, so every number counts all three. */

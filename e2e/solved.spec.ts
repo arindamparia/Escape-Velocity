@@ -44,6 +44,7 @@ test.describe('Solved problems, inside Progress', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Solved problems' })).toBeVisible()
     await expect(page).toHaveTitle('Solved problems · Escape Velocity')
     await openApp(page, '/')
+    await page.getByText('Progress & 13-week overview').click()
     await expect(page.getByRole('region', { name: 'Evidence' }).getByRole('link', { name: /medium problems/ })).toHaveAttribute('href', '/progress/problems')
     await expect(page.locator('footer.sitefoot').getByRole('link', { name: 'Solved problems' })).toHaveAttribute('href', '/progress/problems')
   })
@@ -58,6 +59,7 @@ test.describe('Solved problems, inside Progress', () => {
     // the same Two Sum logged here as well: still counted once
     await api.send([api.op('problem.add', { id: crypto.randomUUID(), loggedOn: '2026-12-29', difficulty: 'medium', noAi: true, url: 'https://leetcode.com/problems/two-sum/description/' })])
     await openApp(page, '/')
+    await page.getByText('Progress & 13-week overview').click()
     const tiles = page.getByRole('region', { name: 'Evidence' })
     await expect(tiles.getByRole('link', { name: /medium problems/ })).toContainText('2')
     await expect(tiles.getByRole('link', { name: /hard problems/ })).toContainText('1')
@@ -131,17 +133,16 @@ test.describe('Solved problems, inside Progress', () => {
   })
 })
 
-test('AlgoTracker is read on page load and on Refresh, never on a timer or when the tab comes back', async ({ page, api }) => {
+test('AlgoTracker is read on page load (no manual Refresh clutter on Evidence), never when the tab comes back', async ({ page, api }) => {
   await api.onboard()
   await api.solved([{ n: 1, name: 'Two Sum', at: '2026-12-30T03:00:00Z' }])
   let reads = 0
   await page.route('**/api/solved', (route) => { reads++; return route.continue() })
   await openApp(page, '/')
   await expect.poll(() => reads).toBe(1)
+  await expect(page.getByRole('region', { name: 'Evidence' }).getByRole('button', { name: 'Refresh' })).toHaveCount(0)
   await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')) })
   await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')) })
   await page.waitForTimeout(1500)
   expect(reads).toBe(1)
-  await page.getByRole('region', { name: 'Evidence' }).getByRole('button', { name: 'Refresh' }).click()
-  await expect.poll(() => reads).toBe(2)
 })

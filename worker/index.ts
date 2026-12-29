@@ -3,6 +3,7 @@
 import { Hono } from 'hono'
 import { OpsRequestSchema, type Op } from '../shared/schemas'
 import { ask, aiStatus, AskError, reindex } from './ask'
+import { mockCritique } from './mockCritique'
 import { readContests, readLeetCodeSync, setDevLeetCode } from './leetcode'
 import { markSolved, parseSolved, readSolved, setDevSolved } from './solved'
 import { accessConfigured, verifyAccess } from './access'
@@ -103,6 +104,15 @@ app.post('/ask', async (c) => {
   } catch (e) {
     if (e instanceof AskError) return err(e.code, e.message, e.status)
     throw e
+  }
+})
+app.post('/ai/mock-critique', async (c) => {
+  const body = await c.req.json().catch(() => null)
+  try {
+    return json(await mockCritique(c.env, body))
+  } catch (e) {
+    if (e instanceof AskError) return err(e.code, e.message, e.status)
+    return err('upstream', `Mock critique failed (${e instanceof Error ? e.message : 'unknown error'}).`, 502)
   }
 })
 app.get('/ai/status', async (c) => json(await aiStatus(c.env)))

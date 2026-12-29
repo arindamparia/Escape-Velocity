@@ -11,6 +11,7 @@ import { DecisionCards } from '../ui/DecisionCards'
 import { useDesigns, usePage } from '../ui/hooks'
 import { Html } from '../ui/Html'
 import { Icon } from '../ui/Icon'
+import { InfoTip } from '../ui/InfoTip'
 import { NoteEditor } from '../ui/NoteEditor'
 import { ReturnBar } from '../ui/ReturnBar'
 import { startTimer, timer } from './timer'
@@ -119,7 +120,15 @@ function Step1({ run, designId }: { run: LoopRun; designId: string }) {
       <p>Timed, out loud, on Excalidraw, using the delivery framework: <strong>requirements, entities, API, high-level design, deep dives</strong>. No breakdown yet.</p>
       {d ? <div class="card"><p class="eyebrow">Derive it</p><p class="m0"><strong>{d.derive}</strong></p></div> : null}
       <div>
-        <p class="eyebrow">The six forces: answer these before drawing a single box</p>
+        <div class="row" style="align-items:center;gap:0.4rem;margin-bottom:0.35rem">
+          <p class="eyebrow m0">The six forces: answer these before drawing a single box</p>
+          <InfoTip
+            title="The six forces"
+            summary="Senior candidates fail when they draw boxes before locking constraints. Every box on your diagram should exist because one of these forces demanded it."
+            formula="Scale · Consistency · Contention · Failure · Latency · Cost"
+            rule="Check off each force out loud during your first 5 minutes before sketching your high-level architecture."
+          />
+        </div>
         <ul class="stack" style="list-style:none;padding:0;margin:0;gap:0.35rem">
           {study?.forces.map((f, i) => (
             <li key={f.name}>

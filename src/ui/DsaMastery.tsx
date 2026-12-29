@@ -3,8 +3,8 @@ import { useMemo, useState } from 'preact/hooks'
 import { engine, openOverlay, savedTriggers } from '../lib/app'
 import { buildSolvedIndex, isProblemSolved, mustDoCoverage, patternMastery } from '../lib/dsaEngine'
 import { DSA_PATTERN_BY_ID, DSA_PROBLEM_BY_SLUG, problemUrl } from '../lib/dsaSheet'
-import { leetcodeProfile, loadContests, loadLeetCode } from '../lib/leetcode'
-import { algotracker, algoTrackerProblemUrl, loadSolved } from '../lib/solved'
+import { leetcodeProfile } from '../lib/leetcode'
+import { algotracker, algoTrackerProblemUrl } from '../lib/solved'
 import { PRESETS, startTimer } from '../tools/timer'
 import { Icon } from './Icon'
 
@@ -24,12 +24,6 @@ export function DsaMastery() {
   const totalCount = groups.reduce((n, g) => n + g.total, 0)
   const selected = groups.find((g) => g.pattern.id === openPattern) ?? null
 
-  const refresh = () => {
-    void loadSolved(true)
-    void loadLeetCode(true)
-    void loadContests(true)
-  }
-
   return (
     <section class="card stack" data-testid="dsa-mastery" aria-label="Striver pattern mastery map">
       <div class="row row--between" style="gap:0.75rem;flex-wrap:wrap">
@@ -43,7 +37,6 @@ export function DsaMastery() {
             <input type="checkbox" checked={includeExtra} onChange={(e) => setIncludeExtra((e.target as HTMLInputElement).checked)} />
             <span>Show extra Striver Medium/Hards</span>
           </label>
-          <button type="button" class="btn btn--small" onClick={refresh}>Refresh</button>
         </div>
       </div>
 

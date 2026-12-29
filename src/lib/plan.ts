@@ -33,6 +33,8 @@ export function refLabel(ref: string): string {
   if (paper) return `Paper · ${taskLabel(paper[1])}`
   const eq = /^eq:(w\d{2}-\d{2}|eq-\d{2})$/.exec(ref)
   if (eq) return `Equation · ${taskLabel(eq[1])}`
+  if (ref.startsWith('lld:')) return `LLD · ${ref.slice(4).replace(/-/g, ' ')}`
+  if (ref.startsWith('bug:')) return `Bug hunt · ${ref.slice(4).replace(/-/g, ' ')}`
   return designName.get(ref) ?? ref
 }
 
@@ -78,7 +80,7 @@ export function prefetchFor(path: string, today: string): Promise<unknown> {
   const current = Math.min(plan.weeks.length, Math.max(1, weekNumber(today, plan.config.startDate)))
   const week = (n: number) => loadWeek(n)
   switch (first) {
-    case '': return Promise.all([week(current), loadPage('today'), loadPage('growth')])
+    case '': return Promise.all([week(current), loadPage('today'), loadPage('study'), loadPage('library'), loadPage('growth')])
     case 'weeks': return Promise.all([week(Math.min(13, Math.max(1, Number(second) || current))), loadPage('weeks')])
     case 'study': return Promise.all([loadPage('study'), loadPage('library')])
     case 'library': return loadPage('library')

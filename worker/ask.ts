@@ -26,7 +26,7 @@ async function usedToday(env: Env): Promise<number> {
 }
 
 /** Count this question, and refuse it if today's allowance is spent. Counted before the call, so a failure still costs one. */
-async function spend(env: Env): Promise<number> {
+export async function spend(env: Env): Promise<number> {
   const row = await env.DB.prepare('INSERT INTO ai_usage (day, calls) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET calls = calls + 1 RETURNING calls').bind(dayOf()).first<{ calls: number }>()
   const n = row?.calls ?? 1
   if (n > limitOf(env)) throw new AskError('rate_limited', `Today's limit of ${limitOf(env)} questions is used up. It resets at midnight, or raise AI_DAILY_LIMIT.`, 429)

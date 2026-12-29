@@ -219,7 +219,7 @@ test.describe('notes, cheat sheet, formulas, envelope', () => {
     await api.onboard()
     await openApp(page, '/study/formulas')
     const maths = plan.tasks.filter((t) => t.type === 'maths')
-    await expect(page.locator('main li.card')).toHaveCount(maths.length + 11) // the weekly and bonus derivations, then the shelf
+    await expect(page.locator('main li.card')).toHaveCount(maths.length + plan.shelfIds.length) // the weekly and bonus derivations, then the shelf
     await expect(page.locator('main li.card math').first()).toBeVisible()
     await page.getByRole('button', { name: 'Derived it' }).first().click()
     await expect.poll(async () => (await api.doneIds())[0]).toBe(maths[0].id)
@@ -230,24 +230,25 @@ test.describe('notes, cheat sheet, formulas, envelope', () => {
     await openApp(page, '/study/envelope')
     await expect(page.getByText('average', { exact: true })).toBeVisible()
     await expect(page.locator('.tbl tbody tr').first()).toBeVisible()
-    await page.getByLabel('Daily users').fill('abc')
+    await page.getByRole('textbox', { name: /^Daily users/ }).fill('abc')
     await expect(page.getByRole('alert')).toBeVisible()
     await expect(page.locator('main')).not.toContainText('NaN')
-    await page.getByLabel('Daily users').fill('1000000')
+    await page.getByRole('textbox', { name: /^Daily users/ }).fill('1000000')
     await expect(page.getByRole('alert')).toHaveCount(0)
   })
 })
 
 test.describe('library', () => {
-  test('filters narrow the 42 designs, and a design opens with status, decision cards and notes', async ({ page, api }) => {
+  test('filters narrow the designs, and a design opens with status, decision cards and notes', async ({ page, api }) => {
     await api.onboard()
     await openApp(page, '/library')
-    await expect(page.getByText('42 of 42 designs')).toBeVisible()
+    const total = plan.counts.designs
+    await expect(page.getByText(`${total} of ${total} designs`)).toBeVisible()
     await page.getByRole('button', { name: 'Premium', exact: true }).click()
-    await expect(page.getByText(/^\d+ of 42 designs$/)).not.toHaveText('42 of 42 designs')
+    await expect(page.getByText(new RegExp(`^\\d+ of ${total} designs$`))).not.toHaveText(`${total} of ${total} designs`)
     await page.getByRole('button', { name: 'Premium', exact: true }).click() // toggle the filter off again
     await page.getByPlaceholder('idempotency, geo, fan-out…').fill('ticketmaster')
-    await expect(page.getByText(/^\d+ of 42 designs$/)).not.toHaveText('42 of 42 designs')
+    await expect(page.getByText(new RegExp(`^\\d+ of ${total} designs$`))).not.toHaveText(`${total} of ${total} designs`)
     await page.getByRole('button', { name: /^Ticketmaster/ }).click()
     const sheet = page.getByRole('dialog')
     await expect(sheet.getByText('Derive it first')).toBeVisible()

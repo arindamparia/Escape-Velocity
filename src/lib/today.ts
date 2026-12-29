@@ -1,5 +1,5 @@
 // What Today shows. Pure functions over the plan and the user's state, so the motivation rules are testable.
-import type { PlanDay, PlanTask } from '../../shared/plan-types'
+import type { PageChunks, PlanDay, PlanTask, WeekChunk } from '../../shared/plan-types'
 import { canonicalProblemUrl } from '../../shared/constants'
 import type { AppState, SolvedProblem } from '../../shared/state'
 import { addDays, blockOf, dayNum, DOW_NAMES, kolkataToday, lightDayOn, planDow, planPhase, weekEnd, weekNumber, weekStart, type DayBlock, type LightDayRange, type PlanPhase } from './dates'
@@ -180,4 +180,85 @@ export function dueSummary(s: AppState, today: string): { cards: number; redraws
   const states = new Map(planCardRows(s.flashcards).map((c) => [c.cardId, c]))
   const eligible = plan.flashcardIds.filter((id) => (s.notes.find((n) => n.kind === 'why' && n.refId === id)?.body ?? '').trim())
   return { cards: dueCards(eligible, states, today).length, redraws: redrawsDue(s.designStatus, today).length }
+}
+
+export interface WeekMathItem {
+  id: string
+  kind: 'weekly' | 'bonus' | 'shelf'
+  kindLabel: 'Weekly' | 'Bonus' | 'Shelf'
+  title: string
+  formulaHtml?: string
+  bodyHtml: string
+  checkHtml?: string
+}
+
+const cleanMathTitle = (raw: string, fallback: string): string => {
+  const trimmed = raw
+    .replace(/^(bonus equation|maths derivation|derive):\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (!trimmed) return fallback
+  const firstSentence = trimmed.split(/(?<=[.?!])\s+/)[0]
+  return firstSentence.length > 76 ? `${firstSentence.slice(0, 73).trimEnd()}…` : firstSentence
+}
+
+/**
+ * Every math brainstorming question tied to `week`: the weekly core derivation (if any), the bonus equation (if any),
+ * and that week's shelf equations. Ordered core → bonus → shelf so Today surfaces the highest-leverage prompt first.
+ */
+export function weekMathItems(
+  week: number,
+  chunk: WeekChunk | null,
+  study: Pick<PageChunks['study'], 'formulas' | 'shelf'> | null,
+): WeekMathItem[] {
+  const out: WeekMathItem[] = []
+  const byTask = new Map((study?.formulas ?? []).map((f) => [f.taskId, f]))
+  const weekMaths = plan.tasks.filter((t) => t.week === week && t.type === 'maths')
+  const core = weekMaths.filter((t) => !t.eq)
+  const bonus = weekMaths.filter((t) => !!t.eq)
+
+  for (const t of core) {
+    const f = byTask.get(t.id)
+    out.push({
+      id: t.id,
+      kind: 'weekly',
+      kindLabel: 'Weekly',
+      title: cleanMathTitle(chunk?.tasks[t.id]?.text ?? f?.name ?? '', `Week ${week} derivation`),
+      bodyHtml: chunk?.math[t.id] ?? f?.html ?? '',
+      checkHtml: chunk?.checks?.[t.id] ?? f?.check,
+    })
+  }
+  for (const t of bonus) {
+    const f = byTask.get(t.id)
+    out.push({
+      id: t.id,
+      kind: 'bonus',
+      kindLabel: 'Bonus',
+      title: cleanMathTitle(chunk?.tasks[t.id]?.text ?? f?.name ?? '', 'Bonus equation'),
+      bodyHtml: chunk?.math[t.id] ?? f?.html ?? '',
+      checkHtml: chunk?.checks?.[t.id] ?? f?.check,
+    })
+  }
+  for (const e of (study?.shelf ?? []).filter((x) => x.week === week)) {
+    out.push({
+      id: e.id,
+      kind: 'shelf',
+      kindLabel: 'Shelf',
+      title: e.name,
+      formulaHtml: e.formulaHtml,
+      bodyHtml: `<p>${e.setupHtml}</p>`,
+      checkHtml: `<p>${e.checkHtml}</p>`,
+    })
+  }
+  return out
+}
+
+/** Contextual Envelope Studio lab for a given week's math questions. */
+export function envelopeTabForWeek(week: number): { href: string; label: string } {
+  if (week === 9) return { href: '/study/envelope?tab=ai', label: 'AI & Inference Lab' }
+  if (week === 4 || week === 6 || week === 10) return { href: '/study/envelope?tab=queue', label: 'Queue & Tail Lab' }
+  if (week === 2 || week === 3 || week === 7 || week === 8 || week === 11 || week === 12) {
+    return { href: '/study/envelope?tab=storage', label: 'Storage & Ring Lab' }
+  }
+  return { href: '/study/envelope', label: 'Envelope Studio' }
 }

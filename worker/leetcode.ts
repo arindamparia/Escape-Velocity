@@ -17,6 +17,7 @@ export interface ContestsAnswer {
   ok: boolean
   live: boolean
   contests: LeetCodeContest[]
+  pastContests: LeetCodeContest[]
   daily: LeetCodeDaily | null
   fetchedAt: string
 }
@@ -48,6 +49,27 @@ export function fallbackUpcomingContests(nowMs: number = Date.now()): LeetCodeCo
   return [nextOf(WEEKLY_ANCHOR, 'weekly'), nextOf(BIWEEKLY_ANCHOR, 'biweekly')].sort((a, b) => a.startTime - b.startTime)
 }
 
+/** Deterministic IST fallback for the most recent ended Weekly & Biweekly contests. */
+export function fallbackPastContests(nowMs: number = Date.now()): LeetCodeContest[] {
+  const nowS = Math.floor(nowMs / 1000)
+  const prevOf = (a: { num: number; start: number; period: number }, kind: 'weekly' | 'biweekly'): LeetCodeContest => {
+    const steps = Math.floor((nowS - (a.start + 5400)) / a.period)
+    const num = a.num + steps
+    const startTime = a.start + steps * a.period
+    const label = kind === 'weekly' ? 'Weekly' : 'Biweekly'
+    return {
+      title: `${label} Contest ${num}`,
+      titleSlug: `${kind}-contest-${num}`,
+      startTime,
+      duration: 5400,
+      kind,
+    }
+  }
+  return [prevOf(WEEKLY_ANCHOR, 'weekly'), prevOf(BIWEEKLY_ANCHOR, 'biweekly')]
+    .filter((c) => c.startTime + c.duration <= nowS)
+    .sort((a, b) => b.startTime - a.startTime)
+}
+
 async function queryLeetCode<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
   const res = await fetch(LC_GRAPHQL, {
     method: 'POST',
@@ -68,9 +90,12 @@ async function queryLeetCode<T>(query: string, variables: Record<string, unknown
 const CONTESTS_QUERY = `query {
   activeDailyCodingChallengeQuestion {
     date
-    question { questionFrontendId title titleSlug difficulty }
+    question { questionFrontendId title titleSlug difficulty acRate topicTags { name } }
   }
   topTwoContests { title titleSlug startTime duration }
+  pastContests(pageNo: 1, numPerPage: 4) {
+    data { title titleSlug startTime duration }
+  }
 }`
 
 const PROFILE_QUERY = `query evProfile($username: String!, $limit: Int!) {
@@ -118,31 +143,55 @@ export async function readContests(env: Env, force = false): Promise<ContestsAns
     const data = await queryLeetCode<{
       activeDailyCodingChallengeQuestion?: {
         date?: string
-        question?: { questionFrontendId?: string; title?: string; titleSlug?: string; difficulty?: string }
+        question?: {
+          questionFrontendId?: string
+          title?: string
+          titleSlug?: string
+          difficulty?: string
+          acRate?: number
+          topicTags?: { name?: string }[]
+        }
       }
       topTwoContests?: { title?: string; titleSlug?: string; startTime?: number; duration?: number }[]
+      pastContests?: { data?: { title?: string; titleSlug?: string; startTime?: number; duration?: number }[] }
     }>(CONTESTS_QUERY)
-    const rawContests = (data.topTwoContests ?? [])
-      .filter((c): c is { title: string; titleSlug: string; startTime: number; duration: number } =>
-        typeof c.title === 'string' && typeof c.titleSlug === 'string' && typeof c.startTime === 'number' && typeof c.duration === 'number')
-      .map((c): LeetCodeContest => ({
-        title: c.title,
-        titleSlug: c.titleSlug,
-        startTime: c.startTime,
-        duration: c.duration,
-        kind: /biweekly/i.test(c.titleSlug) ? 'biweekly' : 'weekly',
-      }))
-      .sort((a, b) => a.startTime - b.startTime)
+    const parseContestList = (arr?: { title?: string; titleSlug?: string; startTime?: number; duration?: number }[]) =>
+      (arr ?? [])
+        .filter((c): c is { title: string; titleSlug: string; startTime: number; duration: number } =>
+          typeof c.title === 'string' && typeof c.titleSlug === 'string' && typeof c.startTime === 'number' && typeof c.duration === 'number')
+        .map((c): LeetCodeContest => ({
+          title: c.title,
+          titleSlug: c.titleSlug,
+          startTime: c.startTime,
+          duration: c.duration,
+          kind: /biweekly/i.test(c.titleSlug) ? 'biweekly' : 'weekly',
+        }))
+    const rawContests = parseContestList(data.topTwoContests).sort((a, b) => a.startTime - b.startTime)
+    const rawPast = parseContestList(data.pastContests?.data).sort((a, b) => b.startTime - a.startTime)
     const dq = data.activeDailyCodingChallengeQuestion
-    const diff = dq?.question?.difficulty
+    const q = dq?.question
+    const diff = q?.difficulty
+    const acRate = typeof q?.acRate === 'number' && Number.isFinite(q.acRate) ? Math.round(q.acRate) : undefined
+    const topicTags = Array.isArray(q?.topicTags)
+      ? q.topicTags.map((t) => t?.name).filter((n): n is string => typeof n === 'string' && n.trim().length > 0).slice(0, 3)
+      : undefined
     const daily: LeetCodeDaily | null =
-      dq?.date && dq.question?.title && dq.question?.titleSlug && (diff === 'Easy' || diff === 'Medium' || diff === 'Hard')
-        ? { date: dq.date, title: dq.question.title, titleSlug: dq.question.titleSlug, difficulty: diff, frontendId: String(dq.question.questionFrontendId ?? '') }
+      dq?.date && q?.title && q?.titleSlug && (diff === 'Easy' || diff === 'Medium' || diff === 'Hard')
+        ? {
+            date: dq.date,
+            title: q.title,
+            titleSlug: q.titleSlug,
+            difficulty: diff,
+            frontendId: String(q.questionFrontendId ?? ''),
+            ...(acRate !== undefined ? { acRate } : {}),
+            ...(topicTags && topicTags.length > 0 ? { topicTags } : {}),
+          }
         : null
     const value: ContestsAnswer = {
       ok: true,
-      live: rawContests.length > 0,
+      live: rawContests.length > 0 || rawPast.length > 0,
       contests: rawContests.length > 0 ? rawContests : fallbackUpcomingContests(now),
+      pastContests: rawPast.length > 0 ? rawPast : fallbackPastContests(now),
       daily,
       fetchedAt: new Date(now).toISOString(),
     }
@@ -153,6 +202,7 @@ export async function readContests(env: Env, force = false): Promise<ContestsAns
       ok: true,
       live: false,
       contests: fallbackUpcomingContests(now),
+      pastContests: fallbackPastContests(now),
       daily: null,
       fetchedAt: new Date(now).toISOString(),
     }

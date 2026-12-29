@@ -5,6 +5,7 @@ import { dayInfo } from '../lib/today'
 import { redrawSchedule, statusAfterRedraw } from '../lib/srs'
 import { useDesigns } from '../ui/hooks'
 import { Icon } from '../ui/Icon'
+import { InfoTip } from '../ui/InfoTip'
 
 /** Every attempted design is due again at +7 and +21 days: redraw from memory, then check against your decision cards. */
 export function RedrawTool() {
@@ -33,7 +34,15 @@ export function RedrawTool() {
 
   return (
     <div class="stack">
-      <p class="muted">Redraw from memory with no notes, then check against your own decision cards. Misses go into this week’s scorecard.</p>
+      <div class="row" style="align-items:center;gap:0.4rem">
+        <p class="muted m0">Redraw from memory with no notes, then check against your own decision cards. Misses go into this week’s scorecard.</p>
+        <InfoTip
+          title="Spaced redraws (+7 / +21 days)"
+          summary="Drawing an architecture on a blank canvas forces active recall of every bottleneck, schema choice, and trade-off you actually forgot."
+          formula="Attempt (day 0) → Redraw 1 (+7d) → Redraw 2 (+21d) → Owned"
+          rule="Never peek at your old diagram until you finish sketching. The gaps you catch are the exact points interviews probe."
+        />
+      </div>
       <div class="row"><a class="btn" href="https://excalidraw.com" target="_blank" rel="noopener noreferrer"><Icon name="link" /> Open a blank Excalidraw</a></div>
       {due.length === 0 ? <div class="empty">{items.length ? 'Nothing due today. The next redraw is below.' : 'No redraws yet. Finish a learning loop and its redraws are scheduled at +7 and +21 days.'}</div> : null}
       <ul class="tasks">

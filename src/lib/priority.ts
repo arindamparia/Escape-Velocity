@@ -10,7 +10,8 @@ export type Tier = 'core' | 'fintech' | 'more'
 const CORE = new Set(['bitly', 'rate-limiter', 'ticketmaster', 'payment-system', 'whatsapp', 'notification-system', 'fb-news-feed', 'dropbox', 'job-scheduler', 'wallet-with-a-double-entry-ledger'])
 const FINTECH = new Set([
   'flash-sale', 'online-auction', 'robinhood', 'payment-gateway-like-razorpay', 'upi-payment-flow', 'payout-system', 'real-time-fraud-detection',
-  'stock-order-system', 'reconciliation-and-merchant-settlement', 'subscription-billing-and-dunning', 'payment-router-or-switch', 'agentic-checkout-gateway-your-ucp-work',
+  'stock-order-system', 'reconciliation-and-merchant-settlement', 'subscription-billing-and-dunning', 'payment-router-or-switch', 'agentic-checkout-gateway',
+  'distributed-auth-zanzibar', 'multi-region-active-active-ledger',
 ])
 
 export const tierOf = (designId: string): Tier => (CORE.has(designId) ? 'core' : FINTECH.has(designId) ? 'fintech' : 'more')

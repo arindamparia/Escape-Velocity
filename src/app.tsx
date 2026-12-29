@@ -47,7 +47,7 @@ function SyncDot() {
   return (
     <span class="iconbtn" style="border-color:transparent" title={label} role="status" aria-label={label}>
       <span class="dot" data-s={pending && s === 'idle' ? 'saving' : s} aria-hidden="true" />
-      {s !== 'idle' || pending ? <span class="small">{s === 'signed-out' ? 'Signed out' : s === 'offline' ? 'Offline' : s === 'error' ? 'Retrying' : 'Saving…'}</span> : <span class="small sync-label">Saved</span>}
+      {s !== 'idle' || pending ? <span class="small">{s === 'signed-out' ? 'Signed out' : s === 'offline' ? 'Offline' : s === 'error' ? 'Retrying' : 'Saving…'}</span> : null}
     </span>
   )
 }

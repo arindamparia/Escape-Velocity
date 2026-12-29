@@ -33,7 +33,7 @@ test('the constellation twinkles at about 30 frames a second, not at the 144 the
     const orig = CanvasRenderingContext2D.prototype.clearRect
     CanvasRenderingContext2D.prototype.clearRect = function (...a: Parameters<typeof orig>) { w.__draws++; return orig.apply(this, a) }
   })
-  await openApp(page, '/', { theme: 'dark' })
+  await openApp(page, '/', { theme: 'dark', living: true })
   await expect(page.locator('canvas').first()).toBeVisible()
   await page.evaluate(() => { (window as unknown as { __draws: number }).__draws = 0 })
   await page.waitForTimeout(1500)

@@ -21,9 +21,6 @@ export function EvidenceStrip() {
     <section class="card" aria-label="Evidence">
       <div class="row row--between">
         <p class="eyebrow m0">Your progress so far</p>
-        <button type="button" class="btn btn--small btn--ghost" disabled={algotracker.value.status === 'loading'} onClick={() => void loadSolved(true)} title="Read AlgoTracker again">
-          {algotracker.value.status === 'loading' ? 'Reading…' : 'Refresh'}
-        </button>
       </div>
       <div class="evidence evidence--rows">
         {items.map(([n, label, href]) => (

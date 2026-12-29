@@ -10,15 +10,19 @@ import { plan, taskLabel } from '../lib/plan'
 import { weekPaper } from '../lib/relations'
 import { algotracker } from '../lib/solved'
 import { weekPoints, weekTarget } from '../lib/points'
-import { activityDates, coreTasks, dayInfo, dueSummary, missedDays, pickLight, pickNextUp, streakWeeks, tasksOn, waitingFor, weeklyTasks } from '../lib/today'
+import { activityDates, coreTasks, dayInfo, dueSummary, missedDays, pickLight, pickNextUp, streakWeeks, tasksOn, waitingFor, weeklyTasks, weekMathItems } from '../lib/today'
 import { navigate } from '../lib/nav'
 import { PRESETS, startTimer, timer } from '../tools/timer'
 import { lazyPage } from '../ui/lazyPage'
 import { useNow, usePage, useTitle, useWeekChunk } from '../ui/hooks'
 import { Html } from '../ui/Html'
-import { PencilLoop, Stamp } from '../ui/Doodles'
+import { BookmarkRibbon, PencilDivider, PencilLoop, Stamp } from '../ui/Doodles'
 import { DailyPaperCard } from '../ui/DailyPaperCard'
-import { ContestStrip, DsaTodayCard } from '../ui/DsaTodayCard'
+import { WeeklyMathCard } from '../ui/WeeklyMathCard'
+import type { PageChunks, WeekChunk } from '../../shared/plan-types'
+import { ContestStrip, DsaTodayCard, isDailySolvedToday } from '../ui/DsaTodayCard'
+import { getPasses, paperKey } from '../lib/paperHabit'
+import { leetcodeContests } from '../lib/leetcode'
 import { Icon } from '../ui/Icon'
 import { CapstoneLinks } from '../ui/CapstoneLinks'
 import { HourBox, PlanLine, RestNote, StatusLine, WeekStart } from '../ui/Rhythm'
@@ -53,15 +57,28 @@ function WhyStrip() {
   )
 }
 
-/** Calm unified strip under today's tasks: due reviews (opened inline!) + 14-day DSA speed redos + one-step-at-a-time reading card. */
-function DailyRhythm({ week, light, date }: { week: number; light: boolean; date: string }) {
+/** Calm unified strip under today's tasks: due reviews (opened inline!) + 14-day DSA speed redos + one-step-at-a-time reading & weekly math cards. */
+function DailyRhythm({
+  week,
+  light,
+  date,
+  chunk,
+  study,
+}: {
+  week: number
+  light: boolean
+  date: string
+  chunk: WeekChunk | null
+  study: PageChunks['study'] | null
+}) {
   const state = engine.state.value
   const { cards, redraws } = dueSummary(state, today.value)
   const redos = useMemo(() => dsaRedosDue(state.problemLog, today.value), [state.problemLog, today.value])
   const lib = usePage('library')
   const pick = weekPaper(week, lib)
+  const mathCount = !light ? weekMathItems(week, chunk, study).length : 0
   const showReview = !light && (cards > 0 || redraws > 0 || redos.length > 0)
-  if (!showReview && !pick) return null
+  if (!showReview && !pick && !mathCount) return null
   return (
     <div class="stack">
       {showReview ? (
@@ -91,6 +108,7 @@ function DailyRhythm({ week, light, date }: { week: number; light: boolean; date
         </section>
       ) : null}
       {pick ? <DailyPaperCard week={week} lib={lib} todayYmd={date} /> : null}
+      {!light ? <WeeklyMathCard week={week} chunk={chunk} study={study} /> : null}
     </div>
   )
 }
@@ -246,7 +264,8 @@ export default function Today() {
     const design = next.designs?.[0] ? chunk?.designs[next.designs[0]] : undefined
     const blockLabel = info.block === 'morning' ? 'Morning · next up' : info.block === 'night' ? 'Night · next up' : 'Next up'
     hero = (
-      <section class="card hero" aria-label="Next up" data-task={next.id}>
+      <section class="card hero guided-card--bookmarked" aria-label="Next up" data-task={next.id}>
+        <BookmarkRibbon />
         <p class="eyebrow" style="position:relative;display:inline-flex;align-items:center">
           <span>{blockLabel} · {TYPE_LABEL[next.type]}{next.company ? ` · asked at ${next.company}` : ''}</span>
           <PencilLoop class="noprint" />
@@ -301,6 +320,18 @@ export default function Today() {
   // the next-up card already offers this task's buttons, so omit its duplicate row below
   const heroOffersTask = !!next && info.phase === 'during' && !light && !welcomeBack
   const restOfToday = heroOffersTask ? mainList.filter((t) => t.id !== next!.id) : mainList
+  const libPage = usePage('library')
+  const studyPage = usePage('study')
+  const todayPaper = info.phase === 'during' ? weekPaper(info.week, libPage) : null
+  const paperCount = todayPaper ? getPasses(paperKey(todayPaper)).count : 0
+  const mathItems = useMemo(() => (info.phase === 'during' ? weekMathItems(info.week, chunk, studyPage) : []), [info.phase, info.week, chunk, studyPage])
+  const mathTotal = mathItems.length
+  const mathDone = mathItems.filter((item) => done.has(item.id)).length
+  const tasksTotal = coreTasks(dayList).length
+  const tasksDone = coreTasks(dayList).filter((t) => done.has(t.id)).length
+  const dsaDoneToday = Math.min(3, state.problemLog.filter((p) => p.loggedOn === date).length)
+  const dailyDone = isDailySolvedToday(leetcodeContests.value.daily, date)
+  const scrollToEl = (sel: string) => document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   return (
     <div class="page page--rail-hide">
       <div class="slot-main stack">
@@ -312,6 +343,33 @@ export default function Today() {
           {info.phase === 'during' ? <PlanLine week={info.week} dow={info.dow} /> : null}
           {info.phase === 'during' ? <RestNote m={rhythm} /> : null}
           {info.phase === 'during' && target ? <div class="bar weekbar" role="progressbar" aria-label={`Week ${info.week} points`} aria-valuemin={0} aria-valuemax={target} aria-valuenow={Math.min(points, target)}><i style={{ width: `${Math.min(100, (points / target) * 100)}%` }} /></div> : null}
+          {info.phase === 'during' && !light && !welcomeBack ? (
+            <nav class="daily-anchors noprint" aria-label="Today at a glance" data-testid="daily-anchors">
+              <button type="button" class="daily-anchor" data-done={dsaDoneToday >= 3 ? '1' : undefined} onClick={() => scrollToEl('[data-testid="dsa-today-card"]')}>
+                DSA <span class="mono">{dsaDoneToday}/3</span>
+              </button>
+              {todayPaper ? (
+                <button type="button" class="daily-anchor" data-done={paperCount >= 3 ? '1' : undefined} onClick={() => scrollToEl('[data-testid="today-paper-habit"]')}>
+                  Reading <span class="mono">{paperCount}/3</span>
+                </button>
+              ) : null}
+              {mathTotal > 0 ? (
+                <button type="button" class="daily-anchor" data-done={mathDone >= mathTotal ? '1' : undefined} onClick={() => scrollToEl('[data-testid="today-math-card"]')}>
+                  Maths <span class="mono">{mathDone}/{mathTotal}</span>
+                </button>
+              ) : null}
+              {tasksTotal > 0 ? (
+                <button type="button" class="daily-anchor" data-done={tasksDone >= tasksTotal ? '1' : undefined} onClick={() => scrollToEl('.today-later')}>
+                  Tasks <span class="mono">{tasksDone}/{tasksTotal}</span>
+                </button>
+              ) : null}
+              {dailyDone ? (
+                <button type="button" class="daily-anchor" data-done="1" onClick={() => scrollToEl('[data-testid="lc-daily-bar"]')}>
+                  LC Daily ✓
+                </button>
+              ) : null}
+            </nav>
+          ) : null}
         </header>
 
         {info.phase === 'before' && !whyNote.value.trim() ? null : <WhyStrip />}
@@ -324,8 +382,8 @@ export default function Today() {
             <div class="row row--between" style="margin-bottom:0.4rem">
               <h2 class="m0">{heroOffersTask && restOfToday.length ? 'Later today' : 'Today’s tasks'} {coreTasks(dayList).length ? <span class="muted small" style="font-weight:400">{coreTasks(dayList).filter((t) => done.has(t.id)).length} of {coreTasks(dayList).length} done</span> : null}</h2>
               {!light && !welcomeBack ? (
-                <div class="row" style="gap:0.35rem">
-                  <button type="button" class="btn btn--small btn--ghost" aria-expanded={showHour} onClick={() => setShowHour((v) => !v)}>Short on time?</button>
+                <div class="row" style="gap:0.65rem;align-items:center">
+                  <button type="button" class="btn btn--link small muted" aria-expanded={showHour} onClick={() => setShowHour((v) => !v)}>Short on time?</button>
                   <button type="button" class="btn btn--small btn--ghost" onClick={() => openOverlay({ kind: 'log', difficulty: 'medium', minimum: true })}>Bad day? Minimum day</button>
                 </div>
               ) : null}
@@ -352,8 +410,9 @@ export default function Today() {
         ) : null}
         {info.phase === 'during' ? (
           <div class="today-secondary stack">
-            <DailyRhythm week={info.week} light={!!light} date={date} />
-            {calDow(date) >= 4 ? <ContestStrip compact /> : null}
+            <PencilDivider />
+            <DailyRhythm week={info.week} light={!!light} date={date} chunk={chunk} study={studyPage} />
+            {!light && !welcomeBack ? <ContestStrip compact nowMs={now} /> : null}
             {!welcomeBack ? <WeekStart week={info.week} dow={info.dow} done={done} /> : null}
             {!welcomeBack ? <OptionalBox week={info.week} dow={info.dow} chunk={chunk} /> : null}
             {!light && !welcomeBack ? <Waiting week={info.week} dow={info.dow} done={done} /> : null}
