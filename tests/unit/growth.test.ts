@@ -162,15 +162,15 @@ describe('today’s session', () => {
 
 describe('Growth is its own track', () => {
   const growthOnly = withRows([
-    learn('ah-01', '2026-12-29'),
-    mk('growth.set', { key: 'kept:h1:2026-12-29', value: '1', on: '2026-12-29' }),
-    mk('note.upsert', { id: crypto.randomUUID(), kind: 'free', refId: 'grow:try:ah-01', body: 'I tried it' }, '2026-12-29T05:00:00.000Z'),
-    mk('flashcard.review', { cardId: 'ah-01', grade: 'good', reviewedOn: '2026-12-29' }, '2026-12-29T05:00:00.000Z'),
+    learn('ah-01', '2027-01-02'),
+    mk('growth.set', { key: 'kept:h1:2027-01-02', value: '1', on: '2027-01-02' }),
+    mk('note.upsert', { id: crypto.randomUUID(), kind: 'free', refId: 'grow:try:ah-01', body: 'I tried it' }, '2027-01-02T05:00:00.000Z'),
+    mk('flashcard.review', { cardId: 'ah-01', grade: 'good', reviewedOn: '2027-01-02' }, '2027-01-02T05:00:00.000Z'),
   ])
   it('never changes study points, the active days (streak, welcome back) or the study calendar', () => {
     expect(weekPoints(plan.tasks, new Set(), 1)).toBe(0)
     expect(activityDates(growthOnly).size).toBe(0)
-    const day = buildHistory(growthOnly, [], new Set(), '2026-12-30', '2026-12-28', '2027-01-03').get('2026-12-29')!
+    const day = buildHistory(growthOnly, [], new Set(), '2027-01-03', '2026-12-31', '2027-01-06').get('2027-01-02')!
     expect(day.status).toBe('quiet')
     expect(day.notes + day.reviews).toBe(0)
   })
@@ -180,8 +180,8 @@ describe('Growth is its own track', () => {
     expect(dueSummary(s, T).cards).toBe(before)
   })
   it('counts votes from real actions, and shows its own progress by week', () => {
-    expect(votesBetween(growthOnly, [], '2026-12-28', '2027-01-03')).toBe(3) // an idea, a kept habit, a card
-    const w = growthWeeks(growthOnly, [], '2026-12-30', plan.config.startDate)
+    expect(votesBetween(growthOnly, [], '2026-12-31', '2027-01-06')).toBe(3) // an idea, a kept habit, a card
+    const w = growthWeeks(growthOnly, [], '2027-01-03', plan.config.startDate)
     expect(w[0]).toMatchObject({ week: 1, learned: 1, kept: 1, cards: 1, days: 1 })
   })
 })

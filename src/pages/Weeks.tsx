@@ -13,6 +13,7 @@ import { Icon } from '../ui/Icon'
 import { ContestStrip } from '../ui/DsaTodayCard'
 import { DsaMastery } from '../ui/DsaMastery'
 import { ReturnBar } from '../ui/ReturnBar'
+import { JumpPipeline } from '../ui/JumpPipeline'
 import { CapstoneOverview } from './CapstonePage'
 import { TaskRow } from '../ui/Task'
 import { usePage, useTitle, useWeekChunk } from '../ui/hooks'
@@ -135,6 +136,7 @@ function InterviewTab() {
   if (!page) return <div class="skeleton" />
   return (
     <div class="stack">
+      <JumpPipeline />
       <Html html={page.interviewHtml} class="prose small" />
       <div>
         <p class="eyebrow">STAR stories</p>

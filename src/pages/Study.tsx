@@ -20,18 +20,18 @@ import { TextBlock } from '../ui/Html'
 import { useTitle } from '../ui/hooks'
 
 const TOOLS = [
-  { id: 'loop', group: 'Learn a design', label: 'Learning loop', hint: 'Derive a design in six steps' },
-  { id: 'redraws', group: 'Learn a design', label: 'Redraw queue', hint: 'Draw it again from memory, a week and three weeks later' },
-  { id: 'flashcards', group: 'Learn a design', label: 'Flashcards', hint: 'Your own answers to why-questions, 10 a day at most' },
-  { id: 'timer', group: 'Practise', label: 'Focus timer', hint: 'DSA 25 min, hard 40, concept 45, machine coding 90' },
-  { id: 'mock', group: 'Practise', label: 'Mock interview', hint: '45 minutes with two surprise follow-ups + AI Staff critique' },
-  { id: 'lld', group: 'Practise', label: 'LLD & code review', hint: '90m machine coding with minute-50 curveballs + 10m AI-era bug hunts' },
-  { id: 'envelope', group: 'Practise', label: 'Envelope calculator', hint: 'Live scale, Cloud FinOps, AI VRAM, queueing & hash-ring simulators' },
-  { id: 'notes', group: 'Your notes and sheets', label: 'Notes', hint: 'Why-notes, design notes, STAR stories, free notes' },
-  { id: 'formulas', group: 'Your notes and sheets', label: 'Formula sheet', hint: 'The weekly maths derivations, printable' },
-  { id: 'cheatsheet', group: 'Your notes and sheets', label: 'Cheat sheet', hint: 'One printable page built from your notes' },
+  { id: 'redraws', group: 'Practice & retention', label: 'Redraw queue', hint: 'Draw it again from memory, a week and three weeks later' },
+  { id: 'envelope', group: 'Practice & retention', label: 'Envelope lab', hint: 'Live scale, Cloud FinOps, AI VRAM, queueing & hash-ring simulators' },
+  { id: 'lld', group: 'Practice & retention', label: 'LLD & bug hunts', hint: '90m machine coding with minute-50 curveballs + 10m AI-era bug hunts' },
+  { id: 'mock', group: 'Practice & retention', label: 'AI mock grader', hint: '45 minutes with two surprise follow-ups + AI Staff critique' },
+  { id: 'loop', group: 'Practice & retention', label: 'Learning loop', hint: 'Derive a design in six steps (best for derive-only India & AI designs)' },
+  { id: 'flashcards', group: 'Memory & reference', label: 'Flashcards', hint: 'Your own answers to why-questions, 10 a day at most' },
+  { id: 'formulas', group: 'Memory & reference', label: 'Formula sheet', hint: 'The weekly maths derivations, printable' },
+  { id: 'notes', group: 'Memory & reference', label: 'Notes', hint: 'Why-notes, design notes, STAR stories, free notes' },
+  { id: 'cheatsheet', group: 'Utilities', label: 'Cheat sheet', hint: 'One printable page built from your notes' },
+  { id: 'timer', group: 'Utilities', label: 'Focus timer', hint: 'DSA 25 min, hard 40, concept 45, machine coding 90' },
 ] as const
-const GROUPS = ['Learn a design', 'Practise', 'Your notes and sheets'] as const
+const GROUPS = ['Practice & retention', 'Memory & reference', 'Utilities'] as const
 
 function noteHref(kind: string, refId?: string | null): string {
   if (kind === 'why') return '/study/notes?tab=why'
@@ -46,7 +46,7 @@ function Related() {
   const date = today.value
   const { cards: dueNow, redraws } = useMemo(() => dueSummary(state, date), [state, date])
   const recent = state.notes
-    .filter((n) => n.kind !== 'free' || !/^(pick|plan|eq):/.test(n.refId ?? ''))
+    .filter((n) => n.kind !== 'free' || !/^(pick|plan|eq|cfg|trigger):/.test(n.refId ?? ''))
     .slice()
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 3)

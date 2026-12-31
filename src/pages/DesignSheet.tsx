@@ -1,5 +1,6 @@
-import { engine, closeOverlay } from '../lib/app'
+import { engine, closeOverlay, say } from '../lib/app'
 import { today } from '../lib/clock'
+import { designSourceBadge, HI_COURSE_BY_DESIGN, primaryHiUrl } from '../lib/hiCourse'
 import { navigate } from '../lib/nav'
 import { isAiDesignId, paperAnchorId, papersForDesign } from '../lib/relations'
 import { Dialog } from '../ui/Dialog'
@@ -34,13 +35,15 @@ export function DesignDetail({ id }: { id: string }) {
     })
   }
 
+  const hi = HI_COURSE_BY_DESIGN[id]
+  const hiUrl = primaryHiUrl(d)
   return (
     <div class="stack">
       <header>
         <p class="eyebrow">{d.group}</p>
         <h2 style="font-size:1.4rem">{d.name}</h2>
         <div class="row">
-          <span class={`chip${d.access === 'premium' ? ' chip--accent' : ''}`}>{d.access === 'derive' ? 'derive yourself' : d.access}</span>
+          <span class={`chip${hi ? ' chip--accent' : ''}`}>{designSourceBadge(d)}</span>
           {/^\d+$/.test(d.week) ? <a class="chip" href={`/weeks/${d.week}`}>Week {d.week}</a> : <span class="chip">{d.week}</span>}
           <span class="chip">{STATUS_LABEL[status]}</span>
         </div>
@@ -48,14 +51,23 @@ export function DesignDetail({ id }: { id: string }) {
       <div><p class="eyebrow">What it really teaches</p><p class="m0">{d.teaches}</p></div>
       <div class="card"><p class="eyebrow">Derive it first</p><p class="m0"><strong>{d.derive}</strong></p></div>
       <div class="row">
-        <button type="button" class="btn btn--primary" onClick={() => { closeOverlay(); navigate(`/study/loop?design=${id}`) }}><Icon name="play" /> Start learning loop</button>
+        {hiUrl ? (
+          <a class="btn btn--primary" href={hiUrl} target="_blank" rel="noopener noreferrer"><Icon name="link" /> {hi?.practiceUrl ? 'Open HI Guided Practice' : 'Open on Hello Interview'}</a>
+        ) : (
+          <button type="button" class="btn btn--primary" onClick={() => { closeOverlay(); navigate(`/study/loop?design=${id}`) }}><Icon name="play" /> Start learning loop</button>
+        )}
+        {hiUrl && status === 'not-started' ? (
+          <button type="button" class="btn" onClick={() => { setStatus('attempted'); say('Marked attempted — log 3 Decision Cards below; redraws due in 7 & 21 days.', 3600) }}><Icon name="check" /> Done on HI → Schedule +7/+21 redraws</button>
+        ) : null}
+        {hiUrl ? (
+          <button type="button" class="btn btn--ghost" onClick={() => { closeOverlay(); navigate(`/study/loop?design=${id}`) }}>Local 6-step loop</button>
+        ) : null}
         <a class="btn" href={`/study/envelope${isAi ? '?tab=ai' : ''}`} onClick={closeOverlay}>{isAi ? 'AI & Inference Lab' : 'Envelope calculator'}</a>
-        {d.link ? <a class="btn" href={d.link} target="_blank" rel="noopener noreferrer"><Icon name="link" /> Breakdown</a> : null}
       </div>
       {status === 'attempted' || status === 'redrawn-1' ? (
         <p class="small m0"><a href="/study/redraws" onClick={closeOverlay}>Check redraw schedule →</a></p>
       ) : null}
-      {d.link ? <p class="small muted m0">Never open a breakdown before your 45-minute cold attempt.</p> : null}
+      {hiUrl ? <p class="small muted m0">Do the HI whiteboard attempt cold before reading the breakdown — then log 3 Decision Cards below for +7/+21 memory redraws.</p> : null}
 
       <div class="stack" style="gap:0.7rem">
         <p class="eyebrow m0">Status</p>
@@ -72,7 +84,7 @@ export function DesignDetail({ id }: { id: string }) {
       </div>
 
       {study.length ? (
-        <div><p class="eyebrow">Study this design</p><ResourceList items={study} /><p class="small muted" style="margin:0.4rem 0 0">After your own cold attempt. Free ones come first.</p></div>
+        <div><p class="eyebrow">Study this design</p><ResourceList items={study} /><p class="small muted" style="margin:0.4rem 0 0">After your own cold attempt.</p></div>
       ) : null}
       <div><p class="eyebrow">Decision cards</p><DecisionCards designId={id} /></div>
       <div><p class="eyebrow">Notes</p><NoteEditor kind="design" refId={id} rows={5} placeholder="What surprised you, what you’d change…" /></div>

@@ -21,39 +21,39 @@ describe('dsaSolve (what the plan text asks for)', () => {
 })
 
 describe('solved problems complete DSA tasks, whatever their difficulty', () => {
-  const day1 = startDate // 2026-12-27, Kolkata
+  const day1 = startDate // 2026-12-31, Kolkata
   it('needs the number the day asks for, and counts easy as much as hard', () => {
-    const one = mergeProblems([], [at('2026-12-27T04:00:00Z', 1, 'Easy')])
+    const one = mergeProblems([], [at('2026-12-31T04:00:00Z', 1, 'Easy')])
     expect(autoDone(plan.tasks, one, startDate, lightDays).has('w01-01')).toBe(false)
-    const two = mergeProblems([], [at('2026-12-27T04:00:00Z', 1, 'Easy'), at('2026-12-27T05:00:00Z', 2, 'Hard')])
+    const two = mergeProblems([], [at('2026-12-31T04:00:00Z', 1, 'Easy'), at('2026-12-31T05:00:00Z', 2, 'Hard')])
     expect(autoDone(plan.tasks, two, startDate, lightDays).has('w01-01')).toBe(true)
     expect(dsaProgress(plan.tasks.find((t) => t.id === 'w01-01')!, perDay(one), startDate, lightDays)).toEqual({ have: 1, need: 2, unit: 'problems' })
   })
   it('counts problems logged here too, and a problem in both places once', () => {
     const both = mergeProblems(
       [logged(day1, 'a', 'https://leetcode.com/problems/p1/'), logged(day1, 'b')],
-      [at('2026-12-27T04:00:00Z', 1)],
+      [at('2026-12-31T04:00:00Z', 1)],
     )
     expect(both).toHaveLength(2)
     expect(autoDone(plan.tasks, both, startDate, lightDays).has('w01-01')).toBe(true)
   })
   it('drops out again when one is un-solved', () => {
-    const solved = [at('2026-12-27T04:00:00Z', 1), at('2026-12-27T05:00:00Z', 2)]
+    const solved = [at('2026-12-31T04:00:00Z', 1), at('2026-12-31T05:00:00Z', 2)]
     expect(autoDone(plan.tasks, mergeProblems([], solved), startDate, lightDays).has('w01-01')).toBe(true)
     expect(autoDone(plan.tasks, mergeProblems([], solved.slice(1)), startDate, lightDays).has('w01-01')).toBe(false)
   })
   it('uses the plan day (04:00 to 03:59 Kolkata): a problem solved at 01:30 still counts for the day before', () => {
-    const late = mergeProblems([], [at('2026-12-27T20:00:00Z', 1)]) // 01:30 on Monday
-    expect(late[0].loggedOn).toBe('2026-12-27') // still day 1
+    const late = mergeProblems([], [at('2026-12-31T20:00:00Z', 1)]) // 01:30 on Friday
+    expect(late[0].loggedOn).toBe('2026-12-31') // still day 1
     expect(autoDone(plan.tasks, late, startDate, lightDays).has('w01-04')).toBe(false) // day 2's task is not done by it
-    const morning = mergeProblems([], [at('2026-12-27T22:30:00Z', 1)]) // 04:00 on Monday
-    expect(morning[0].loggedOn).toBe('2026-12-28')
+    const morning = mergeProblems([], [at('2026-12-31T22:30:00Z', 1)]) // 04:00 on Friday
+    expect(morning[0].loggedOn).toBe('2027-01-01')
     expect(autoDone(plan.tasks, morning, startDate, lightDays).has('w01-04')).toBe(true)
   })
   it('a weekly task needs every day in its range', () => {
-    const days = ['2027-01-03', '2027-01-04', '2027-01-05'].map((d, i) => at(`${d}T05:00:00Z`, i + 1))
+    const days = ['2027-01-07', '2027-01-08', '2027-01-09'].map((d, i) => at(`${d}T05:00:00Z`, i + 1))
     expect(autoDone(plan.tasks, mergeProblems([], days), startDate, lightDays).has('w02-01')).toBe(false)
-    const full = [...days, at('2027-01-06T05:00:00Z', 9)]
+    const full = [...days, at('2027-01-10T05:00:00Z', 9)]
     expect(autoDone(plan.tasks, mergeProblems([], full), startDate, lightDays).has('w02-01')).toBe(true)
   })
 })

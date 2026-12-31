@@ -9,22 +9,22 @@ const START = plan.config.startDate
 const LIGHT = plan.config.lightDays
 
 describe('dayInfo', () => {
-  it('Sunday 27 Dec, morning: week 1, Mon slot', () => {
-    const d = dayInfo('2026-12-27', kolkata('2026-12-27', 7))
+  it('Thursday 31 Dec, morning: week 1, Mon slot', () => {
+    const d = dayInfo('2026-12-31', kolkata('2026-12-31', 7))
     expect(d).toMatchObject({ phase: 'during', week: 1, dow: 0, dayName: 'Mon', block: 'morning' })
     expect(d.light).toBeUndefined()
   })
   it('flags New Year\'s Day and Holi as light days, and nothing around them', () => {
     expect(dayInfo('2027-01-01').light?.label).toBe("New Year's Day")
-    expect(dayInfo('2027-01-01')).toMatchObject({ week: 1, dow: 5, dayName: 'Sat' })
+    expect(dayInfo('2027-01-01')).toMatchObject({ week: 1, dow: 1, dayName: 'Tue' })
     expect(dayInfo('2026-12-31').light).toBeUndefined() // the day before is a normal day
     expect(dayInfo('2027-01-02').light).toBeUndefined()
     expect(dayInfo('2027-03-22').light?.label).toBe('Holi')
-    expect(dayInfo('2026-12-26').phase).toBe('before') // the plan starts on Sun 27 Dec
+    expect(dayInfo('2026-12-30').phase).toBe('before') // the plan starts on Thu 31 Dec
   })
   it('clamps the week before the start and after the end', () => {
     expect(dayInfo('2026-12-20')).toMatchObject({ phase: 'before', week: 1 })
-    expect(dayInfo('2027-03-28')).toMatchObject({ phase: 'after', week: 13 })
+    expect(dayInfo('2027-04-01')).toMatchObject({ phase: 'after', week: 13 })
   })
 })
 
@@ -76,15 +76,15 @@ const problem = (loggedOn: string, difficulty: 'easy' | 'medium' | 'hard' = 'med
 
 describe('missed days and the welcome-back restart', () => {
   it('no history on day 1 or 2 is not "missed"', () => {
-    expect(missedDays(none, '2026-12-27', START, LIGHT)).toBe(0)
-    expect(missedDays(none, '2026-12-28', START, LIGHT)).toBe(0)
+    expect(missedDays(none, '2026-12-31', START, LIGHT)).toBe(0)
+    expect(missedDays(none, '2027-01-01', START, LIGHT)).toBe(0)
   })
   it('one missed day is not a backlog; two or more triggers the restart', () => {
-    const act = new Set(['2026-12-29'])
-    expect(missedDays(act, '2026-12-30', START, LIGHT)).toBe(0)
-    expect(missedDays(act, '2026-12-31', START, LIGHT)).toBe(1)
-    expect(missedDays(act, '2027-01-01', START, LIGHT)).toBe(2)
-    expect(missedDays(new Set(['2026-12-29']), '2027-01-02', START, LIGHT)).toBe(2) // the 30th and 31st; New Year's (1 Jan) is skipped
+    const act = new Set(['2027-01-02'])
+    expect(missedDays(act, '2027-01-03', START, LIGHT)).toBe(0)
+    expect(missedDays(act, '2027-01-04', START, LIGHT)).toBe(1)
+    expect(missedDays(act, '2027-01-05', START, LIGHT)).toBe(2)
+    expect(missedDays(new Set(['2026-12-31']), '2027-01-04', START, LIGHT)).toBe(2) // the 2nd and 3rd; New Year's (1 Jan) is skipped
   })
   it('work done on a light day ends the run of missed days (a light day is kept light, not skipped)', () => {
     expect(missedDays(new Set(['2027-01-01']), '2027-01-02', START, LIGHT)).toBe(0)
@@ -95,30 +95,30 @@ describe('missed days and the welcome-back restart', () => {
     expect(missedDays(act, '2027-01-03', START, LIGHT)).toBe(1)
   })
   it('a minimum day (one problem) counts as active', () => {
-    const act = activityDates(stateWith({ problemLog: [problem('2026-12-30')] }))
-    expect(missedDays(act, '2026-12-31', START, LIGHT)).toBe(0)
+    const act = activityDates(stateWith({ problemLog: [problem('2027-01-03')] }))
+    expect(missedDays(act, '2027-01-04', START, LIGHT)).toBe(0)
   })
   it('counts ticks by their plan day: after midnight is still the day before, from 04:00 it is the next', () => {
-    const late = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2026-12-28T19:00:00.000Z', updatedAt: '' }] }))
-    expect(late.has('2026-12-28')).toBe(true) // 00:30 on the 29th in Kolkata: the 28th's late night
-    expect(late.has('2026-12-29')).toBe(false)
-    const morning = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2026-12-28T22:30:00.000Z', updatedAt: '' }] }))
-    expect(morning.has('2026-12-29')).toBe(true) // 04:00 on the 29th
+    const late = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2027-01-01T19:00:00.000Z', updatedAt: '' }] }))
+    expect(late.has('2027-01-01')).toBe(true) // 00:30 on the 2nd in Kolkata: the 1st's late night
+    expect(late.has('2027-01-02')).toBe(false)
+    const morning = activityDates(stateWith({ taskProgress: [{ taskId: 'w01-01', done: true, doneAt: '2027-01-01T22:30:00.000Z', updatedAt: '' }] }))
+    expect(morning.has('2027-01-02')).toBe(true) // 04:00 on the 2nd
   })
 })
 
 describe('kind streaks', () => {
   it('counts weeks with at least 3 active days, and the week in progress never breaks it', () => {
-    const w1 = ['2026-12-27', '2026-12-29', '2026-12-31']
-    const w2 = ['2027-01-03', '2027-01-05', '2027-01-06']
-    expect(streakWeeks(new Set([...w1, ...w2]), '2027-01-10', START)).toBe(2) // week 3 only just started
-    expect(streakWeeks(new Set([...w1, ...w2, '2027-01-10', '2027-01-11', '2027-01-12']), '2027-01-13', START)).toBe(3)
+    const w1 = ['2026-12-31', '2027-01-02', '2027-01-04']
+    const w2 = ['2027-01-07', '2027-01-09', '2027-01-10']
+    expect(streakWeeks(new Set([...w1, ...w2]), '2027-01-14', START)).toBe(2) // week 3 only just started
+    expect(streakWeeks(new Set([...w1, ...w2, '2027-01-14', '2027-01-15', '2027-01-16']), '2027-01-17', START)).toBe(3)
   })
   it('a week with fewer than 3 active days ends the streak', () => {
-    const w1 = ['2026-12-27', '2026-12-29', '2026-12-31']
-    const w2 = ['2027-01-03', '2027-01-05']
-    const w3 = ['2027-01-10', '2027-01-11', '2027-01-12']
-    expect(streakWeeks(new Set([...w1, ...w2, ...w3]), '2027-01-14', START)).toBe(1)
+    const w1 = ['2026-12-31', '2027-01-02', '2027-01-04']
+    const w2 = ['2027-01-07', '2027-01-09']
+    const w3 = ['2027-01-14', '2027-01-15', '2027-01-16']
+    expect(streakWeeks(new Set([...w1, ...w2, ...w3]), '2027-01-18', START)).toBe(1)
   })
 })
 

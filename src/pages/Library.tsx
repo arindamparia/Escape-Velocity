@@ -5,6 +5,7 @@ import { engine, overlay, selectedDesign, showDesign } from '../lib/app'
 import { today } from '../lib/clock'
 import { dayInfo } from '../lib/today'
 import { navigate } from '../lib/nav'
+import { designSourceBadge, HI_COURSE_BY_DESIGN } from '../lib/hiCourse'
 import { TIER_LABEL, tierOf, type Tier } from '../lib/priority'
 import { Disclosure } from '../ui/Disclosure'
 import { Html } from '../ui/Html'
@@ -16,7 +17,9 @@ import { GapsTab } from './LibraryGaps'
 import { PapersTab } from './LibraryPapers'
 
 type Tab = 'designs' | 'machine' | 'companies' | 'systems' | 'papers' | 'gaps' | 'resources'
-const TABS: [Tab, string][] = [['designs', 'Designs'], ['machine', 'Machine coding'], ['companies', 'What companies ask'], ['systems', 'Real systems'], ['papers', 'Papers'], ['gaps', 'Gap check'], ['resources', 'Resources']]
+const PRIMARY_TABS: [Tab, string][] = [['designs', 'Designs'], ['papers', 'Papers'], ['systems', 'Real systems'], ['companies', 'What companies ask']]
+const REF_TABS: [Tab, string][] = [['machine', 'Machine coding'], ['gaps', 'Gap check'], ['resources', 'All resources']]
+const TABS: [Tab, string][] = [...PRIMARY_TABS, ...REF_TABS]
 const STATUS_LABEL: Record<string, string> = { 'not-started': 'Not started', attempted: 'Attempted', 'redrawn-1': 'Redrawn once', 'redrawn-2': 'Owned' }
 
 function Chips<T extends string>({ label, options, value, onChange }: { label: string; options: [T, string][]; value: T | ''; onChange: (v: T | '') => void }) {
@@ -42,7 +45,7 @@ function FilterPanel({ groups, f, set }: { groups: { title: string; designs: Des
         <label>Search<input type="search" value={f.q} placeholder="idempotency, geo, fan-out…" onInput={(e) => set({ q: (e.target as HTMLInputElement).value })} /></label>
         <Chips label="Lesson" options={groups.map((g) => [g.title, g.title.split(':')[0]] as [string, string])} value={f.group} onChange={(v) => set({ group: v })} />
         <Chips label="Priority" options={(Object.keys(TIER_LABEL) as Tier[]).map((t) => [t, TIER_LABEL[t]] as [Tier, string])} value={f.tier as Tier | ''} onChange={(v) => set({ tier: v })} />
-        <Chips label="Access" options={[['free', 'Free'], ['premium', 'Premium'], ['derive', 'Derive yourself']]} value={f.access} onChange={(v) => set({ access: v })} />
+        <Chips label="Source" options={[['hi', 'Hello Interview'], ['derive', 'Derive yourself']]} value={f.access} onChange={(v) => set({ access: v })} />
         <Chips label="Status" options={Object.entries(STATUS_LABEL) as [string, string][]} value={f.st} onChange={(v) => set({ st: v })} />
       </div>
     </Disclosure>
@@ -55,7 +58,7 @@ function Designs({ groups, f, thisWeekOnly, currentWeek }: { groups: { title: st
   const terms = f.q.toLowerCase().split(/\s+/).filter(Boolean)
   const shown = groups.map((g) => ({
     ...g,
-    designs: g.designs.filter((d) => (!thisWeekOnly || Number(d.week) === currentWeek) && (!f.group || g.title === f.group) && (!f.access || d.access === f.access) && (!f.tier || tierOf(d.id) === f.tier) && (!f.st || (status.get(d.id) ?? 'not-started') === f.st) && terms.every((t) => `${d.name} ${d.teaches} ${d.derive}`.toLowerCase().includes(t))),
+    designs: g.designs.filter((d) => (!thisWeekOnly || Number(d.week) === currentWeek) && (!f.group || g.title === f.group) && (!f.access || (f.access === 'hi' ? d.access !== 'derive' : d.access === 'derive')) && (!f.tier || tierOf(d.id) === f.tier) && (!f.st || (status.get(d.id) ?? 'not-started') === f.st) && terms.every((t) => `${d.name} ${d.teaches} ${d.derive}`.toLowerCase().includes(t))),
   })).filter((g) => g.designs.length)
   const total = shown.reduce((n, g) => n + g.designs.length, 0)
   return (
@@ -74,7 +77,7 @@ function Designs({ groups, f, thisWeekOnly, currentWeek }: { groups: { title: st
                     <span><strong>{d.name}</strong><br /><span class="small muted">{d.teaches}</span></span>
                     <span class="row library-item__tags">
                       {tierOf(d.id) !== 'more' ? <span class="chip" title="How much this design matters for an SDE-2 backend loop at an Indian fintech: Core is asked almost everywhere, Fintech edge sets a fintech candidate apart">{TIER_LABEL[tierOf(d.id)]}</span> : null}
-                      <span class={`chip${d.access === 'premium' ? ' chip--accent' : ''}`} title="Whether a breakdown of this design is free, behind Premium, or does not exist (you derive it yourself)">{d.access === 'derive' ? 'no breakdown' : `${d.access} breakdown`}</span>
+                      <span class={`chip${HI_COURSE_BY_DESIGN[d.id] ? ' chip--accent' : ''}`} title="Where this design lives: Hello Interview Course unit or India/AI derive-yourself design">{designSourceBadge(d)}</span>
                       <span class="chip">{/^\d+$/.test(d.week) ? `Wk ${d.week}` : d.week}</span>
                       {s !== 'not-started' ? <span class="chip chip--accent">{STATUS_LABEL[s]}</span> : null}
                     </span>
@@ -115,7 +118,13 @@ export default function Library() {
         <div>
           <p class="eyebrow">Library</p>
           <ul class="toollist">
-            {TABS.map(([id, label]) => <li key={id}><a href={id === 'designs' ? '/library' : `/library?tab=${id}`} aria-current={tab === id ? 'page' : undefined}>{label}</a></li>)}
+            {PRIMARY_TABS.map(([id, label]) => <li key={id}><a href={id === 'designs' ? '/library' : `/library?tab=${id}`} aria-current={tab === id ? 'page' : undefined}>{label}</a></li>)}
+          </ul>
+        </div>
+        <div class="rail-sep">
+          <p class="eyebrow">Reference</p>
+          <ul class="toollist toollist--quiet">
+            {REF_TABS.map(([id, label]) => <li key={id}><a href={`/library?tab=${id}`} aria-current={tab === id ? 'page' : undefined}>{label}</a></li>)}
           </ul>
         </div>
         {tab === 'designs' && page ? <FilterPanel groups={page.groups} f={f} set={set} /> : null}

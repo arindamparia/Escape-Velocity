@@ -122,13 +122,13 @@ describe('Daily 3 Triad & mastery', () => {
 
 describe('mergeProblems + autoDone with LeetCode recent ACs', () => {
   it('deduplicates AlgoTracker, LeetCode, and manual logs by slug and auto-ticks tasks', () => {
-    const ts = Math.floor(Date.parse('2026-12-27T04:30:00Z') / 1000)
+    const ts = Math.floor(Date.parse('2026-12-31T04:30:00Z') / 1000)
     const manual: ProblemLogRow[] = [
-      { id: 'm1', loggedOn: '2026-12-27', difficulty: 'medium', minutes: 20, noAi: true, title: 'Subarray Sum Equals K', url: 'https://leetcode.com/problems/subarray-sum-equals-k/', createdAt: '2026-12-27T05:00:00Z' },
+      { id: 'm1', loggedOn: '2026-12-31', difficulty: 'medium', minutes: 20, noAi: true, title: 'Subarray Sum Equals K', url: 'https://leetcode.com/problems/subarray-sum-equals-k/', createdAt: '2026-12-31T05:00:00Z' },
     ]
     const merged = mergeProblems(
       manual,
-      [{ lcNumber: 560, name: 'Subarray Sum Equals K', url: 'https://leetcode.com/problems/subarray-sum-equals-k/', difficulty: 'Medium', solvedAt: '2026-12-27T04:00:00Z' }],
+      [{ lcNumber: 560, name: 'Subarray Sum Equals K', url: 'https://leetcode.com/problems/subarray-sum-equals-k/', difficulty: 'Medium', solvedAt: '2026-12-31T04:00:00Z' }],
       [
         { title: 'Subarray Sum Equals K', titleSlug: 'subarray-sum-equals-k', timestamp: ts },
         { title: 'Longest Substring Without Repeating Characters', titleSlug: 'longest-substring-without-repeating-characters', timestamp: ts + 60 },

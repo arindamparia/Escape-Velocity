@@ -4,6 +4,7 @@ import { engine, say } from '../lib/app'
 import { today } from '../lib/clock'
 import { addDays } from '../lib/dates'
 import { clearLoop, loopRun, patchLoop, pickBreakIt, startLoop, stepPlan, stepRef, stepTimerDone, stepUnlocked, type LoopRun } from '../lib/loop'
+import { designSourceBadge, HI_COURSE_BY_DESIGN, primaryHiUrl } from '../lib/hiCourse'
 import { navigate } from '../lib/nav'
 import { isAiDesignId, paperAnchorId, papersForDesign } from '../lib/relations'
 import { REDRAW_OFFSETS } from '../lib/srs'
@@ -93,13 +94,29 @@ function LoopStart({ presetDesign, presetTask, presetShort }: { presetDesign?: s
         <label>Design
           <select value={design} onChange={(e) => setDesign((e.target as HTMLSelectElement).value)}>
             <option value="">Choose a design…</option>
-            {list.map((d) => <option key={d.id} value={d.id}>{d.name}{status.get(d.id) && status.get(d.id) !== 'not-started' ? ` · ${status.get(d.id)}` : ''}{d.access === 'derive' ? ' · derive yourself' : ''}</option>)}
+            {list.map((d) => <option key={d.id} value={d.id}>{d.name}{status.get(d.id) && status.get(d.id) !== 'not-started' ? ` · ${status.get(d.id)}` : ''} · {designSourceBadge(d)}</option>)}
           </select>
         </label>
         <label class="check">
           <input type="checkbox" checked={short} onChange={(e) => setShort((e.target as HTMLInputElement).checked)} /> <span>Short loop for a Thursday second design (20 min cold, read, 1 card)</span>
         </label>
         {chosen ? <p class="small"><strong>Derive it first:</strong> {chosen.derive}</p> : null}
+        {chosen && primaryHiUrl(chosen) ? (
+          <div class="card stack" style="gap:0.5rem">
+            <p class="small m0"><strong>Already doing this in Hello Interview?</strong> Skip running two timers for the same design — practice on HI, then mark it done here to save Decision Cards and schedule +7/+21 memory redraws.</p>
+            <div class="row">
+              <a class="btn btn--small btn--primary" href={primaryHiUrl(chosen)!} target="_blank" rel="noopener noreferrer"><Icon name="link" /> {HI_COURSE_BY_DESIGN[chosen.id]?.practiceUrl ? 'Open HI Practice ↗' : 'Open on HI ↗'}</a>
+              <button type="button" class="btn btn--small" onClick={() => {
+                const existing = engine.state.value.designStatus.find((x) => x.designId === design)
+                const attemptedOn = existing?.attemptedOn ?? today.value
+                engine.dispatch('design.set', { designId: design, status: existing && existing.status !== 'not-started' ? existing.status : 'attempted', attemptedOn })
+                if (presetTask) engine.dispatch('task.set', { taskId: presetTask, done: true })
+                say(`${chosen.name} marked attempted — log 3 Decision Cards below.`, 3600)
+                navigate(`/library?design=${design}`)
+              }}>Skip timer → Mark attempted &amp; log Decision Cards</button>
+            </div>
+          </div>
+        ) : null}
         <div class="row">
           <button type="button" class="btn btn--primary btn--big" disabled={!design} onClick={() => { finishedLoop.value = null; startLoop(design, { taskId: presetTask, short }); navigate('/study/loop') }}>Start the loop</button>
         </div>
@@ -266,7 +283,7 @@ function Runner({ run }: { run: LoopRun }) {
       <ReturnBar taskId={run.taskId} show={!!run.taskId} />
       <header class="row row--between">
         <div>
-          <p class="eyebrow">{run.short ? 'Short loop' : 'Learning loop'} · {d?.access === 'premium' ? 'Premium' : d?.access === 'derive' ? 'Derive yourself' : 'Free'}</p>
+          <p class="eyebrow">{run.short ? 'Short loop' : 'Learning loop'} · {d ? designSourceBadge(d) : 'Derive yourself'}</p>
           <h2 class="m0">{d?.name ?? run.designId}</h2>
         </div>
         <button type="button" class="btn btn--small btn--ghost" onClick={() => { if (confirm('Abandon this loop? Your decision cards are kept.')) clearLoop() }}>Abandon</button>

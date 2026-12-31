@@ -3,9 +3,9 @@ title: Escape Velocity
 subtitle: From "I feel mediocre" to SDE-2 interviews at Indian fintech
 tagline: 13 weeks. 50 designs. One jump.
 owner: Arindam
-start_date: 2026-12-27
-end_date: 2027-03-27
-applications_from: 2027-03-28
+start_date: 2026-12-31
+end_date: 2027-03-31
+applications_from: 2027-04-01
 weeks: 13
 hours_per_week: 15
 weekly_points_target: 50
@@ -579,7 +579,7 @@ A second, smaller track: Atomic Habits, The 48 Laws of Power, How to Win Friends
 ## Why this plan
 <!-- surface: mindset.why-plan -->
 
-Thirteen weeks, Sun 27 Dec 2026 to Sat 27 Mar 2027, about 15 hours a week — built for **compounding engineering craft and career anti-fragility**. You are not running a rat race against AI or clinging to a single job title. You are building the judgment of a Staff Engineer and an Experienced Engineering Manager: grounded in primary-source research papers, first-principles systems trade-offs, verifiable proof of work, and calm execution. Interviews at top Indian fintech and product companies become a natural byproduct of that depth — and Dubai stays on the table after this jump.
+Thirteen weeks, Thu 31 Dec 2026 to Wed 31 Mar 2027, about 15 hours a week — built for **compounding engineering craft and career anti-fragility**. You are not running a rat race against AI or clinging to a single job title. You are building the judgment of a Staff Engineer and an Experienced Engineering Manager: grounded in primary-source research papers, first-principles systems trade-offs, verifiable proof of work, and calm execution. Interviews at top Indian fintech and product companies become a natural byproduct of that depth — and Dubai stays on the table after this jump.
 
 The method is the one that worked for JEE: a fixed syllabus, daily practice, timed mock tests, and a score you can watch move. Confidence comes from that evidence, not before it.
 
@@ -754,64 +754,64 @@ Points measure output, never your worth. Aim for about 50 a week; skip the targe
 
 | Week | Dates | Theme | Saturday design |
 | --- | --- | --- | --- |
-| 1 | 27 Dec to 2 Jan | Baseline and your own "why" | Bitly |
-| 2 | 3 to 9 Jan | Data foundations | None |
-| 3 | 10 to 16 Jan | Partitioning | Rate Limiter |
-| 4 | 17 to 23 Jan | Caching and contention | Ticketmaster |
-| 5 | 24 to 30 Jan | Events, async, checkpoint | Dropbox |
-| 6 | 31 Jan to 6 Feb | Payments | Payment System, or a payment gateway you derive |
-| 7 | 7 to 13 Feb | Scaling reads and writes | Flash Sale |
-| 8 | 14 to 20 Feb | Real-time | WhatsApp |
-| 9 | 21 to 27 Feb | AI systems | ChatGPT, or an agentic checkout you derive |
-| 10 | 28 Feb to 6 Mar | Feeds, search, first applications | FB News Feed |
-| 11 | 7 to 13 Mar | Streams and counting | Ad Click Aggregator |
-| 12 | 14 to 20 Mar | Geo and wrap-up | Uber |
-| 13 | 21 to 27 Mar | Ready check | Wallet ledger, as a mock |
+| 1 | 31 Dec to 6 Jan | Baseline and your own "why" | Bitly |
+| 2 | 7 to 13 Jan | Data foundations | None |
+| 3 | 14 to 20 Jan | Partitioning | Rate Limiter |
+| 4 | 21 to 27 Jan | Caching and contention | Ticketmaster |
+| 5 | 28 Jan to 3 Feb | Events, async, checkpoint | Dropbox |
+| 6 | 4 to 10 Feb | Payments | Payment System, or a payment gateway you derive |
+| 7 | 11 to 17 Feb | Scaling reads and writes | Flash Sale |
+| 8 | 18 to 24 Feb | Real-time | WhatsApp |
+| 9 | 25 Feb to 3 Mar | AI systems | ChatGPT, or an agentic checkout you derive |
+| 10 | 4 to 10 Mar | Feeds, search, first applications | FB News Feed |
+| 11 | 11 to 17 Mar | Streams and counting | Ad Click Aggregator |
+| 12 | 18 to 24 Mar | Geo and wrap-up | Uber |
+| 13 | 25 to 31 Mar | Ready check | Wallet ledger, as a mock |
 
 ## Weekly tasks
 <!-- surface: weeks.tasks -->
 
-### Week 01 · 27 Dec to 2 Jan · Baseline and your own "why"
+### Week 01 · 31 Dec to 6 Jan · Baseline and your own "why"
 
 - [ ] `w01-01` `dsa` `+4` Mon · Morning: 2 timed LeetCode mediums, no AI. Note your times; this is your baseline
 - [ ] `w01-02` `mindset` `+2` Mon · Night (10 min): write your "why" in 5 lines, in your own words: what kind of engineer you want to be in 2 years, and what you'll be able to do then that you can't today. Not your parents' reasons, not LinkedIn's
-- [ ] `w01-03` `concept` `+2` Mon · Night: read Hello Interview's [Introduction](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction) and [Delivery Framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). Write down the 5-phase time split on one index card: requirements & constraints (5 min), entities & API (5 min), high-level design (15 min), deep dives & trade-offs (15 min), wrap-up & failure modes (5 min). Why: why do senior candidates fail when they start drawing boxes before locking down functional boundaries and scale numbers?
-- [ ] `w01-04` `dsa` `+2` Tue · Morning: 1 to 2 mediums
-- [ ] `w01-05` `concept` `+2` Tue · Night: [Numbers to Know](https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know). Why: how many requests per second can one well-tuned server and one Postgres box really handle, and why does that change when you'd shard?
+- [ ] `w01-03` `concept` `+2` Mon · Night: open Hello Interview's [System Design Course Home](https://www.hellointerview.com/learn/courses/system-design) (New to System Design · 59 lessons, 2/59 done) and review Unit 01 [Introduction](https://www.hellointerview.com/learn/courses/system-design/lesson/orientation/introduction) and [Delivery Framework](https://www.hellointerview.com/learn/courses/system-design/lesson/orientation/delivery). Write down the 5-phase time split on one index card: requirements & constraints (5 min), entities & API (5 min), high-level design (15 min), deep dives & trade-offs (15 min), wrap-up & failure modes (5 min). Why: why do senior candidates fail when they start drawing boxes before locking down functional boundaries and scale numbers?
+- [ ] `w01-04` `dsa` `+2` Tue · Morning: 1 to 2 mediums ‖ light: 1 easy or medium warm-up, untimed
+- [ ] `w01-05` `concept` `+2` Tue · Night: Unit 03 [Numbers to Know](https://www.hellointerview.com/learn/courses/system-design/lesson/thinking-in-scale/numbers-to-know) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/thinking-in-scale/numbers-to-know). Why: how many requests per second can one well-tuned server and one Postgres box really handle, and why does that change when you'd shard? ‖ light: Read the latency & QPS table and answer the why-question in two lines
 - [ ] `w01-06` `dsa` `+2` Wed · Morning: 1 to 2 mediums
-- [ ] `w01-07` `infra` `+2` Wed · Night: [Networking Essentials](https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials): DNS, TCP vs UDP, TLS, HTTP versions, L4 vs L7 load balancers. Why: why do WebSocket connections need sticky routing when plain REST calls don't?
+- [ ] `w01-07` `infra` `+2` Wed · Night: Unit 02 [Networking Essentials](https://www.hellointerview.com/learn/courses/system-design/lesson/foundations/networking-essentials) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/foundations/networking-essentials): DNS, TCP vs UDP, TLS, HTTP versions, L4 vs L7 load balancers. Why: why do WebSocket connections need sticky routing when plain REST calls don't?
 - [ ] `w01-08` `dsa` `+2` Thu · Morning: 1 to 2 mediums
-- [ ] `w01-09` `concept` `+2` Thu · Night: [API Design](https://www.hellointerview.com/learn/system-design/core-concepts/api-design), then Stripe's post on [idempotency](https://stripe.com/blog/idempotency). Why: why must the client, not the server, create the idempotency key?
+- [ ] `w01-09` `concept` `+2` Thu · Night: Unit 02 [API Design](https://www.hellointerview.com/learn/courses/system-design/lesson/foundations/api-design) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/foundations/api-design), then Stripe's post on [idempotency](https://stripe.com/blog/idempotency). Why: why must the client, not the server, create the idempotency key?
 - [ ] `w01-10` `dsa` `+2` Fri · Morning: 1 medium. Night off ‖ light: 1 easy or medium warm-up, untimed
-- [ ] `w01-11` `design` `+10` Sat · Design #1 through the full loop: [Bitly](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly). Attempt cold for 45 min before opening the breakdown ‖ light: Just the 45-minute cold attempt, no breakdown. Finish steps 2 to 5 next Saturday
+- [ ] `w01-11` `design` `+10` Sat · Design #1 through the full loop: [Bitly](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly) — pair with Course Unit 04 [Common Patterns](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-reads/patterns), [Practice: Bitly](https://www.hellointerview.com/learn/courses/system-design/practice/scaling-reads/bitly) and [Review: Bitly](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-reads/review-bitly). Attempt cold for 45 min before opening the breakdown ‖ light: Just the 45-minute cold attempt, no breakdown. Finish steps 2 to 5 next Saturday
 - [ ] `w01-12` `maths` `+3` Sat · How many base62 characters cover 1 billion URLs? With random codes, roughly when do collisions start? What does that tell you about generating codes? ‖ check: 62^5 is about 916 million (too few) and 62^6 about 56.8 billion, so 6 characters. The birthday bound is about the square root of 62^7, around 1.9 million codes, so random codes need a collision check ‖ light: The first question only; the collision part can wait
-- [ ] `w01-13` `lld` `+8` Sat · SOLID refresh, then a Parking Lot in Java (untimed): multi-floor spots (small/medium/large/EV), pluggable spot-allocation Strategy, entry Ticket + exit Fee calculator, and a thread-safe `ConcurrentHashMap` / lock guard on spot assignment with a working `main` demo and 3 unit tests ‖ light: Sketch the classes and Strategy interface on paper (20 minutes); write the code another day
+- [ ] `w01-13` `lld` `+8` Sat · SOLID refresh via Hello Interview [LLD Design Principles](https://www.hellointerview.com/learn/low-level-design/in-a-hurry/design-principles) & [Parking Lot LLD](https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/parking-lot), then build Parking Lot in Java (untimed): multi-floor spots (small/medium/large/EV), pluggable spot-allocation Strategy, entry Ticket + exit Fee calculator, and a thread-safe `ConcurrentHashMap` / lock guard on spot assignment with a working `main` demo and 3 unit tests ‖ light: Sketch the classes and Strategy interface on paper (20 minutes); write the code another day
 - [ ] `w01-14` `boss` `+5` Sun · Boss problem: one LeetCode hard you pick yourself. No hints for the first hour ‖ light: Pick the problem and read it; give it 30 minutes with no pressure
 - [ ] `w01-15` `story` `+8` Sun · Architecture RFC for an independent Payments & Checkout Gateway (2 h): the six forces, end-to-end checkout request flow, three failure modes (payment provider timeout, duplicate webhook, concurrent inventory race), and decision cards for 3 key trade-offs ‖ light: Write only the request flow and the three failure modes (45 minutes); the decision cards can wait
 - [ ] `w01-16` `review` `+0` Sun · Weekly review (30 min): fill in row 1 of the scorecard ‖ light: Fill in the scorecard row (10 minutes)
 
-### Week 02 · 3 to 9 Jan · Data foundations
+### Week 02 · 7 to 13 Jan · Data foundations
 
 DSA focus: arrays, two pointers, sliding window, prefix sums. DDIA pairing: Ch 3 (Storage & Retrieval) and Ch 7 (Transactions & Isolation).
 
 - [ ] `w02-01` `dsa` `+8` Week · Morning DSA, Mon to Thu (log each problem in the scorecard)
-- [ ] `w02-02` `concept` `+2` Mon · [Data Modeling](https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling): normalization (3NF) vs denormalization, access-pattern-driven schemas, and soft-delete / audit columns. Why: when does denormalizing pay off, and what does it cost on every write? ‖ light: Read it and write your why-note in three lines
-- [ ] `w02-03` `concept` `+2` Tue · [Database Indexing](https://www.hellointerview.com/learn/system-design/core-concepts/db-indexing). Why: why does an index speed reads but slow writes, and why does an LSM tree favour writes? ‖ light: Watch the first video and answer the why-question in two lines
+- [ ] `w02-02` `concept` `+2` Mon · Unit 02 [Data Modeling](https://www.hellointerview.com/learn/courses/system-design/lesson/foundations/data-modeling) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/foundations/data-modeling): normalization (3NF) vs denormalization, access-pattern-driven schemas, and soft-delete / audit columns. Why: when does denormalizing pay off, and what does it cost on every write? ‖ light: Read it and write your why-note in three lines
+- [ ] `w02-03` `concept` `+2` Tue · Unit 02 [Database Indexing](https://www.hellointerview.com/learn/courses/system-design/lesson/foundations/db-indexing) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/foundations/db-indexing). Why: why does an index speed reads but slow writes, and why does an LSM tree favour writes? ‖ light: Watch the first video and answer the why-question in two lines
 - [ ] `w02-04` `infra` `+2` Wed · Docker basics (images, layers, containers, volumes). Build and run a small Go container. Why: why does layer order in a Dockerfile change build time? ‖ light: Watch the first video; build the container on Thursday night
-- [ ] `w02-05` `concept` `+2` Thu · [PostgreSQL deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/postgres). Why: two transfers debit the same account at once under READ COMMITTED. What goes wrong, and would you fix it with SELECT FOR UPDATE, an atomic UPDATE, or SERIALIZABLE?
+- [ ] `w02-05` `concept` `+2` Thu · Unit 04 [PostgreSQL](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-reads/postgres) (also [deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/postgres)). Why: two transfers debit the same account at once under READ COMMITTED. What goes wrong, and would you fix it with SELECT FOR UPDATE, an atomic UPDATE, or SERIALIZABLE?
 - [ ] `w02-06` `maths` `+3` Thu · B-tree height for 1 billion rows at fan-out 500. Why does that keep lookups fast? ‖ check: log base 500 of 10^9 is about 3.3, so 4 levels; the top levels stay cached, so most lookups cost one or two disk reads
 - [ ] `w02-07` `rest` `+0` Fri · Fri to Sun: catch-up days, after New Year week. Anything still waiting goes here; if nothing is, rest
 - [ ] `w02-08` `concept` `+3` Thu · Isolation levels in full: name the anomaly each level allows (dirty read, non-repeatable read, phantom, lost update, write skew), then build a write skew that SERIALIZABLE stops and snapshot isolation does not, on a wallet with a minimum balance. Read [Decoding isolation, the I in ACID](https://arpitbhayani.me/blogs/isolation) and [Why databases deadlock](https://arpitbhayani.me/blogs/database-deadlocks) only after your own answer. Why: which anomaly does each isolation level still allow, and how can two correct transactions on a wallet with a minimum balance both commit and still break the rule?
 - [ ] `w02-09` `concept` `+2` Fri · Raw LLM SDKs, structured outputs and tool calling (OpenAI, Anthropic or Gemini SDK — no heavy framework yet). Build one typed extraction and one function-calling loop from scratch. Why: why should you master raw SDK structured outputs and tool calling before reaching for an agent framework?
-- [ ] `w02-10` `lld` `+8` Sat · Timed 90 min (or untimed warm-up); asked at Atlassian / Razorpay: a thread-safe Rate Limiter in Java with pluggable Token Bucket and Sliding Window Log/Counter strategies (Strategy pattern), per-client `ConcurrentHashMap` state, injected `Clock` for deterministic unit tests, and a multithreaded burst test
+- [ ] `w02-10` `lld` `+8` Sat · Timed 90 min (or untimed warm-up); asked at Atlassian / Razorpay (pair with Hello Interview [Concurrency: Correctness](https://www.hellointerview.com/learn/low-level-design/concurrency/correctness) & [Rate Limiter LLD](https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/rate-limiter)): a thread-safe Rate Limiter in Java with pluggable Token Bucket and Sliding Window Log/Counter strategies (Strategy pattern), per-client `ConcurrentHashMap` state, injected `Clock` for deterministic unit tests, and a multithreaded burst test
 
-### Week 03 · 10 to 16 Jan · Partitioning
+### Week 03 · 14 to 20 Jan · Partitioning
 
 DSA focus: binary search (including on the answer), heaps, intervals. DDIA pairing: Ch 6 (Partitioning & Sharding).
 
 - [ ] `w03-01` `rest` `+0` Mon · Mon to Wed: a lighter start. Use the evenings for anything still waiting from the first two weeks, or rest
 - [ ] `w03-02` `dsa` `+4` Week · Morning DSA, Thu and Fri
-- [ ] `w03-03` `concept` `+2` Thu · [Sharding](https://www.hellointerview.com/learn/system-design/core-concepts/sharding) and [Consistent Hashing](https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing): range vs hash sharding, shard-key selection, hot-key skew, and virtual nodes. Why: why does hash(key) mod N break when you add a server?
+- [ ] `w03-03` `concept` `+2` Thu · Unit 03 [Sharding](https://www.hellointerview.com/learn/courses/system-design/lesson/thinking-in-scale/sharding) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/thinking-in-scale/sharding)) and [Consistent Hashing](https://www.hellointerview.com/learn/courses/system-design/lesson/thinking-in-scale/consistent-hashing) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/thinking-in-scale/consistent-hashing)): range vs hash sharding, shard-key selection, hot-key skew, and virtual nodes. Why: why does hash(key) mod N break when you add a server?
 - [ ] `w03-04` `maths` `+3` Thu · You add the (N+1)th node to a consistent-hash ring. What fraction of the keys move? Why do virtual nodes even out the load? ‖ check: about 1/(N+1) of the keys; virtual nodes make each server own many small arcs, so its load averages out
 - [ ] `w03-05` `design` `+10` Sat · [Rate Limiter](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter), full loop
 - [ ] `w03-06` `lld` `+8` Sat · Splitwise in Java (untimed): groups, equal/exact/percentage expense splits (Strategy pattern), net balance ledger with validation, debt-simplification greedy heap algorithm, and unit tests covering rounding remainders and settled balances
@@ -822,20 +822,20 @@ DSA focus: binary search (including on the answer), heaps, intervals. DDIA pairi
 - [ ] `w03-11` `paper` `+2` Fri · Paper: [Designing Access Methods, the RUM Conjecture](https://openproceedings.org/2016/conf/edbt/paper-12.pdf). Before reading, write your own answer to why an index speeds reads and slows writes; then check it against where the paper puts the B-tree, the LSM tree and the Bloom filter
 - [ ] `w03-12` `maths` `+1` Week · Bonus equation: how many virtual nodes give a 5% load spread
 - [ ] `w03-13` `concept` `+3` Wed · Zero-downtime database migrations (Expand-Contract): you have 500M rows in Postgres at 10k writes/s and must split a column and move a table without downtime. Derive the 4 phases (expand schema, dual-write, throttled backfill + parity check, cutover + contract) before reading Stripe's [Online migrations at scale](https://stripe.com/blog/online-migrations), Martin Fowler's [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), Prisma's [Expand and contract guide](https://www.prisma.io/dataguide/types/relational/expand-and-contract-pattern), and GitHub's [gh-ost](https://github.com/github/gh-ost). Why: why do online migrations require expand, dual-write, throttled backfill, shadow-read verification and contract instead of one ALTER TABLE?
-- [ ] `w03-14` `mock` `+10` Sun · Mock #0 (Warm-up, 45 min): deliver Bitly or Rate Limiter out loud on Excalidraw with a peer or timed voice recording — enforce 5m scoping, 15m HLD, 20m deep dives, 5m wrap-up, then critique where you ran long
+- [ ] `w03-14` `mock` `+10` Sun · Mock #0 (Warm-up, 45 min): deliver Bitly or Rate Limiter out loud on Excalidraw (pair with Course Unit 04 [Easy Live Practice · Beta](https://www.hellointerview.com/learn/courses/system-design/checkpoint/easy)) — enforce 5m scoping, 15m HLD, 20m deep dives, 5m wrap-up, then critique where you ran long
 
-### Week 04 · 17 to 23 Jan · Caching and contention
+### Week 04 · 21 to 27 Jan · Caching and contention
 
 DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find). DDIA pairing: Ch 7 (Transactions & Concurrency Control).
 
 - [ ] `w04-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w04-02` `concept` `+2` Mon · [Caching](https://www.hellointerview.com/learn/system-design/core-concepts/caching): cache-aside, write-through, write-behind, eviction policies (LRU/LFU/FIFO), TTL jitter, and cache stampede prevention. Why: cache-aside vs write-through: what goes stale in each, and for how long?
-- [ ] `w04-03` `concept` `+2` Tue · [Redis deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/redis). Why: why is single-threaded Redis so fast, and when does that become a weakness?
+- [ ] `w04-02` `concept` `+2` Mon · Unit 03 [Caching](https://www.hellointerview.com/learn/courses/system-design/lesson/thinking-in-scale/caching) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/thinking-in-scale/caching): cache-aside, write-through, write-behind, eviction policies (LRU/LFU/FIFO), TTL jitter, and cache stampede prevention. Why: cache-aside vs write-through: what goes stale in each, and for how long?
+- [ ] `w04-03` `concept` `+2` Tue · Unit 04 [Redis](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-reads/redis) (also [deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/redis)). Why: why is single-threaded Redis so fast, and when does that become a weakness?
 - [ ] `w04-04` `infra` `+2` Wed · Docker Compose, multi-stage builds, small images and container healthchecks. Containerise the capstone Go binary into a minimal runtime image with a non-root user and Postgres healthcheck. Why: why does a multi-stage build shrink image size and attack surface compared to shipping the build toolchain?
-- [ ] `w04-05` `concept` `+2` Thu · [Dealing with Contention](https://www.hellointerview.com/learn/system-design/patterns/dealing-with-contention). Why: optimistic or pessimistic locking: which fits a seat booking, and which fits a wallet debit?
+- [ ] `w04-05` `concept` `+2` Thu · Unit 07 [Dealing with Contention](https://www.hellointerview.com/learn/courses/system-design/lesson/contention/dealing-with-contention) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/contention/dealing-with-contention). Why: optimistic or pessimistic locking: which fits a seat booking, and which fits a wallet debit?
 - [ ] `w04-06` `maths` `+3` Thu · Little's law, L = λW. At 2,000 requests per second and 50 ms each, how many requests are in flight? How many database connections do you need? ‖ check: 100 in flight. Connections are λ times the time each request actually spends in the database, not 50 ms, so far fewer
-- [ ] `w04-07` `design` `+10` Sat · [Ticketmaster](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster), full loop
-- [ ] `w04-08` `lld` `+8` Sat · Timed, 2 h; asked at Groww: a thread-safe cache with pluggable eviction (LRU, LFU, FIFO via the strategy pattern) and unit tests. Uses locks, ConcurrentHashMap and ExecutorService
+- [ ] `w04-07` `design` `+10` Sat · [Ticketmaster](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster), full loop — pair with Course Unit 07 [Practice: Ticketmaster](https://www.hellointerview.com/learn/courses/system-design/practice/contention/ticketmaster) and [Review: Ticketmaster](https://www.hellointerview.com/learn/courses/system-design/lesson/contention/review-ticketmaster)
+- [ ] `w04-08` `lld` `+8` Sat · Timed, 2 h; asked at Groww (pair with Hello Interview [Concurrency: Coordination](https://www.hellointerview.com/learn/low-level-design/concurrency/coordination)): a thread-safe cache with pluggable eviction (LRU, LFU, FIFO via the strategy pattern) and unit tests. Uses locks, ConcurrentHashMap and ExecutorService
 - [ ] `w04-09` `boss` `+5` Sun · Boss problem ‖ light: Read the problem and sketch an approach (30 minutes), no timer
 - [ ] `w04-10` `capstone` `+8` Sun · Order API: Postgres schema, idempotency keys, the order state machine, and checkout checks for price, product, quantity limit and delivery pincode ‖ light: Write the Postgres schema and the order state diagram (1 hour); the endpoints can wait
 - [ ] `w04-11` `redraw` `+6` Sun · Redraw: Rate Limiter, Bitly ‖ light: Redraw Rate Limiter only (15 minutes)
@@ -844,37 +844,37 @@ DSA focus: graphs (BFS, DFS, topological sort, Dijkstra, union-find). DDIA pairi
 - [ ] `w04-14` `paper` `+2` Fri · Paper: [SIEVE is Simpler than LRU](https://junchengyang.com/publication/nsdi24-SIEVE.pdf). Three passes, 45 minutes. Read it before tomorrow's pluggable-eviction machine coding, then add SIEVE as a fourth policy behind the same interface (one FIFO queue, one hand pointer, one visited bit per object)
 - [ ] `w04-15` `maths` `+1` Week · Bonus equation: the Zipf hit ratio when you cache only the top 1% of keys
 
-### Week 05 · 24 to 30 Jan · Events, async, checkpoint
+### Week 05 · 28 Jan to 3 Feb · Events, async, checkpoint
 
 DSA focus: DP (1D and 2D, knapsack, LIS, interval DP). DDIA pairing: Ch 11 (Stream Processing & Outbox/CDC).
 
 - [ ] `w05-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w05-02` `concept` `+2` Mon · [Kafka deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/kafka). Why: why is order guaranteed only within a partition, and what partition key would you pick for payments?
-- [ ] `w05-03` `concept` `+2` Tue · [Multi-step Processes](https://www.hellointerview.com/learn/system-design/patterns/multi-step-processes) and [Change Data Capture](https://www.hellointerview.com/learn/system-design/deep-dives/change-data-capture). Why: why can't you write to Postgres and publish to Kafka as one step, and how does the outbox fix it?
+- [ ] `w05-02` `concept` `+2` Mon · Unit 05 [Kafka](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-writes/kafka) (also [deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/kafka)). Why: why is order guaranteed only within a partition, and what partition key would you pick for payments?
+- [ ] `w05-03` `concept` `+2` Tue · Unit 08 [Multi-step Processes](https://www.hellointerview.com/learn/courses/system-design/lesson/multi-step-processes/multi-step-processes) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/multi-step-processes/multi-step-processes)) and [Change Data Capture](https://www.hellointerview.com/learn/system-design/deep-dives/change-data-capture). Why: why can't you write to Postgres and publish to Kafka as one step, and how does the outbox fix it?
 - [ ] `w05-04` `infra` `+2` Wed · AWS IAM least-privilege roles & policies, regions and AZs, VPC public vs private subnets, Internet Gateway vs NAT Gateway, and security groups. Set a billing alarm before anything else. Why: why should databases and worker services sit in private subnets instead of public subnets even when protected by security groups?
-- [ ] `w05-05` `concept` `+2` Thu · [Handling Large Blobs](https://www.hellointerview.com/learn/system-design/patterns/large-blobs): presigned URLs, multipart uploads, chunk deduplication, CDN signed URLs, and separating metadata from bytes. Why: what load do presigned URLs take off your servers?
+- [ ] `w05-05` `concept` `+2` Thu · Unit 09 [Handling Large Blobs](https://www.hellointerview.com/learn/courses/system-design/lesson/large-blobs/large-blobs) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/large-blobs/large-blobs)): presigned URLs, multipart uploads, chunk deduplication, CDN signed URLs, and separating metadata from bytes. Why: what load do presigned URLs take off your servers?
 - [ ] `w05-06` `maths` `+3` Thu · How much downtime a year do 99.9% and 99.99% availability allow? What do two dependencies in series at 99.9% each give? Why does every extra dependency cost you? ‖ check: about 8.8 hours and 53 minutes; about 99.8% in series, because availabilities multiply
-- [ ] `w05-07` `design` `+10` Sat · [Dropbox](https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox), full loop
+- [ ] `w05-07` `design` `+10` Sat · [Dropbox](https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox), full loop — pair with Course Unit 09 [Practice: Dropbox](https://www.hellointerview.com/learn/courses/system-design/practice/large-blobs/dropbox) and [Review: Dropbox](https://www.hellointerview.com/learn/courses/system-design/lesson/large-blobs/review-dropbox)
 - [ ] `w05-08` `lld` `+8` Sat · Timed 90 min; asked at PhonePe: a to-do manager with add, update, remove, and analytics on completed and overdue tasks, with unit tests
 - [ ] `w05-09` `capstone` `+4` Sun · Add Kafka (topics `orders.created`, `payments.results`, `orders.dlq`) and Redis (with AOF persistence) to Docker Compose, plus a smoke test verifying produce/consume and cache round-trip (1 hour)
 - [ ] `w05-10` `redraw` `+3` Sun · Redraw: Ticketmaster
-- [ ] `w05-11` `review` `+0` Sun · Checkpoint: look at five weeks of scorecard rows. Is the loop working? Decide on Hello Interview Premium
+- [ ] `w05-11` `review` `+0` Sun · Checkpoint: review five weeks of scorecard rows and Hello Interview Course progress (aim ≥30/59); lock your Wave-1 practice targets
 - [ ] `w05-12` `paper` `+2` Fri · Paper: [Kora, Kafka as a multi-tenant cloud service](https://vldb.org/pvldb/vol16/p3822-povzner.pdf). One decision card on why cells cut the load from 73% to 53%, and what a tenant loses by living in one
 - [ ] `w05-13` `maths` `+1` Week · Bonus equation: how many Kafka partitions
-- [ ] `w05-14` `concept` `+2` Thu · Hybrid RAG and reranking: chunking strategies, BM25 keyword search plus dense vectors, Reciprocal Rank Fusion, cross-encoder reranking, citation grounding, and multi-tenant ACL **pre-filtering vs post-filtering** (never leak unauthorized chunks). Read Anthropic's [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval). Why: why does pure vector similarity fail on exact IDs, error codes and domain jargon, and why must ACL permission filtering run before top-k truncation or reranking?
-- [ ] `w05-15` `mock` `+10` Sun · Mock #1 (Checkpoint, 45 min): deliver Ticketmaster or Dropbox out loud with a peer on Aced, Codemia or Practick, including one mid-interview constraint shift
+- [ ] `w05-14` `concept` `+2` Thu · Hybrid RAG and reranking: chunking strategies, BM25 keyword search plus dense vectors, Reciprocal Rank Fusion, cross-encoder reranking, citation grounding, and multi-tenant ACL **pre-filtering vs post-filtering** (never leak unauthorized chunks). Read Hello Interview's [Agentic RAG](https://www.hellointerview.com/learn/agentic-system-design/core-concepts/rag) and Anthropic's [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval). Why: why does pure vector similarity fail on exact IDs, error codes and domain jargon, and why must ACL permission filtering run before top-k truncation or reranking?
+- [ ] `w05-15` `mock` `+10` Sun · Mock #1 (Checkpoint, 45 min): deliver Ticketmaster or Dropbox out loud (pair with Course Unit 07 [Medium Live Practice · Beta](https://www.hellointerview.com/learn/courses/system-design/checkpoint/medium)), including one mid-interview constraint shift
 
-### Week 06 · 31 Jan to 6 Feb · Payments, your home turf
+### Week 06 · 4 to 10 Feb · Payments, your home turf
 
 DSA focus: trees, tries, monotonic stack and queue. DDIA pairing: Ch 7 (Transactions) and Ch 9 (Consistency & Consensus). From this week, alternate contests with a 75-minute mock online assessment.
 
 - [ ] `w06-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w06-02` `concept` `+2` Mon · [CAP Theorem](https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem), then PACELC. Why: during a network partition, what does a payment system give up, and why?
+- [ ] `w06-02` `concept` `+2` Mon · Unit 03 [CAP Theorem](https://www.hellointerview.com/learn/courses/system-design/lesson/thinking-in-scale/cap-theorem) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/thinking-in-scale/cap-theorem)), then PACELC. Why: during a network partition, what does a payment system give up, and why?
 - [ ] `w06-03` `concept` `+2` Tue · [Temporal deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/temporal). Why: what does a workflow engine give you that a hand-written saga over Kafka doesn't?
 - [ ] `w06-04` `infra` `+2` Wed · EC2, ECR (immutable image tags & vulnerability scans), ECS/Fargate task definitions & autoscaling, and ALB target groups, healthchecks & SIGTERM connection draining. Why: why does graceful connection draining on SIGTERM prevent 502 errors during rolling ECS/Fargate deploys?
 - [ ] `w06-05` `design2` `+4` Thu · Second design (pick one; 20 min cold, then read, then 1 decision card): a UPI payment flow you derive yourself (state machine, bank callbacks, timeouts), or [Local Delivery Service](https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff)
 - [ ] `w06-06` `maths` `+3` Thu · 5 layers of services each make up to 3 attempts. In the worst case, how many calls reach the bottom service from one user request? Why do retry budgets and jitter exist? ‖ check: 3^5 = 243. Budgets cap retries as a fraction of traffic; jitter stops clients retrying in lockstep
-- [ ] `w06-07` `design` `+10` Sat · [Payment System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/payment-system) (Premium), or derive a payment gateway like Razorpay yourself
+- [ ] `w06-07` `design` `+10` Sat · [Payment System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/payment-system) (also Course Unit 08 [Payment System](https://www.hellointerview.com/learn/courses/system-design/lesson/multi-step-processes/payment-system)), or derive a payment gateway like Razorpay yourself
 - [ ] `w06-08` `lld` `+8` Sat · Timed 90 min; asked at CRED: a payment processing package from a long problem statement: payment methods, state transitions, retries, error handling, unit tests
 - [ ] `w06-09` `boss` `+5` Sun · Boss problem
 - [ ] `w06-10` `capstone` `+8` Sun · Inventory service: stock reservations with a TTL, release on failure or expiry, and no overselling when many orders race
@@ -887,15 +887,15 @@ DSA focus: trees, tries, monotonic stack and queue. DDIA pairing: Ch 7 (Transact
 - [ ] `w06-17` `maths` `+1` Week · Bonus equation: Spanner's commit wait and the hot-row ceiling (check the lock claim in the paper)
 - [ ] `w06-18` `concept` `+3` Wed · AuthN/AuthZ and Fintech PCI-DSS security: design OAuth2 Authorization Code + PKCE, short-lived JWT access tokens + rotating refresh tokens with revocation, RBAC vs ReBAC (Google Zanzibar), and a PCI-DSS card vault using tokenization + KMS envelope encryption so your app servers stay out of CDE scope. Read [OAuth 2.0](https://oauth.net/2/), [RFC 9700](https://datatracker.ietf.org/doc/html/rfc9700), [OpenFGA concepts](https://www.openfga.dev/docs/concepts), [Stripe PCI Compliance](https://stripe.com/guides/pci-compliance) and [AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html). Why: why can't stateless JWTs alone handle instant session revocation, and how does card tokenization keep your checkout backend out of full PCI-DSS scope?
 
-### Week 07 · 7 to 13 Feb · Scaling reads and writes
+### Week 07 · 11 to 17 Feb · Scaling reads and writes
 
 DSA focus: mixed timed sets, 1 hard. DDIA pairing: Ch 5 (Replication) and Ch 6 (Partitioning & Hot Keys).
 
 - [ ] `w07-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w07-02` `concept` `+2` Mon · [Scaling Reads](https://www.hellointerview.com/learn/system-design/patterns/scaling-reads): read replicas, replication lag, session/sticky-primary routing, covering indexes, and materialized views. Why: why do read replicas break "read your own writes", and how do you fix it?
-- [ ] `w07-03` `concept` `+2` Tue · [Scaling Writes](https://www.hellointerview.com/learn/system-design/patterns/scaling-writes). Why: what makes a partition key bad, and what does a hot partition look like in production?
+- [ ] `w07-02` `concept` `+2` Mon · Unit 04 [Scaling Reads](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-reads/scaling-reads) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/scaling-reads/scaling-reads)) and [News Aggregator](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-reads/google-news): read replicas, replication lag, session/sticky-primary routing, covering indexes, and materialized views. Why: why do read replicas break "read your own writes", and how do you fix it?
+- [ ] `w07-03` `concept` `+2` Tue · Unit 05 [Scaling Writes](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-writes/scaling-writes) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/scaling-writes/scaling-writes)) and [Cassandra](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-writes/cassandra). Why: what makes a partition key bad, and what does a hot partition look like in production?
 - [ ] `w07-04` `infra` `+2` Wed · RDS Multi-AZ standby vs read replicas, S3 storage classes & lifecycle policies, SQS (visibility timeout, long polling, DLQ) vs SNS fan-out, and CloudWatch metrics, structured logs & alarms. Why: why does SQS need a visibility timeout longer than your consumer's worst-case processing time, and when should a message move to a DLQ?
-- [ ] `w07-05` `design2` `+4` Thu · Second design: [Online Auction](https://www.hellointerview.com/learn/system-design/problem-breakdowns/online-auction) or [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler), or an S3-like blob store you derive (multipart upload, a metadata service, erasure coding)
+- [ ] `w07-05` `design2` `+4` Thu · Second design: [Online Auction](https://www.hellointerview.com/learn/system-design/problem-breakdowns/online-auction) (Course Unit 07 [lesson](https://www.hellointerview.com/learn/courses/system-design/lesson/contention/online-auction)) or [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler) (Course Unit 10 [lesson](https://www.hellointerview.com/learn/courses/system-design/lesson/long-running-tasks/web-crawler)), or an S3-like blob store you derive (multipart upload, a metadata service, erasure coding)
 - [ ] `w07-06` `maths` `+3` Thu · With N = 3 replicas, why does R + W > N guarantee a read sees the latest write? ‖ check: any read set of R and write set of W must overlap in at least R + W − N replicas, and that is at least one when R + W > N
 - [ ] `w07-07` `design` `+10` Sat · [Flash Sale](https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale) (Premium) or derive it yourself; then read [Shopify inventory reservations](https://www.hellointerview.com/learn/system-design/in-the-wild/shopify-inventory-reservations)
 - [ ] `w07-08` `lld` `+8` Sat · Timed 90 min; asked at PhonePe: a multilevel cache with LFU eviction and read, write and delete across levels
@@ -910,17 +910,17 @@ DSA focus: mixed timed sets, 1 hard. DDIA pairing: Ch 5 (Replication) and Ch 6 (
 - [ ] `w07-17` `maths` `+1` Week · Bonus equation: shuffle-sharding combinations and blast radius
 - [ ] `w07-18` `concept` `+3` Thu · Multi-region active-active, data residency (RBI/GDPR) and conflict resolution: compare active-passive vs active-active failover, pin regional writes for residency laws, and decide where Last-Write-Wins, CRDTs or multi-region consensus (Spanner/DSQL) fit. Read [CRDT.tech](https://crdt.tech/), AWS Builders' Library on [static stability](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) and [avoiding fallback](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/), and Martin Fowler's [Patterns of Distributed Systems](https://martinfowler.com/articles/patterns-of-distributed-systems/). Why: why can a collaborative counter or shopping cart use CRDTs across active-active regions while a wallet ledger cannot?
 
-### Week 08 · 14 to 20 Feb · Real-time
+### Week 08 · 18 to 24 Feb · Real-time
 
 DSA focus: mixed timed sets, 1 hard. DDIA pairing: Ch 8 (The Trouble with Distributed Systems) and Ch 9 (Consensus & Fencing).
 
 - [ ] `w08-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w08-02` `concept` `+2` Mon · [Real-time Updates](https://www.hellointerview.com/learn/system-design/patterns/realtime-updates). Why: polling, server-sent events or WebSockets: what does each cost the server per connected user?
+- [ ] `w08-02` `concept` `+2` Mon · Unit 06 [Real-time Updates](https://www.hellointerview.com/learn/courses/system-design/lesson/realtime-updates/realtime-updates) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/realtime-updates/realtime-updates). Why: polling, server-sent events or WebSockets: what does each cost the server per connected user?
 - [ ] `w08-03` `concept` `+2` Tue · [API Gateway deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/api-gateway). Why: what belongs in the gateway (auth, rate limits), and what must stay inside services?
 - [ ] `w08-04` `infra` `+2` Wed · Kubernetes architecture: control plane (`apiserver`, `etcd`, `scheduler`, controller manager), nodes, Pods, Deployments and Services (ClusterIP/NodePort/LoadBalancer). Run `kind` locally. Why: why does Kubernetes store all cluster state in `etcd` and make every controller reconcile desired vs actual state asynchronously?
-- [ ] `w08-05` `design2` `+4` Thu · Second design: [FB Live Comments](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-live-comments) or [LeetCode](https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode), or an online/offline indicator you derive (heartbeats, TTLs, and a million writes a second you must find a way not to make)
+- [ ] `w08-05` `design2` `+4` Thu · Second design: [FB Live Comments](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-live-comments) (Unit 06 [Practice](https://www.hellointerview.com/learn/courses/system-design/practice/realtime-updates/fb-live-comments)) or [LeetCode](https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode) (Unit 10 [Practice](https://www.hellointerview.com/learn/courses/system-design/practice/long-running-tasks/leetcode)), or an online/offline indicator you derive (heartbeats, TTLs, and a million writes a second you must find a way not to make)
 - [ ] `w08-06` `maths` `+3` Thu · A Bloom filter holds 1 million items at a 1% false-positive rate. Derive the bits per item and the total size from the false-positive formula ‖ check: about 9.6 bits per item, so about 1.2 MB; the best number of hash functions, (m/n) ln 2, is about 7
-- [ ] `w08-07` `design` `+10` Sat · [WhatsApp](https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp), full loop
+- [ ] `w08-07` `design` `+10` Sat · [WhatsApp](https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp) (also Course Unit 06 [WhatsApp](https://www.hellointerview.com/learn/courses/system-design/lesson/realtime-updates/whatsapp)), full loop
 - [ ] `w08-08` `lld` `+8` Sat · Timed 90 min; asked at Flipkart: an in-memory Task Scheduler in Java supporting one-time and recurring jobs (fixed-delay/cron), a `PriorityBlockingQueue` + worker thread pool, task cancellation, retry with backoff, and multithreaded unit tests
 - [ ] `w08-09` `capstone` `+8` Sun · Handle the provider's webhooks (signature check, dedupe, out-of-order events) and send your own signed, retried webhooks to the store; add the reconciliation job for orders, payments and stock
 - [ ] `w08-10` `mock` `+10` Sun · Mock #2 with a peer
@@ -932,20 +932,20 @@ DSA focus: mixed timed sets, 1 hard. DDIA pairing: Ch 8 (The Trouble with Distri
 - [ ] `w08-16` `concept` `+3` Tue · Scaling WebSockets: 1 million sockets at 50k per node. Work out the node count, the memory, what happens on a deploy, and how a message for one user finds the one node holding that socket. Why: with 1 million connected users and 50k sockets a node, what happens on a deploy, and how does a message reach the one node holding that user's socket?
 - [ ] `w08-17` `paper` `+4` Fri · ★ Paper: [Chubby](https://static.googleusercontent.com/media/research.google.com/en//archive/chubby-osdi06.pdf). All three passes. Find the sequencer and connect it to the fencing-token problem in this week's leader-election task. Why did Google ship a lock service instead of a Paxos library?
 - [ ] `w08-18` `maths` `+1` Week · Bonus equation: the chance of a split vote in a Raft election
-- [ ] `w08-19` `concept` `+2` Thu · Context engineering and agent memory: context rot, compaction and pruning, prompt prefix caching, episodic versus semantic memory, and Anthropic's [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Why: why does stuffing everything into a huge context window degrade accuracy and latency, and how do compaction and prefix caching fix it?
+- [ ] `w08-19` `concept` `+2` Thu · Context engineering and agent memory: context rot, compaction and pruning, prompt prefix caching, episodic versus semantic memory. Read Hello Interview's [Context Engineering](https://www.hellointerview.com/learn/agentic-system-design/core-concepts/context-engineering) and Anthropic's [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Why: why does stuffing everything into a huge context window degrade accuracy and latency, and how do compaction and prefix caching fix it?
 
-### Week 09 · 21 to 27 Feb · AI systems, your edge
+### Week 09 · 25 Feb to 3 Mar · AI systems, your edge
 
 DSA focus: mixed timed sets, 1 hard.
 
 - [ ] `w09-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
 - [ ] `w09-02` `concept` `+2` Mon · [Vector Databases](https://www.hellointerview.com/learn/system-design/deep-dives/vector-databases). Why: why can't a B-tree do similarity search, and what does approximate nearest-neighbour search trade away?
-- [ ] `w09-03` `concept` `+2` Tue · LLM systems — workflows versus agents, ReAct and the Model Context Protocol (MCP) (plus RAG and agent tool calls): read Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and the [MCP introduction](https://modelcontextprotocol.io/introduction). Write decision cards for where an agentic checkout service draws the hard deterministic boundary on what an AI agent may never execute autonomously (pricing, charging, refunds), plus a 15-minute drill on LLM basics (tokens, temperature, top-p, top-k). Why: when should you build a deterministic workflow instead of an autonomous agent loop, and what problem does MCP solve for tool integrations?
+- [ ] `w09-03` `concept` `+2` Tue · LLM systems — workflows versus agents, ReAct and the Model Context Protocol (MCP) (plus RAG and agent tool calls): read Hello Interview's [LLM Fundamentals](https://www.hellointerview.com/learn/agentic-system-design/core-concepts/llm-fundamentals) & [Agents & Harnesses](https://www.hellointerview.com/learn/agentic-system-design/core-concepts/agents-and-harnesses), Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), and the [MCP introduction](https://modelcontextprotocol.io/introduction). Write decision cards for where an agentic checkout service draws the hard deterministic boundary on what an AI agent may never execute autonomously (pricing, charging, refunds), plus a 15-minute drill on LLM basics (tokens, temperature, top-p, top-k). Why: when should you build a deterministic workflow instead of an autonomous agent loop, and what problem does MCP solve for tool integrations?
 - [ ] `w09-04` `infra` `+2` Wed · Kubernetes Ingress (TLS termination & path routing), ConfigMaps vs Secrets, liveness vs readiness vs startup probes, and Horizontal Pod Autoscaler (HPA). Why: why can a misconfigured liveness probe that checks a downstream database trigger a cascading restart outage while a readiness probe only stops routing traffic?
-- [ ] `w09-05` `design2` `+4` Thu · Second design: [Notification System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system) or [Job Scheduler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler) (both Premium; otherwise [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler), a deep research agent at scale, an Enterprise Hybrid RAG Assistant, or an LLM Gateway and Semantic Cache you derive)
+- [ ] `w09-05` `design2` `+4` Thu · Second design: [Notification System](https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system) (Unit 08 [Practice](https://www.hellointerview.com/learn/courses/system-design/practice/multi-step-processes/notification-system)) or [Job Scheduler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler) (both Premium; otherwise [Web Crawler](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler), a deep research agent at scale, an Enterprise Hybrid RAG Assistant, or an LLM Gateway and Semantic Cache you derive)
 - [ ] `w09-06` `maths` `+3` Thu · A request fans out to 100 servers, each slow 1% of the time. What is the chance at least one is slow? Why does p99 matter more than the average? ‖ check: 1 − 0.99^100, about 63%
-- [ ] `w09-07` `design` `+10` Sat · [ChatGPT](https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt) (Premium), or derive an Agentic checkout gateway yourself (MCP tool permissions, human-in-the-loop approval thresholds, idempotent payment intents)
-- [ ] `w09-08` `lld` `+8` Sat · Timed 90 min: Movie Ticket Booking (BookMyShow) in Java with seat-map layout, a 5-minute TTL `SeatLockProvider`, booking state machine, and a concurrent `ExecutorService` test proving two users cannot book the same seat
+- [ ] `w09-07` `design` `+10` Sat · [ChatGPT](https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt) (pair with Agentic [Support Agent](https://www.hellointerview.com/learn/agentic-system-design/problem-breakdowns/support-agent)), or derive an Agentic checkout gateway yourself (MCP tool permissions, human-in-the-loop approval thresholds, idempotent payment intents)
+- [ ] `w09-08` `lld` `+8` Sat · Timed 90 min (pair with Hello Interview [Movie Ticket Booking LLD](https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/bookmyshow) & [Concurrency: Scarcity](https://www.hellointerview.com/learn/low-level-design/concurrency/scarcity)): Movie Ticket Booking (BookMyShow) in Java with seat-map layout, a 5-minute TTL `SeatLockProvider`, booking state machine, and a concurrent `ExecutorService` test proving two users cannot book the same seat
 - [ ] `w09-09` `boss` `+5` Sun · Boss problem
 - [ ] `w09-10` `capstone` `+8` Sun · OpenTelemetry traces across deterministic and LLM steps, Prometheus and Grafana; expose a read-only MCP tool server for order/quote status; deploy on kind, then a short cloud session; tear it down afterwards
 - [ ] `w09-11` `redraw` `+6` Sun · Redraw: WhatsApp, your week 6 design
@@ -954,22 +954,22 @@ DSA focus: mixed timed sets, 1 hard.
 - [ ] `w09-14` `infra` `+3` Wed · Load balancers that are not a single point of failure: your ALB is the single point of failure; remove it. Derive the layers from DNS down (anycast, a virtual IP with failover, health checks, then the balancing algorithm) and justify least-connections over round-robin for a payment API with variable latency. It pairs with tonight's Ingress task. Why: what balances the load balancer, and why does least-connections beat round-robin when request times vary?
 - [ ] `w09-15` `paper` `+2` Fri · Paper: [vLLM and PagedAttention](https://arxiv.org/abs/2309.06180). One decision card: which operating-system idea did they borrow, and what does it save? Then use it to answer why one LLM request can cost 100 times another
 - [ ] `w09-16` `maths` `+1` Week · Bonus equation: hedged requests and the tail
-- [ ] `w09-17` `concept` `+2` Mon · Probabilistic engineering — evals, guardrails and LLMOps observability: deterministic assertions versus LLM-as-a-Judge, golden datasets, parallel input/output guardrails & prompt-injection defense ([OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/)), faithfulness and recall metrics ([RAGAS](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) / [DeepEval](https://docs.confident-ai.com/docs/getting-started)), and tracing latency and token cost in [Langfuse](https://langfuse.com/docs/evaluation/overview). Why: why do manual "vibe checks" fail in production AI systems, and how do offline golden evals plus parallel guardrails and online tracing catch silent drift and prompt injection?
+- [ ] `w09-17` `concept` `+2` Mon · Probabilistic engineering — evals, guardrails and LLMOps observability: Hello Interview's [Agentic Evals](https://www.hellointerview.com/learn/agentic-system-design/evals), deterministic assertions versus LLM-as-a-Judge, golden datasets, parallel input/output guardrails & prompt-injection defense ([OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/)), faithfulness and recall metrics ([RAGAS](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) / [DeepEval](https://docs.confident-ai.com/docs/getting-started)), and tracing latency and token cost in [Langfuse](https://langfuse.com/docs/evaluation/overview). Why: why do manual "vibe checks" fail in production AI systems, and how do offline golden evals plus parallel guardrails and online tracing catch silent drift and prompt injection?
 
-### Week 10 · 28 Feb to 6 Mar · Feeds, search, first applications
+### Week 10 · 4 to 10 Mar · Feeds, search, first applications
 
 DSA focus: interview format, 2 problems in 45 min, out loud. DDIA pairing: Ch 10 (Batch Processing) and Ch 3 (Inverted Indexes).
 
 - [ ] `w10-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w10-02` `concept` `+2` Mon · [Elasticsearch deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/elasticsearch). Why: why is search a separate system from your main database, and how do the two stay in sync?
-- [ ] `w10-03` `concept` `+2` Tue · [Managing Long Running Tasks](https://www.hellointerview.com/learn/system-design/patterns/long-running-tasks). Why: why return 202 Accepted with a job ID instead of holding the connection open?
+- [ ] `w10-02` `concept` `+2` Mon · Unit 11 [Elasticsearch](https://www.hellointerview.com/learn/courses/system-design/lesson/proximity-services/elasticsearch) (also [deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/elasticsearch)). Why: why is search a separate system from your main database, and how do the two stay in sync?
+- [ ] `w10-03` `concept` `+2` Tue · Unit 10 [Managing Long Running Tasks](https://www.hellointerview.com/learn/courses/system-design/lesson/long-running-tasks/long-running-tasks) and [Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/long-running-tasks/long-running-tasks). Why: why return 202 Accepted with a job ID instead of holding the connection open?
 - [ ] `w10-04` `infra` `+2` Wed · Helm charts (`values.yaml`, templating, `helm rollback`), rolling update strategies (`maxSurge` / `maxUnavailable`), and debugging `CrashLoopBackOff` / `OOMKilled` via `kubectl logs`, `describe` and `events`. Why: why do `maxSurge` and `maxUnavailable` let a rolling deploy keep serving traffic while replacing pods, and when must a rollback be immediate?
 - [ ] `w10-05` `design2` `+4` Thu · Second design: [FB Post Search](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search) or a payout system you derive (merchant payouts, bank failures, retries), or a recommendation engine you derive (candidates first, then ranking)
 - [ ] `w10-06` `maths` `+3` Thu · In a simple queue, how does time in the system grow with utilisation? What is the multiplier going from 80% to 95% busy? Why do you never run a payment service near 100%? ‖ check: it grows like 1/(1 − utilisation), so from 5 times to 20 times the service time, a multiplier of 4
-- [ ] `w10-07` `design` `+10` Sat · [FB News Feed](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed), full loop
+- [ ] `w10-07` `design` `+10` Sat · [FB News Feed](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed), full loop — pair with Course Unit 12 [Practice: FB News Feed](https://www.hellointerview.com/learn/courses/system-design/practice/capstone/fb-news-feed) and [Review: FB News Feed](https://www.hellointerview.com/learn/courses/system-design/lesson/capstone/review-fb-news-feed)
 - [ ] `w10-08` `lld` `+8` Sat · Timed 90 min; asked at Razorpay: an in-memory relational database with tables, insert, update, delete, primary keys, indexes and column constraints
 - [ ] `w10-09` `capstone` `+8` Sun · k6 load test, including a flash sale where many buyers chase the last items; write up the bottleneck you found, how you fixed it, and that nothing oversold
-- [ ] `w10-10` `mock` `+10` Sun · Mock #3
+- [ ] `w10-10` `mock` `+10` Sun · Mock #3 — spend Hello Interview Live Practice Credit #1 (Mid-Level bar, voiced whiteboard mock + hire/no-hire rubric)
 - [ ] `w10-11` `career` `+4` Week · Apply to 3 to 5 practice companies; ask each recruiter for the AI policy per round
 - [ ] `w10-12` `story` `+4` Week · Prepare a 10-minute whiteboard architecture walkthrough of your Capstone checkout system (diagram, k6 load-test bottleneck found and fixed, failure-injection results, and what you'd redesign at 10x traffic)
 - [ ] `w10-13` `redraw` `+6` Sun · Redraw: your week 9 design, your week 7 design
@@ -980,7 +980,7 @@ DSA focus: interview format, 2 problems in 45 min, out loud. DDIA pairing: Ch 10
 - [ ] `w10-18` `maths` `+1` Week · Bonus equation: Kingman's formula, and why service-time variance matters
 - [ ] `w10-19` `concept` `+2` Wed · Inference economics: prefill versus decode (TTFT vs TPOT), KV-cache memory growth & roofline ridge point, continuous batching, quantization (FP8/INT4), **speculative decoding** ([Hugging Face Assisted Generation](https://huggingface.co/blog/assisted-generation)), semantic caching, and **model routing/cascading** (cheap classifier → frontier fallback via [LiteLLM](https://docs.litellm.ai/docs/)). Why: why is LLM prefill compute-bound while decode is memory-bandwidth-bound, and how do speculative decoding and model cascading cut both latency and cost per request?
 
-### Week 11 · 7 to 13 Mar · Streams and counting
+### Week 11 · 11 to 17 Mar · Streams and counting
 
 DSA focus: interview format. DDIA pairing: Ch 11 (Stream Processing, Event Time & Watermarks).
 
@@ -988,12 +988,12 @@ DSA focus: interview format. DDIA pairing: Ch 11 (Stream Processing, Event Time 
 - [ ] `w11-02` `concept` `+2` Mon · [Flink deep dive](https://www.hellointerview.com/learn/system-design/deep-dives/flink). Why: why does stream processing need watermarks, and what happens to late events?
 - [ ] `w11-03` `concept` `+2` Tue · [Data Structures for Big Data](https://www.hellointerview.com/learn/system-design/deep-dives/data-structures-for-big-data). Why: what do HyperLogLog and count-min sketch give up, and why is it worth it?
 - [ ] `w11-04` `infra` `+2` Wed · CI/CD with GitHub Actions: lint, `go test -race`, Docker Buildx layer caching, push immutable SHA tags, and gated deploy with rollback. Why: why should CI run race detection and pin immutable image SHA tags instead of overwriting `:latest`?
-- [ ] `w11-05` `design2` `+4` Thu · Second design: [YouTube Top K](https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k), a real-time fraud detection system you derive (rules plus model scoring inside the payment's latency budget), or an Autonomous Code and PR Reviewer you derive
+- [ ] `w11-05` `design2` `+4` Thu · Second design: [YouTube Top K](https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k), a real-time fraud detection system you derive (rules plus model scoring inside the payment's latency budget), or an Autonomous Code and PR Reviewer you derive (pair with Hello Interview [AI Code Review Bot](https://www.hellointerview.com/learn/agentic-system-design/problem-breakdowns/code-review-bot))
 - [ ] `w11-06` `maths` `+3` Thu · A count-min sketch with width e/ε and depth ln(1/δ) overestimates by at most εN with probability 1 − δ. Size one for ε = 0.1% and δ = 1% ‖ check: width about 2,718, depth about 4.6 so 5, so about 13,600 counters
-- [ ] `w11-07` `design` `+10` Sat · [Ad Click Aggregator](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator), then read [Razorpay's anomaly detection on Amazon MSK](https://aws.amazon.com/blogs/big-data/how-razorpay-built-real-time-anomaly-detection-with-amazon-msk/)
-- [ ] `w11-08` `lld` `+8` Sat · Timed 90 min; asked in a Razorpay assessment that allowed an AI assistant: a Git-like version control system (init, add, commit, log, diff, checkout). Use an AI assistant, but verify and explain every line
+- [ ] `w11-07` `design` `+10` Sat · [Ad Click Aggregator](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator) (pair with Course Unit 05 [Practice](https://www.hellointerview.com/learn/courses/system-design/practice/scaling-writes/ad-click-aggregator) and [Review](https://www.hellointerview.com/learn/courses/system-design/lesson/scaling-writes/review-ad-click-aggregator)), then read [Razorpay's anomaly detection on Amazon MSK](https://aws.amazon.com/blogs/big-data/how-razorpay-built-real-time-anomaly-detection-with-amazon-msk/)
+- [ ] `w11-08` `lld` `+8` Sat · Timed 90 min; asked in a Razorpay assessment that allowed an AI assistant (review Hello Interview [AI-Enabled Coding](https://www.hellointerview.com/learn/ai-coding/overview/introduction) & [Verification & Testing](https://www.hellointerview.com/learn/ai-coding/fundamentals/verification-and-testing)): a Git-like version control system (init, add, commit, log, diff, checkout). Use an AI assistant, but verify and explain every line
 - [ ] `w11-09` `capstone` `+8` Sun · CI/CD pipeline that runs a failure-injection suite (crash the consumer, send a webhook twice, time out the provider) and an automated golden eval suite for the guardrailed agentic checkout flow
-- [ ] `w11-10` `story` `+4` Week · Write your 6 STAR stories and rehearse them out loud
+- [ ] `w11-10` `story` `+4` Week · Complete Hello Interview's [Behavioral Course](https://www.hellointerview.com/learn/behavioral/course/why-the-behavioral-matters), then write your 6 STAR stories and rehearse them out loud
 - [ ] `w11-11` `mock` `+20` Week · Two mocks this week
 - [ ] `w11-12` `redraw` `+6` Sun · Redraw: FB News Feed, WhatsApp
 - [ ] `w11-13` `review` `+0` Sun · Weekly review
@@ -1002,38 +1002,38 @@ DSA focus: interview format. DDIA pairing: Ch 11 (Stream Processing, Event Time 
 - [ ] `w11-16` `paper` `+2` Fri · Paper: [Probabilistic Counting (Flajolet and Martin)](https://algo.inria.fr/flajolet/Publications/src/FlMa85.pdf), sections 1 to 3 only. Try to invent the trick first: you may keep only a few bytes and must estimate how many distinct items you saw
 - [ ] `w11-17` `maths` `+1` Week · Bonus equation: HyperLogLog accuracy against memory
 
-### Week 12 · 14 to 20 Mar · Geo and wrap-up
+### Week 12 · 18 to 24 Mar · Geo and wrap-up
 
 DSA focus: interview format. DDIA pairing: Ch 3 (Storage Engine Internals — LSM Trees & B+ Trees).
 
 - [ ] `w12-01` `dsa` `+10` Week · Morning DSA, Mon to Fri
-- [ ] `w12-02` `concept` `+2` Mon · [Proximity Search](https://www.hellointerview.com/learn/system-design/deep-dives/proximity-search). Why: geohash or quadtree: which adapts better to a dense city next to empty countryside?
+- [ ] `w12-02` `concept` `+2` Mon · Unit 11 [Proximity Search](https://www.hellointerview.com/learn/courses/system-design/lesson/proximity-services/proximity-search) (and [Practice: Yelp](https://www.hellointerview.com/learn/courses/system-design/practice/proximity-services/yelp)). Why: geohash or quadtree: which adapts better to a dense city next to empty countryside?
 - [ ] `w12-03` `concept` `+2` Tue · [Cassandra](https://www.hellointerview.com/learn/system-design/deep-dives/cassandra) or [DynamoDB](https://www.hellointerview.com/learn/system-design/deep-dives/dynamodb) (pick one). Why: why do these stores make you design tables around your queries?
 - [ ] `w12-04` `concept` `+3` Wed · Storage engines derived: build an LSM tree on paper from the single rule that writes must be sequential, deriving the memtable, the SSTable, compaction and the read amplification it causes. Then say when a B-tree wins. Read his [Bitcask](https://arpitbhayani.me/blogs/bitcask) after your answer. Why: why does an LSM tree favour writes, what does compaction cost you, and when does a B-tree win?
 - [ ] `w12-05` `design2` `+4` Thu · Second design: a stock order system with a 10 ms budget (asked at Groww), a reconciliation and merchant settlement engine, or [Robinhood](https://www.hellointerview.com/learn/system-design/problem-breakdowns/robinhood)
 - [ ] `w12-06` `maths` `+3` Thu · How much does each extra geohash character shrink a cell? Roughly how big is a 6-character cell? Why pick the precision from the search radius? ‖ check: each character divides a cell by 32; 6 characters is roughly 1.2 km by 0.6 km
-- [ ] `w12-07` `design` `+10` Sat · [Uber](https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber), full loop
+- [ ] `w12-07` `design` `+10` Sat · [Uber](https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber) (also Course Unit 11 [Uber](https://www.hellointerview.com/learn/courses/system-design/lesson/proximity-services/uber)), full loop
 - [ ] `w12-08` `lld` `+8` Sat · Redo your weakest machine-coding problem timed (90 min): clean model/service/repository separation, thread-safety proof, extensible Strategy/Decorator hook, and unit tests passing on the first run
 - [ ] `w12-09` `capstone` `+8` Sun · Capstone README, architecture diagram, k6 latency & oversell numbers, failure-injection results table, and a published engineering blog post covering the 3 hardest trade-offs
-- [ ] `w12-10` `read` `+2` Week · Build a one-page cheat sheet of every concept, from your own notes
-- [ ] `w12-11` `mock` `+20` Week · Two mocks this week
-- [ ] `w12-12` `career` `+2` Week · Build your target list of Indian fintech companies
+- [ ] `w12-10` `read` `+2` Week · Build a one-page cheat sheet of every concept from your own notes; skim Course Unit 12 [Metrics Monitoring](https://www.hellointerview.com/learn/courses/system-design/lesson/capstone/metrics-monitoring) ([Quiz](https://www.hellointerview.com/learn/courses/system-design/quiz/capstone/metrics-monitoring)) and [Incident Investigation Agent](https://www.hellointerview.com/learn/agentic-system-design/problem-breakdowns/incident-investigation-agent)
+- [ ] `w12-11` `mock` `+20` Week · Two mocks this week (pair with Course Unit 12 [Hard Live Practice · Beta](https://www.hellointerview.com/learn/courses/system-design/checkpoint/hard))
+- [ ] `w12-12` `career` `+2` Week · Build your tiered target list (DoorDash E4, Atlassian, Intuit, Uber, OCI, Walmart, Visa, Mastercard, Razorpay, PhonePe, Stripe) and review Hello Interview [Salary Negotiation](https://www.hellointerview.com/learn/salary-negotiation/introduction)
 - [ ] `w12-13` `redraw` `+6` Sun · Redraw: Ad Click Aggregator, your week 9 design
 - [ ] `w12-14` `review` `+0` Sun · Weekly review
 - [ ] `w12-15` `boss` `+5` Sun · Boss problem
-- [ ] `w12-16` `paper` `+2` Fri · Paper: [MyRocks](https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf). Read it after Wednesday's LSM derivation and list every consequence of compaction you did not predict
+- [ ] `w12-16` `paper` `+2` Fri · Paper: [MyRocks](https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf). Read it after Wednesday's LSM derivation and list every consequence of compaction you did not predict ‖ light: Skim the abstract and conclusion (15 minutes) and note two consequences of compaction
 - [ ] `w12-17` `maths` `+1` Week · Bonus equation: a Snowflake-style ID and its per-node ceiling
 
-### Week 13 · 21 to 27 Mar · Ready check
+### Week 13 · 25 to 31 Mar · Ready check
 
 - [ ] `w13-01` `dsa` `+10` Week · Morning DSA, interview format
-- [ ] `w13-02` `mock` `+10` Sat · Derive a wallet with a double-entry ledger as a full 45-minute mock with a partner
+- [ ] `w13-02` `mock` `+10` Sat · Spend Hello Interview Live Practice Credit #2 (Senior bar): derive a wallet with a double-entry ledger as a full 45-minute voiced mock
 - [ ] `w13-03` `mock` `+20` Week · Redo your 2 weakest designs from the scorecard as mocks
 - [ ] `w13-04` `redraw` `+6` Sun · Redraw: Uber, FB News Feed
 - [ ] `w13-05` `career` `+2` Week · Resume: lead with your Capstone checkout system (k6 latency/oversell metrics, failure-injection CI, OTel + MCP) and quantified engineering outcomes
 - [ ] `w13-06` `career` `+2` Week · Ask for referrals at your target companies; research pay bands and know your number
 - [ ] `w13-07` `review` `+0` Sun · Go through the readiness checklist
-- [ ] `w13-08` `career` `+0` Sun · Target applications go out from Sun 28 Mar
+- [ ] `w13-08` `career` `+0` Sun · Target applications go out from Thu 1 Apr
 - [ ] `w13-09` `paper` `+4` Fri · ★ Unseen-paper exam: [Aurora DSQL](https://arxiv.org/abs/2607.13276). Read it once. Then write one page: how it avoids coordination on reads, what it gives up (only write-write conflicts abort), whether your wallet write-skew example gets through, and how it differs from Spanner
 - [ ] `w13-10` `paper` `+2` Sun · After Saturday's ledger mock, read [Jepsen's TigerBeetle analysis](https://jepsen.io/analyses/tigerbeetle-0.16.11). List what you got right, what you missed, and which of its guarantees you would not have thought to test
 - [ ] `w13-11` `maths` `+1` Week · Bonus equation: prove the double-entry invariant
@@ -1108,7 +1108,7 @@ STAR stories (week 11):
 5. A technical trade-off or disagreement resolved with data, benchmarks, or a prototype
 6. An ambiguous problem you framed, scoped cleanly, and shipped end-to-end
 
-Applying: practice companies in week 10 (ask for the AI policy per round). Target list in week 12 from Indian fintech: payments infrastructure such as Razorpay, PhonePe, Juspay and BillDesk, and consumer finance such as Groww, Zerodha, Upstox and CRED. Ask NIT Durgapur batchmates and former colleagues for referrals. Target applications go out from Sun 28 Mar. Research pay bands and know your number before the hiring manager round.
+Applying: practice companies in week 10 (ask for the AI policy per round). Target list in week 12 from Indian fintech: payments infrastructure such as Razorpay, PhonePe, Juspay and BillDesk, and consumer finance such as Groww, Zerodha, Upstox and CRED. Ask NIT Durgapur batchmates and former colleagues for referrals. Target applications go out from Thu 1 Apr. Research pay bands and know your number before the hiring manager round.
 
 ## Readiness checklist
 <!-- surface: progress.readiness -->
@@ -1144,7 +1144,7 @@ Weekly review questions: What did I finish? What was hardest, and why? What one 
 # Part 5 · Design library
 <!-- surface: library.designs -->
 
-50 designs grouped by the lesson they teach. Never open a breakdown before your 45-minute cold attempt. Access: `free` and `premium` are Hello Interview breakdowns; `derive` means no breakdown exists.
+50 designs grouped by the lesson they teach. For Hello Interview designs, run Guided Practice directly in HI then mark attempted here to log 3 Decision Cards and schedule +7/+21 memory redraws. For `derive`-only India fintech and AI designs, use the local 6-step loop.
 
 ### Foundations: read scaling, IDs, blobs, geo
 
@@ -1277,7 +1277,7 @@ Design every one for change: a new eviction policy should be a new class, not a 
 - After FB News Feed: [Meta Engineering, TAO: the power of the graph](https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/)
 - After Wallet with a double-entry ledger: [TigerBeetle architecture](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/ARCHITECTURE.md)
 
-**About Premium.** Start with the free designs. At the week 5 checkpoint, if the loop is working, buy Hello Interview Premium (one-time payment; check the current price) mainly for Payment System, Flash Sale, Notification System, Robinhood, Job Scheduler and ChatGPT. Without it, the derive-yourself designs and real-system readings cover the same lessons.
+**About Premium (Active — 1-year pass).** Your Hello Interview Premium pass unlocks the full 59-lesson [System Design Course](https://www.hellointerview.com/learn/courses/system-design) (New to System Design track), [Guided Practice](https://www.hellointerview.com/practice), [Agentic System Design](https://www.hellointerview.com/learn/agentic-system-design/in-a-hurry/introduction), [Low-Level Design](https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction), [AI-Enabled Coding](https://www.hellointerview.com/learn/ai-coding/overview/introduction), [Behavioral](https://www.hellointerview.com/learn/behavioral/course/why-the-behavioral-matters), and [Salary Negotiation](https://www.hellointerview.com/learn/salary-negotiation/introduction). Keep the golden rule: attempt every design cold before opening its breakdown, and save your 2 voiced Live Practice credits for Week 10 (Mid-Level) and Week 13 (Senior).
 
 ## Papers, one a week
 <!-- surface: library.papers -->
